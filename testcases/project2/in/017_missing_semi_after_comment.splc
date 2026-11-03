@@ -1,0 +1,5 @@
+int main() {
+    return 1
+    // The lookahead is the closing brace, rather than the expression.
+
+}

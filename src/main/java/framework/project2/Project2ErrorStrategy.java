@@ -2,16 +2,17 @@ package framework.project2;
 
 import org.antlr.v4.runtime.DefaultErrorStrategy;
 import org.antlr.v4.runtime.Parser;
+import org.antlr.v4.runtime.Token;
 
 /**
- * Project 2 TODO.
+ * Adapt ANTLR's recovery reports to the Project 2 diagnostic format.
  *
  * ANTLR's DefaultErrorStrategy is still responsible for the actual recovery
  * algorithm. Do NOT reimplement recoverInline(), single-token insertion, or
  * single-token deletion.
  *
- * Your task is to adapt ANTLR's missing-token and unwanted-token reports to
- * ErrorReporter using the line-number rules defined in the Project 2 spec.
+ * Missing symbols use the current lookahead line; extraneous symbols use
+ * the offending token's line. Both are converted to 0-indexed lines.
  */
 public final class Project2ErrorStrategy extends DefaultErrorStrategy {
 
@@ -29,14 +30,10 @@ public final class Project2ErrorStrategy extends DefaultErrorStrategy {
 
         beginErrorCondition(recognizer);
 
-        /*
-         * TODO:
-         * Report the missing symbol through ErrorReporter.
-         *
-         * You need to determine:
-         * 1. which token is missing;
-         * 2. which line should be reported.
-         */
+        // Use the same expected-token selection as ANTLR's token insertion.
+        int tokenType = getExpectedTokens(recognizer).getMinElement();
+        int line = recognizer.getCurrentToken().getLine() - 1;
+        reporter.reportMissing(tokenType, line);
     }
 
     @Override
@@ -47,13 +44,7 @@ public final class Project2ErrorStrategy extends DefaultErrorStrategy {
 
         beginErrorCondition(recognizer);
 
-        /*
-         * TODO:
-         * Report the extraneous symbol through ErrorReporter.
-         *
-         * You need to determine:
-         * 1. which token is extraneous;
-         * 2. which line should be reported.
-         */
+        Token token = recognizer.getCurrentToken();
+        reporter.reportExtraneous(token.getType(), token.getLine() - 1);
     }
 }

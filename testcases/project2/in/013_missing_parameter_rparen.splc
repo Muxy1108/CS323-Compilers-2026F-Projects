@@ -1,0 +1,4 @@
+int f(int a, struct Point points[3]
+{
+    return a;
+}

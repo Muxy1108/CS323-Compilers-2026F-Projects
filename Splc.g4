@@ -88,15 +88,11 @@ functionDef
       block
     ;
 
-/*
- * TODO (Error Production):
- *
- * Project 2 contains one grammar-specific recovery case in parameterList
- * that cannot be diagnosed as the required Missing COMMA reliably by the
- * generic recovery strategy alone.  Extend this rule according to the spec.
- */
 parameterList
-    : parameter (COMMA parameter)*
+    : parameter
+      ( COMMA parameter
+      | {reportMissing(COMMA, currentLine());} parameter
+      )*
     ;
 
 parameter
