@@ -1,0 +1,11 @@
+Error UNDEFINED_STRUCT at Line 0: Missing
+Error DUPLICATE_MEMBER at Line 0: x
+Error UNDEFINED_STRUCT at Line 1: Missing
+Error DUPLICATE_MEMBER at Line 1: x
+Error UNDEFINED_STRUCT at Line 3: Missing
+Error REDEFINED_SYMBOL at Line 3: g
+Error UNDEFINED_STRUCT at Line 4: Missing
+Error REDEFINED_SYMBOL at Line 4: p
+Error UNDEFINED_STRUCT at Line 6: Missing
+Error REDEFINED_SYMBOL at Line 6: x
+Error UNDECLARED_IDENTIFIER at Line 6: unknown

@@ -1,0 +1,9 @@
+struct A { int x; struct Missing x; };
+struct B { struct Missing x; int x; };
+int g;
+struct Missing g;
+int f(int p, struct Missing p) {
+    int x;
+    struct Missing x = unknown;
+    return p;
+}

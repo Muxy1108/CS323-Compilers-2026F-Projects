@@ -1,0 +1,6 @@
+struct Missing g;
+struct Missing f(struct Missing p) {
+    struct Missing x = x;
+    struct Missing p;
+    return f(g, p, x);
+}

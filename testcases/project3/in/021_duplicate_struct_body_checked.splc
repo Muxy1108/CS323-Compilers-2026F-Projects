@@ -1,0 +1,7 @@
+struct A { int original; };
+struct A {
+    struct Missing y;
+    int z;
+    int z;
+};
+struct A a;

@@ -1,0 +1,3 @@
+Error REDEFINED_STRUCT at Line 1: A
+Error UNDEFINED_STRUCT at Line 2: Missing
+Error DUPLICATE_MEMBER at Line 4: z

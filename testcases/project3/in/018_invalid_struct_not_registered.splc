@@ -1,0 +1,4 @@
+struct A { struct Missing x; };
+struct A a;
+struct B { int x; int x; };
+struct B b;
