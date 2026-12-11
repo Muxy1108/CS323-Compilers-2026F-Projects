@@ -52,8 +52,13 @@ public class IRGenerator extends SplcBaseVisitor<Void> {
     // 函数调用
     private record Signature(String symbol, Type result, List<Type> parameters) {}
 
+    private static final class Scope {
+        final Map<String, Address> variables = new LinkedHashMap<>();
+        String savedStack;
+    }
+
     private static final class FunctionState {
-        final Deque<Map<String, Address>> scopes = new ArrayDeque<>();
+        final Deque<Scope> scopes = new ArrayDeque<>();
         final StringBuilder allocas = new StringBuilder();
         int nextTemp;
         int nextLabel;
@@ -91,6 +96,8 @@ public class IRGenerator extends SplcBaseVisitor<Void> {
         emit("declare i32 @read()");
         emit("declare i32 @write(i32)");
         emit("declare i32 @__spl_pow(i32, i32)");
+        emit("declare ptr @llvm.stacksave.p0()");
+        emit("declare void @llvm.stackrestore.p0(ptr)");
         emit("");
 
         for (var definition : ctx.globalDef()) {
@@ -154,7 +161,7 @@ public class IRGenerator extends SplcBaseVisitor<Void> {
             if (!function.terminated) {
                 end("unreachable");
             }
-            // Stack slots belong in entry, even when discovered in nested blocks.
+            // Insert the slots that live for the entire call.
             ir.insert(entryBodyStart, function.allocas);
             emit("}");
         } finally {
@@ -164,7 +171,7 @@ public class IRGenerator extends SplcBaseVisitor<Void> {
     }
 
     private void bindParameters(List<Declaration> parameters) {
-        Map<String, Address> scope = new LinkedHashMap<>();
+        Scope scope = new Scope();
         function.scopes.push(scope);
         for (int i = 0; i < parameters.size(); i++) {
             Declaration parameter = parameters.get(i);
@@ -175,19 +182,23 @@ public class IRGenerator extends SplcBaseVisitor<Void> {
                 slot = allocate(type);
                 store(slot, new Value(type, incoming));
             }
-            scope.put(parameter.name(), slot);
+            scope.variables.put(parameter.name(), slot);
         }
     }
 
     @Override
     public Void visitBlock(Splc.BlockContext ctx) {
-        function.scopes.push(new LinkedHashMap<>());
+        Scope scope = new Scope();
+        function.scopes.push(scope);
         try {
             for (var statement : ctx.statement()) {
                 if (function.terminated) {
                     break;
                 }
                 visit(statement);
+            }
+            if (scope.savedStack != null && !function.terminated) {
+                emit("  call void @llvm.stackrestore.p0(ptr " + scope.savedStack + ")");
             }
         } finally {
             function.scopes.pop();
@@ -198,8 +209,25 @@ public class IRGenerator extends SplcBaseVisitor<Void> {
     @Override
     public Void visitLocalVarDef(Splc.LocalVarDefContext ctx) {
         Declaration variable = declaration(ctx.variableDecl());
-        Address slot = allocate(variable.type());
-        function.scopes.peek().put(variable.name(), slot);
+        Type type = variable.type();
+        Scope scope = function.scopes.peek();
+        Address slot;
+        // The parameter and function body scopes already live for the entire call.
+        if (function.scopes.size() > 2 && (type instanceof ArrayType || type instanceof StructType)) {
+            if (scope.savedStack == null) {
+                // A bare nested block can start in entry, where constant allocas are static.
+                if (function.currentBlock.equals("entry")) {
+                    String block = label("scope");
+                    jump(block);
+                    begin(block);
+                }
+                scope.savedStack = result("call ptr @llvm.stacksave.p0()");
+            }
+            slot = new Address(type, result("alloca " + type.ir()));
+        } else {
+            slot = allocate(type);
+        }
+        scope.variables.put(variable.name(), slot);
         if (ctx.expression() != null) {
             store(slot, value(ctx.expression()));
         }
@@ -499,7 +527,7 @@ public class IRGenerator extends SplcBaseVisitor<Void> {
 
     private Address lookup(String name) {
         for (var scope : function.scopes) {
-            Address location = scope.get(name);
+            Address location = scope.variables.get(name);
             if (location != null) {
                 return location;
             }
