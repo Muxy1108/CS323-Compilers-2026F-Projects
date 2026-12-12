@@ -19,6 +19,7 @@ public class IRGenerator extends SplcBaseVisitor<Void> {
     }
 
     private static final Type INT = () -> "i32";
+    private static final Type BOOL = () -> "i1";
 
     private record ArrayType(String length, Type element) implements Type {
         public String ir() {
@@ -38,6 +39,15 @@ public class IRGenerator extends SplcBaseVisitor<Void> {
     private record Address(Type type, String pointer) implements ExpressionResult {}
 
     private record Value(Type type, String operand) implements ExpressionResult {
+        static Value integer(int n) {
+            return new Value(INT, Integer.toString(n));
+        }
+
+        Integer constant() {
+            // Integer operands are signed decimal literals or named SSA values.
+            return type == INT && !operand.startsWith("%") ? Integer.valueOf(operand) : null;
+        }
+
         String typed() {
             return type.ir() + " " + operand;
         }
@@ -59,7 +69,7 @@ public class IRGenerator extends SplcBaseVisitor<Void> {
 
     private static final class FunctionState {
         final Deque<Scope> scopes = new ArrayDeque<>();
-        final StringBuilder allocas = new StringBuilder();
+        final FunctionIR body = new FunctionIR();
         int nextTemp;
         int nextLabel;
         String currentBlock;
@@ -86,7 +96,7 @@ public class IRGenerator extends SplcBaseVisitor<Void> {
         functions.clear();
         expressionResult = null;
         visit(tree);
-        return ir.toString();
+        return FunctionInliner.optimize(ir.toString());
     }
 
     @Override
@@ -155,14 +165,14 @@ public class IRGenerator extends SplcBaseVisitor<Void> {
         function = new FunctionState();
         try {
             begin("entry");
-            int entryBodyStart = ir.length();
             bindParameters(parameters);
             visit(ctx.block());
             if (!function.terminated) {
                 end("unreachable");
             }
-            // Insert the slots that live for the entire call.
-            ir.insert(entryBodyStart, function.allocas);
+            var body = new StringBuilder();
+            function.body.writeTo(body);
+            ir.append(ScalarOptimizer.optimize(body.toString()));
             emit("}");
         } finally {
             function = null;
@@ -198,7 +208,7 @@ public class IRGenerator extends SplcBaseVisitor<Void> {
                 visit(statement);
             }
             if (scope.savedStack != null && !function.terminated) {
-                emit("  call void @llvm.stackrestore.p0(ptr " + scope.savedStack + ")");
+                function.body.instruction("call void @llvm.stackrestore.p0(ptr " + scope.savedStack + ")");
             }
         } finally {
             function.scopes.pop();
@@ -236,12 +246,11 @@ public class IRGenerator extends SplcBaseVisitor<Void> {
 
     @Override
     public Void visitIfStatement(Splc.IfStatementContext ctx) {
-        String bit = condition(ctx.expression());
         String thenLabel = label("if.then");
         String merge = label("if.end");
         boolean hasElse = ctx.ELSE() != null;
         String elseLabel = hasElse ? label("if.else") : merge;
-        conditionalBranch(bit, thenLabel, elseLabel);
+        branchOn(ctx.expression(), thenLabel, elseLabel);
 
         begin(thenLabel);
         visit(ctx.block(0));
@@ -265,18 +274,41 @@ public class IRGenerator extends SplcBaseVisitor<Void> {
         return null;
     }
 
+    private static boolean simpleOperand(Splc.ExpressionContext ctx) {
+        while (ctx instanceof Splc.ParenExprContext paren) {
+            ctx = paren.expression();
+        }
+        return ctx instanceof Splc.NameExprContext || ctx instanceof Splc.IntLiteralContext;
+    }
+
     @Override
     public Void visitWhileStatement(Splc.WhileStatementContext ctx) {
-        String head = label("while.cond");
         String loop = label("while.body");
         String exit = label("while.end");
-        jump(head);
-        begin(head);
-        conditionalBranch(condition(ctx.expression()), loop, exit);
+        // Keep the loop-carried values and their uses in one block at Clang -O0.
+        // Duplicate only small tests, with one evaluation per condition check.
+        var test = ctx.expression();
+        while (test instanceof Splc.ParenExprContext paren) {
+            test = paren.expression();
+        }
+        boolean rotate = (test instanceof Splc.RelationExprContext relation
+                && simpleOperand(relation.expression(0)) && simpleOperand(relation.expression(1)))
+                || (test instanceof Splc.EqualityExprContext equality
+                && simpleOperand(equality.expression(0)) && simpleOperand(equality.expression(1)));
+        String head = rotate ? null : label("while.cond");
+        if (!rotate) {
+            jump(head);
+            begin(head);
+        }
+        branchOn(test, loop, exit);
         begin(loop);
         visit(ctx.block());
         if (!function.terminated) {
-            jump(head);
+            if (rotate) {
+                branchOn(test, loop, exit);
+            } else {
+                jump(head);
+            }
         }
         begin(exit);
         return null;
@@ -298,7 +330,7 @@ public class IRGenerator extends SplcBaseVisitor<Void> {
     @Override
     public Void visitIntLiteral(Splc.IntLiteralContext ctx) {
         int bits = new BigInteger(ctx.Number().getText()).intValue();
-        expressionResult = new Value(INT, Integer.toString(bits));
+        expressionResult = Value.integer(bits);
         return null;
     }
 
@@ -327,12 +359,20 @@ public class IRGenerator extends SplcBaseVisitor<Void> {
 
     @Override
     public Void visitFieldExpr(Splc.FieldExprContext ctx) {
-        Address base = address(ctx.expression());
-        StructType struct = (StructType) base.type();
+        ExpressionResult evaluated = evaluate(ctx.expression());
+        StructType struct = (StructType) (evaluated instanceof Address address
+                ? address.type() : ((Value) evaluated).type());
         Field field = structs.get(struct.name()).get(ctx.Identifier().getText());
-        String pointer = result("getelementptr " + struct.ir() + ", ptr "
-                + base.pointer() + ", i32 0, i32 " + field.index());
-        expressionResult = new Address(field.type(), pointer);
+        if (evaluated instanceof Address base) {
+            String pointer = result("getelementptr " + struct.ir() + ", ptr "
+                    + base.pointer() + ", i32 0, i32 " + field.index());
+            expressionResult = new Address(field.type(), pointer);
+        } else {
+            Value aggregate = (Value) evaluated;
+            String value = result("extractvalue " + struct.ir() + " "
+                    + aggregate.operand() + ", " + field.index());
+            expressionResult = new Value(field.type(), value);
+        }
         return null;
     }
 
@@ -370,18 +410,62 @@ public class IRGenerator extends SplcBaseVisitor<Void> {
     public Void visitPowerExpr(Splc.PowerExprContext ctx) {
         Value base = value(ctx.expression(0));
         Value exponent = value(ctx.expression(1));
-        expressionResult = new Value(INT, result("call i32 @__spl_pow("
-                + base.typed() + ", " + exponent.typed() + ")"));
+        Integer power = exponent.constant();
+        // Limit code growth for variable bases. Constant products emit no instructions.
+        if (power == null || (power > 16 && base.constant() == null)) {
+            expressionResult = new Value(INT, result("call i32 @__spl_pow("
+                    + base.typed() + ", " + exponent.typed() + ")"));
+        } else if (power < 0) {
+            expressionResult = Value.integer(0);
+        } else {
+            expressionResult = emitPower(base, power);
+        }
         return null;
+    }
+
+    private Value emitPower(Value base, int power) {
+        if (power == 0) {
+            return Value.integer(1);
+        }
+        if (power == 1) {
+            return base;
+        }
+        Value half = emitPower(base, power / 2);
+        Value square = multiply(half, half);
+        return (power & 1) == 0 ? square : multiply(square, base);
+    }
+
+    private Value multiply(Value left, Value right) {
+        Integer a = left.constant();
+        Integer b = right.constant();
+        if (a != null && b != null) {
+            return Value.integer(a * b);
+        }
+        if (a != null && (a == 0 || a == 1)) {
+            return a == 0 ? left : right;
+        }
+        if (b != null && (b == 0 || b == 1)) {
+            return b == 0 ? right : left;
+        }
+        return new Value(INT, result("mul " + left.typed() + ", " + right.operand()));
     }
 
     @Override
     public Void visitUnaryExpr(Splc.UnaryExprContext ctx) {
-        Value operand = value(ctx.expression());
         expressionResult = switch (ctx.op.getType()) {
-            case Splc.PLUS -> operand;
-            case Splc.MINUS -> new Value(INT, result("sub i32 0, " + operand.operand()));
-            case Splc.NOT -> asInt(result("icmp eq " + operand.typed() + ", 0"));
+            case Splc.PLUS -> readValue(ctx.expression());
+            case Splc.MINUS -> {
+                Value operand = value(ctx.expression());
+                Integer constant = operand.constant();
+                yield constant == null ? new Value(INT, result("sub i32 0, " + operand.operand()))
+                        : Value.integer(-constant);
+            }
+            case Splc.NOT -> {
+                Value operand = readValue(ctx.expression());
+                Integer constant = operand.constant();
+                yield constant == null ? new Value(BOOL, result("icmp eq " + operand.typed() + ", 0"))
+                        : Value.integer(constant == 0 ? 1 : 0);
+            }
             default -> throw new IllegalStateException("Unknown unary operator: " + ctx.op.getText());
         };
         return null;
@@ -435,6 +519,14 @@ public class IRGenerator extends SplcBaseVisitor<Void> {
     }
 
     private Value value(Splc.ExpressionContext ctx) {
+        Value evaluated = readValue(ctx);
+        if (evaluated.type() == BOOL) {
+            return new Value(INT, result("zext " + evaluated.typed() + " to i32"));
+        }
+        return evaluated;
+    }
+
+    private Value readValue(Splc.ExpressionContext ctx) {
         ExpressionResult evaluated = evaluate(ctx);
         return evaluated instanceof Address location ? load(location) : (Value) evaluated;
     }
@@ -455,10 +547,30 @@ public class IRGenerator extends SplcBaseVisitor<Void> {
                              Splc.ExpressionContext rhs) {
         Value left = value(lhs);
         Value right = value(rhs);
-        String instruction = switch (operator.getType()) {
+        int op = operator.getType();
+        // Evaluate both operands before simplifying so calls and assignments still run.
+        if (op == Splc.MUL) {
+            return multiply(left, right);
+        }
+        Integer a = left.constant();
+        Integer b = right.constant();
+        if (a != null && b != null) {
+            Value folded = foldBinary(op, a, b);
+            if (folded != null) {
+                return folded;
+            }
+        } else if ((op == Splc.DIV || op == Splc.MOD) && b != null && b != 0) {
+            return emitConstantDivision(left, b, op == Splc.MOD);
+        }
+        if ((op == Splc.PLUS || op == Splc.MINUS) && b != null && b == 0) {
+            return left;
+        }
+        if (op == Splc.PLUS && a != null && a == 0) {
+            return right;
+        }
+        String instruction = switch (op) {
             case Splc.PLUS -> "add";
             case Splc.MINUS -> "sub";
-            case Splc.MUL -> "mul";
             case Splc.DIV -> "sdiv";
             case Splc.MOD -> "srem";
             case Splc.LT -> "icmp slt";
@@ -470,7 +582,91 @@ public class IRGenerator extends SplcBaseVisitor<Void> {
             default -> throw new IllegalStateException("Unknown operator: " + operator.getText());
         };
         String operand = result(instruction + " " + left.typed() + ", " + right.operand());
-        return instruction.startsWith("icmp ") ? asInt(operand) : new Value(INT, operand);
+        return new Value(instruction.startsWith("icmp ") ? BOOL : INT, operand);
+    }
+
+    private static Value foldBinary(int op, int left, int right) {
+        if ((op == Splc.DIV || op == Splc.MOD)
+                && (right == 0 || (left == Integer.MIN_VALUE && right == -1))) {
+            return null;
+        }
+        return Value.integer(switch (op) {
+            case Splc.PLUS -> left + right;
+            case Splc.MINUS -> left - right;
+            case Splc.DIV -> left / right;
+            case Splc.MOD -> left % right;
+            case Splc.LT -> left < right ? 1 : 0;
+            case Splc.LE -> left <= right ? 1 : 0;
+            case Splc.GT -> left > right ? 1 : 0;
+            case Splc.GE -> left >= right ? 1 : 0;
+            case Splc.EQ -> left == right ? 1 : 0;
+            case Splc.NEQ -> left != right ? 1 : 0;
+            default -> throw new IllegalArgumentException("Unexpected binary operator " + op);
+        });
+    }
+
+    private Value emitConstantDivision(Value left, int divisor, boolean remainder) {
+        String x = left.operand();
+        if (divisor == 1 || divisor == -1) {
+            if (remainder) {
+                return Value.integer(0);
+            }
+            return divisor == 1 ? left : new Value(INT, result("sub i32 0, " + x));
+        }
+        if (divisor == Integer.MIN_VALUE) {
+            String equal = result("icmp eq i32 " + x + ", " + divisor);
+            return new Value(INT, remainder
+                    ? result("select i1 " + equal + ", i32 0, i32 " + x)
+                    : result("zext i1 " + equal + " to i32"));
+        }
+
+        int magnitude = Math.abs(divisor);
+        String quotient;
+        if ((magnitude & (magnitude - 1)) == 0) {
+            int shift = Integer.numberOfTrailingZeros(magnitude);
+            // Bias negative dividends so arithmetic shift rounds toward zero.
+            String bias;
+            if (shift == 1) {
+                bias = result("lshr i32 " + x + ", 31");
+            } else {
+                String sign = result("ashr i32 " + x + ", 31");
+                bias = result("and i32 " + sign + ", " + (magnitude - 1));
+            }
+            String biased = result("add i32 " + x + ", " + bias);
+            if (remainder) {
+                String multiple = result("and i32 " + biased + ", " + -magnitude);
+                return new Value(INT, result("sub i32 " + x + ", " + multiple));
+            }
+            quotient = result("ashr i32 " + biased + ", " + shift);
+        } else {
+            quotient = emitMagicQuotient(x, magnitude);
+            if (remainder) {
+                String multiple = result("mul i32 " + quotient + ", " + magnitude);
+                return new Value(INT, result("sub i32 " + x + ", " + multiple));
+            }
+        }
+        return new Value(INT, divisor < 0 ? result("sub i32 0, " + quotient) : quotient);
+    }
+
+    private String emitMagicQuotient(String dividend, int divisor) {
+        int mask = divisor - 1;
+        // Round the reciprocal up and keep its error at |dividend| <= 2^31 below 1/divisor.
+        int shift = 31;
+        long scale = 1L << shift;
+        long multiplier = (scale + mask) / divisor;
+        while (multiplier * divisor - scale >= (scale >>> 31)) {
+            scale <<= 1;
+            shift++;
+            multiplier = (scale + mask) / divisor;
+        }
+
+        String wide = result("sext i32 " + dividend + " to i64");
+        String product = result("mul i64 " + wide + ", " + multiplier);
+        String shifted = result("ashr i64 " + product + ", " + shift);
+        String rounded = result("trunc i64 " + shifted + " to i32");
+        // For a negative dividend the upward reciprocal and floor give one less than truncation.
+        String sign = result("ashr i32 " + dividend + ", 31");
+        return result("sub i32 " + rounded + ", " + sign);
     }
 
     private Value emitShortCircuit(Splc.ExpressionContext lhs, Splc.ExpressionContext rhs,
@@ -492,17 +688,40 @@ public class IRGenerator extends SplcBaseVisitor<Void> {
 
         begin(merge);
         String skipped = isAnd ? "false" : "true";
-        return asInt(result("phi i1 [ " + skipped + ", %" + leftExit
+        return new Value(BOOL, result("phi i1 [ " + skipped + ", %" + leftExit
                 + " ], [ " + right + ", %" + rightExit + " ]"));
     }
 
     private String condition(Splc.ExpressionContext ctx) {
-        Value integer = value(ctx);
-        return result("icmp ne " + integer.typed() + ", 0");
+        Value evaluated = readValue(ctx);
+        if (evaluated.type() == BOOL) {
+            return evaluated.operand();
+        }
+        Integer constant = evaluated.constant();
+        return constant == null ? result("icmp ne " + evaluated.typed() + ", 0")
+                : Boolean.toString(constant != 0);
     }
 
-    private Value asInt(String bit) {
-        return new Value(INT, result("zext i1 " + bit + " to i32"));
+    private void branchOn(Splc.ExpressionContext ctx, String yes, String no) {
+        if (ctx instanceof Splc.ParenExprContext paren) {
+            branchOn(paren.expression(), yes, no);
+        } else if (ctx instanceof Splc.AndExprContext and) {
+            String rhs = label("logic.rhs");
+            branchOn(and.expression(0), rhs, no);
+            begin(rhs);
+            branchOn(and.expression(1), yes, no);
+        } else if (ctx instanceof Splc.OrExprContext or) {
+            String rhs = label("logic.rhs");
+            branchOn(or.expression(0), yes, rhs);
+            begin(rhs);
+            branchOn(or.expression(1), yes, no);
+        } else if (ctx instanceof Splc.UnaryExprContext unary && unary.op.getType() == Splc.PLUS) {
+            branchOn(unary.expression(), yes, no);
+        } else if (ctx instanceof Splc.UnaryExprContext unary && unary.op.getType() == Splc.NOT) {
+            branchOn(unary.expression(), no, yes);
+        } else {
+            conditionalBranch(condition(ctx), yes, no);
+        }
     }
 
     private static Type typeOf(Splc.TypeContext ctx) {
@@ -520,8 +739,7 @@ public class IRGenerator extends SplcBaseVisitor<Void> {
 
     private Address allocate(Type type) {
         String slot = temp();
-        function.allocas.append("  ").append(slot).append(" = alloca ")
-                .append(type.ir()).append('\n');
+        function.body.allocate(slot, type.ir());
         return new Address(type, slot);
     }
 
@@ -540,11 +758,13 @@ public class IRGenerator extends SplcBaseVisitor<Void> {
     }
 
     private void store(Address location, Value value) {
-        emit("  store " + value.typed() + ", ptr " + location.pointer());
+        function.body.store(location.pointer(), value.operand(), "store " + value.typed() + ", ptr " + location.pointer());
     }
 
     private Value load(Address location) {
-        String operand = result("load " + location.type().ir() + ", ptr " + location.pointer());
+        String operand = temp();
+        function.body.load(location.pointer(), operand,
+                operand + " = load " + location.type().ir() + ", ptr " + location.pointer());
         return new Value(location.type(), operand);
     }
 
@@ -557,27 +777,30 @@ public class IRGenerator extends SplcBaseVisitor<Void> {
     }
 
     private void begin(String label) {
-        emit(label + ":");
+        function.body.begin(label);
         function.currentBlock = label;
         function.terminated = false;
     }
 
     private String result(String instruction) {
         String name = temp();
-        emit("  " + name + " = " + instruction);
+        function.body.instruction(name + " = " + instruction);
         return name;
     }
 
     private void end(String instruction) {
-        emit("  " + instruction);
+        function.body.instruction(instruction);
         function.terminated = true;
     }
 
     private void jump(String destination) {
+        function.body.edge(destination);
         end("br label %" + destination);
     }
 
     private void conditionalBranch(String bit, String yes, String no) {
+        function.body.edge(yes);
+        function.body.edge(no);
         end("br i1 " + bit + ", label %" + yes + ", label %" + no);
     }
 }

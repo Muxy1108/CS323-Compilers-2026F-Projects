@@ -1,0 +1,24 @@
+int compute(int n) {
+    int x = 1;
+    int y = 2;
+    int count = 0;
+    while (n > 0) {
+        int old = x;
+        x = y;
+        y = old;
+        int step;
+        if (n % 2) { step = 3; } else { step = 1; }
+        if (n == 2 || (count = count + step)) {
+            int x = step;
+            count = count + x;
+        }
+        n = n - 1;
+    }
+    return 100 * x + 10 * y + count;
+}
+
+int main0() {
+    write(compute(0));
+    write(compute(read()));
+    return 0;
+}

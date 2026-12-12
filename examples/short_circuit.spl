@@ -1,0 +1,33 @@
+int trace(int x) {
+    write(x);
+    return x;
+}
+
+int choose(int x) {
+    if (!((x < 0) || (x == 0 && trace(7)))) {
+        return 30;
+    } else {
+        return 40;
+    }
+}
+
+int main0() {
+    int x = read();
+    int i = 0;
+    int hits = 0;
+    if (+(((x > 0) && trace(11)) || (!(x < 0) && trace(22)))) {
+        write(33);
+    } else {
+        write(44);
+    }
+
+    while ((i < 3) && ((i != 1) || trace(55))) {
+        hits = hits + (i < 2);
+        i = i + 1;
+    }
+    write(hits);
+    write(choose(x));
+    write((x < 0) || ((x > 0) && trace(66)));
+    write(!(x != 0));
+    return 0;
+}

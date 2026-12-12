@@ -1,0 +1,25 @@
+int compute(int x, int mode) {
+    int square = x * x;
+    if (mode > 0) {
+        write(mode);
+    } else {
+        write(0);
+    }
+    return square + x * x;
+}
+
+int siblings(int x, int mode) {
+    if (mode > 0) {
+        return x * x + 1;
+    }
+    return x * x + 2;
+}
+
+int main0() {
+    int x = read();
+    write(compute(x, 1));
+    write(compute(x, 0));
+    write(siblings(x, 1));
+    write(siblings(x, 0));
+    return 0;
+}

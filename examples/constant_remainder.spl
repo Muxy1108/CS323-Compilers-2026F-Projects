@@ -1,0 +1,32 @@
+int mark(int value) {
+    write(value);
+    return value;
+}
+
+int main0() {
+    int x = read();
+    int y = read();
+    write(x % 97);
+    write(x % 100003);
+    write(x % 3);
+    write(x % 2);
+    write(x % 1073741824);
+    write(x % 2147483647);
+    write(y % (100003));
+    write(y % 97);
+    write(y % -97);
+    write((y = mark(y + 1)) % 97);
+    write(y);
+    write(y % mark(11));
+    write(mark(y) % 1);
+    write(mark(y) % -1);
+    write(x % -2147483648);
+    write(y % -2147483648);
+    write(x / -2147483648);
+    write(x / -8);
+    write(x / 3);
+    write(y / -97);
+    write((-13) % -8);
+    write(17 % (3 + 4));
+    return 0;
+}

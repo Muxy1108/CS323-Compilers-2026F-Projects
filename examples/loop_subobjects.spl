@@ -1,0 +1,19 @@
+struct Pair { int scale; int count; };
+struct Pair pair;
+int data[4];
+
+int main0() {
+    int n = read();
+    int i = 0;
+    int sum = 0;
+    pair.scale = 3;
+    data[0] = 5;
+    while (i < n) {
+        pair.count = pair.count + 1;
+        data[1] = data[1] + 1;
+        sum = sum + pair.scale + data[0] + pair.count + data[1];
+        i = i + 1;
+    }
+    write(sum);
+    return 0;
+}
