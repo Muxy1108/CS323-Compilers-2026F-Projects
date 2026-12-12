@@ -15,7 +15,8 @@ import java.util.regex.Pattern;
  * and phi inputs structurally.</p>
  */
 final class IrInstruction {
-    private static final Pattern PHI_INPUT = Pattern.compile("\\[ ([^ ,]+), %([^ ]+) \\]");
+    private static final Pattern PHI_INPUT = Pattern.compile(
+            "\\[ ((?:<[^>]+>)|[^ ,]+), %([^ ]+) \\]");
     private static final Pattern CALL = Pattern.compile("call (.+?) (@[^ (]+)\\((.*)\\)");
     private static final Pattern CAST = Pattern.compile(
             "(sext|zext|trunc) (.+?) ([^ ]+) to (.+)");
@@ -185,8 +186,11 @@ final class IrInstruction {
         String body = rhs.substring(5);
         String[] parts = body.split(", ptr ", 2);
         String type = parts[0].strip();
+        String pointer = parts[1].strip();
+        int alignment = pointer.indexOf(", align ");
+        if (alignment >= 0) pointer = pointer.substring(0, alignment);
         return new IrInstruction(result, Opcode.LOAD, new Type(type), null,
-                List.of(new Operand(new Type("ptr"), parts[1].strip())),
+                List.of(new Operand(new Type("ptr"), pointer)),
                 List.of(), List.of(), rhs);
     }
 
@@ -246,7 +250,7 @@ final class IrInstruction {
 
     private static IrInstruction parseBinary(String result, Opcode opcode, String rhs) {
         String body = rhs.substring(rhs.indexOf(' ') + 1);
-        int typeEnd = body.indexOf(' ');
+        int typeEnd = body.startsWith("<") ? body.indexOf("> ") + 1 : body.indexOf(' ');
         String type = body.substring(0, typeEnd);
         String[] values = body.substring(typeEnd + 1).split(", ", 2);
         return new IrInstruction(result, opcode, new Type(type), null,
@@ -305,6 +309,12 @@ final class IrInstruction {
         var operands = parseTypedOperands(matcher.group(3));
         return new IrInstruction(result, Opcode.CALL, new Type(resultType), null,
                 operands, List.of(), List.of(), rhs);
+    }
+
+    String callee() {
+        Matcher matcher = CALL.matcher(rhs);
+        if (!matcher.matches()) throw new IllegalStateException(rhs);
+        return matcher.group(2);
     }
 
     private static List<Operand> parseTypedOperands(String text) {

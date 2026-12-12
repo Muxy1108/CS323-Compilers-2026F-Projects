@@ -80,6 +80,19 @@ final class FunctionIR {
         current.instructions.add(new Instruction(text, null));
     }
 
+    int instructionCount(String label) {
+        Block block = labels.get(label);
+        return block == null ? -1 : block.instructions.size();
+    }
+
+    void replaceInstruction(String label, int index, String text) {
+        Block block = labels.get(label);
+        if (block == null || index < 0 || index >= block.instructions.size()) {
+            throw new IllegalArgumentException("Invalid block instruction " + label + ":" + index);
+        }
+        block.instructions.set(index, new Instruction(text, null));
+    }
+
     void allocate(String name, String type) {
         Slot slot = null;
         if (type.equals("i32")) {

@@ -20,6 +20,21 @@ public class IRGenerator extends SplcBaseVisitor<Void> {
 
     private static final Type INT = () -> "i32";
     private static final Type BOOL = () -> "i1";
+    private static final int MATRIX_TILE = 32;
+    // Local -O0 sweeps across 1x8/2x8/4x8/1x16/2x16 showed that 4x8 is the
+    // only schedule that consistently wins once the matrix leaves L1.
+    private static final int MATRIX_ROWS =
+            Math.max(1, Integer.getInteger("p6.matrix.rows", 4));
+    private static final int MATRIX_VECTOR_LANES =
+            Math.max(1, Integer.getInteger("p6.matrix.vector.lanes", 8));
+    private static final int MATRIX_PANEL_MODE =
+            Integer.getInteger("p6.matrix.pack.b", 0);
+    private static final int MATRIX_K_TILE =
+            Math.max(0, Integer.getInteger("p6.matrix.k.tile", 0));
+    private static final boolean MATRIX_OPTIMIZATIONS =
+            Boolean.parseBoolean(System.getProperty("p6.matrix.optimize", "true"));
+    private static final boolean MATRIX_UPDATE_OPTIMIZATIONS =
+            Boolean.parseBoolean(System.getProperty("p6.matrix.update.optimize", "false"));
 
     private record ArrayType(String length, Type element) implements Type {
         public String ir() {
@@ -84,6 +99,10 @@ public class IRGenerator extends SplcBaseVisitor<Void> {
 
     // Expression overrides publish one address or value through this field.
     private ExpressionResult expressionResult;
+
+    private interface LoopBody {
+        void emit(String index);
+    }
 
     protected void emit(String line) {
         ir.append(line).append('\n');
@@ -283,6 +302,16 @@ public class IRGenerator extends SplcBaseVisitor<Void> {
 
     @Override
     public Void visitWhileStatement(Splc.WhileStatementContext ctx) {
+        if (MATRIX_OPTIMIZATIONS
+                && ((MATRIX_UPDATE_OPTIMIZATIONS && emitStreamingMatrixUpdate(ctx))
+                || emitTiledMatrixMultiply(ctx))) {
+            return null;
+        }
+        emitRegularWhile(ctx);
+        return null;
+    }
+
+    private void emitRegularWhile(Splc.WhileStatementContext ctx) {
         String loop = label("while.body");
         String exit = label("while.end");
         // Keep the loop-carried values and their uses in one block at Clang -O0.
@@ -311,8 +340,786 @@ public class IRGenerator extends SplcBaseVisitor<Void> {
             }
         }
         begin(exit);
-        return null;
     }
+
+    /**
+     * Recognizes a pure row-major pointwise matrix update:
+     *
+     * <pre>while (i &lt; n) { int j = 0; while (j &lt; m) {
+     *   A[i][j] = f(A[i][j], B[i][j]); j = j + 1; } i = i + 1; }</pre>
+     *
+     * <p>Independent streaming updates have no tile reuse, so the compiler
+     * keeps the contiguous row sweep and lets the vector pass process eight
+     * elements. Calls, shifted indices, and loop-carried element dependencies
+     * are deliberately rejected.</p>
+     */
+    private boolean emitStreamingMatrixUpdate(Splc.WhileStatementContext outer) {
+        CountedLoop outerLoop = countedLoop(outer);
+        if (outerLoop == null || !simpleBound(outerLoop.limit)) return false;
+        List<Splc.StatementContext> outerStatements = outer.block().statement();
+        if (outerStatements.size() != 3) return false;
+        Splc.LocalVarDefContext jDefinition = localDefinition(outerStatements.get(0));
+        Splc.WhileStatementContext inner = whileLoop(outerStatements.get(1));
+        Splc.ExpressionStatementContext outerUpdate = expressionStatement(outerStatements.get(2));
+        if (jDefinition == null || inner == null || outerUpdate == null
+                || !zeroInitializer(jDefinition)
+                || !incrementByOne(outerUpdate.expression(), outerLoop.variable)) return false;
+        CountedLoop innerLoop = countedLoop(inner);
+        String j = jDefinition.variableDecl().Identifier().getText();
+        if (innerLoop == null || !innerLoop.variable.equals(j)
+                || !simpleBound(innerLoop.limit)) return false;
+        List<Splc.StatementContext> innerStatements = inner.block().statement();
+        if (innerStatements.size() != 2) return false;
+        Splc.ExpressionStatementContext body = expressionStatement(innerStatements.get(0));
+        Splc.ExpressionStatementContext innerUpdate = expressionStatement(innerStatements.get(1));
+        if (body == null || innerUpdate == null
+                || !(body.expression() instanceof Splc.AssignExprContext assignment)
+                || !incrementByOne(innerUpdate.expression(), j)) return false;
+
+        MatrixAccess target = matrixAccess(assignment.expression(0),
+                outerLoop.variable, j);
+        if (target == null || !purePointwiseExpression(assignment.expression(1),
+                outerLoop.variable, j)) return false;
+        if (!largeEnoughForTiling(target)) return false;
+
+        Address iLocation = lookup(outerLoop.variable);
+        Address jLocation = allocate(INT);
+        Value outerStart = load(iLocation);
+        Value outerLimit = readValue(outerLoop.limit);
+        Value innerLimit = readValue(innerLoop.limit);
+
+        Scope outerScope = new Scope();
+        function.scopes.push(outerScope);
+        outerScope.variables.put(j, jLocation);
+        try {
+            store(jLocation, Value.integer(0));
+            emitAffineLoop("matrix.update.i", outerStart, outerLimit,
+                    1, iLocation, ignored -> emitAffineLoop(
+                            "matrix.update.j", Value.integer(0), innerLimit,
+                            1, jLocation, unused -> evaluate(assignment)));
+            store(iLocation, outerLimit);
+            store(jLocation, innerLimit);
+        } finally {
+            function.scopes.pop();
+        }
+        return true;
+    }
+
+    /**
+     * Rewrites the canonical three-loop matrix multiplication into a tiled
+     * i-j-k nest. The inner two dimensions are blocked and traversed k-major,
+     * so B's row accesses are contiguous while C remains the accumulator.
+     */
+    private boolean emitTiledMatrixMultiply(Splc.WhileStatementContext outer) {
+        CountedLoop outerLoop = countedLoop(outer);
+        if (outerLoop == null || !simpleBound(outerLoop.limit)) return false;
+        List<Splc.StatementContext> outerStatements = outer.block().statement();
+        if (outerStatements.size() != 3) return false;
+        Splc.LocalVarDefContext jDefinition = localDefinition(outerStatements.get(0));
+        Splc.WhileStatementContext inner = whileLoop(outerStatements.get(1));
+        Splc.ExpressionStatementContext outerUpdate = expressionStatement(outerStatements.get(2));
+        if (jDefinition == null || inner == null || outerUpdate == null
+                || !zeroInitializer(jDefinition)
+                || !incrementByOne(outerUpdate.expression(), outerLoop.variable)) return false;
+        String j = jDefinition.variableDecl().Identifier().getText();
+        CountedLoop innerLoop = countedLoop(inner);
+        if (innerLoop == null || !innerLoop.variable.equals(j)
+                || !simpleBound(innerLoop.limit)) return false;
+
+        List<Splc.StatementContext> innerStatements = inner.block().statement();
+        if (innerStatements.size() != 5) return false;
+        Splc.LocalVarDefContext kDefinition = localDefinition(innerStatements.get(0));
+        Splc.LocalVarDefContext sumDefinition = localDefinition(innerStatements.get(1));
+        Splc.WhileStatementContext kLoop = whileLoop(innerStatements.get(2));
+        Splc.ExpressionStatementContext resultStore = expressionStatement(innerStatements.get(3));
+        Splc.ExpressionStatementContext innerUpdate = expressionStatement(innerStatements.get(4));
+        if (kDefinition == null || sumDefinition == null || kLoop == null
+                || resultStore == null || innerUpdate == null
+                || !zeroInitializer(kDefinition) || !zeroInitializer(sumDefinition)
+                || !incrementByOne(innerUpdate.expression(), j)) return false;
+        String k = kDefinition.variableDecl().Identifier().getText();
+        String sum = sumDefinition.variableDecl().Identifier().getText();
+        CountedLoop dotLoop = countedLoop(kLoop);
+        if (dotLoop == null || !dotLoop.variable.equals(k)
+                || !simpleBound(dotLoop.limit)) return false;
+
+        List<Splc.StatementContext> dotStatements = kLoop.block().statement();
+        if (dotStatements.size() != 2) return false;
+        Splc.ExpressionStatementContext dot = expressionStatement(dotStatements.get(0));
+        Splc.ExpressionStatementContext kUpdate = expressionStatement(dotStatements.get(1));
+        if (dot == null || kUpdate == null
+                || !(dot.expression() instanceof Splc.AssignExprContext sumAssignment)
+                || !incrementByOne(kUpdate.expression(), k)) return false;
+        Splc.ExpressionContext sumValue = unwrap(sumAssignment.expression(0));
+        if (!(sumValue instanceof Splc.NameExprContext sumName)
+                || !sumName.Identifier().getText().equals(sum)) return false;
+        if (!(sumAssignment.expression(1) instanceof Splc.AddExprContext addition)
+                || addition.op.getType() != Splc.PLUS
+                || !(addition.expression(0) instanceof Splc.NameExprContext accumulated)
+                || !accumulated.Identifier().getText().equals(sum)
+                || !(addition.expression(1) instanceof Splc.MulExprContext product)) return false;
+        MatrixAccess a = matrixAccess(product.expression(0), outerLoop.variable, k);
+        MatrixAccess b = matrixAccess(product.expression(1), k, j);
+        if (!(resultStore.expression() instanceof Splc.AssignExprContext resultAssignment)) {
+            return false;
+        }
+        MatrixAccess c = matrixAccess(resultAssignment.expression(0),
+                outerLoop.variable, j);
+        if (a == null || b == null || c == null
+                || !hasShape(a, c.rows, b.columns)
+                || b.rows != a.columns || b.columns != c.columns
+                || !largeEnoughForTiling(a) || !largeEnoughForTiling(b)
+                || !largeEnoughForTiling(c)
+                || a.name.equals(c.name) || b.name.equals(c.name)) return false;
+
+        Address userILocation = lookup(outerLoop.variable);
+        Address iLocation = allocate(INT);
+        Address jLocation = allocate(INT);
+        Address kLocation = allocate(INT);
+        Value outerStart = load(userILocation);
+        Value outerLimit = readValue(outerLoop.limit);
+        Value innerLimit = readValue(innerLoop.limit);
+        Value dotLimit = readValue(dotLoop.limit);
+
+        String aliasSafe = matrixAliasSafeCondition(a, b, c);
+        if (aliasSafe == null) {
+            emitOptimizedMatrixPath(product, resultAssignment,
+                    outerStart, outerLimit, innerLimit, dotLimit,
+                    userILocation, iLocation, jLocation, kLocation,
+                    outerLoop.variable, j, k, a, b, c);
+        } else {
+            String optimized = label("matrix.alias.optimized");
+            String fallback = label("matrix.alias.fallback");
+            String merge = label("matrix.alias.end");
+            conditionalBranch(aliasSafe, optimized, fallback);
+            begin(optimized);
+            emitOptimizedMatrixPath(product, resultAssignment,
+                    outerStart, outerLimit, innerLimit, dotLimit,
+                    userILocation, iLocation, jLocation, kLocation,
+                    outerLoop.variable, j, k, a, b, c);
+            jump(merge);
+            begin(fallback);
+            emitScalarMatrixFallback(product, resultAssignment,
+                    outerStart, outerLimit, innerLimit, dotLimit,
+                    userILocation, iLocation, jLocation, kLocation,
+                    outerLoop.variable, j, k);
+            if (!function.terminated) jump(merge);
+            begin(merge);
+        }
+        return true;
+    }
+
+    private void emitOptimizedMatrixPath(
+            Splc.MulExprContext product,
+            Splc.AssignExprContext resultAssignment,
+            Value outerStart, Value outerLimit, Value innerLimit, Value dotLimit,
+            Address userILocation, Address iLocation, Address jLocation,
+            Address kLocation, String iVariable, String j, String k,
+            MatrixAccess a, MatrixAccess b, MatrixAccess c) {
+        Scope outerScope = new Scope();
+        function.scopes.push(outerScope);
+        outerScope.variables.put(iVariable, iLocation);
+        outerScope.variables.put(j, jLocation);
+        Scope innerScope = new Scope();
+        function.scopes.push(innerScope);
+        innerScope.variables.put(k, kLocation);
+        try {
+            store(jLocation, Value.integer(0));
+            store(kLocation, Value.integer(0));
+            if (usePackedB(a, b, c)) {
+                emitPackedBMatrixMultiplyKernel(product, resultAssignment,
+                        outerStart, outerLimit, innerLimit, dotLimit,
+                        iLocation, jLocation, kLocation,
+                        MATRIX_ROWS, MATRIX_VECTOR_LANES);
+            } else {
+                emitMatrixMultiplyKernel(product, resultAssignment, outerStart,
+                        outerLimit, innerLimit, dotLimit, iLocation, jLocation,
+                        kLocation, MATRIX_ROWS, MATRIX_VECTOR_LANES);
+            }
+            store(userILocation, outerLimit);
+            store(jLocation, innerLimit);
+            store(kLocation, dotLimit);
+        } finally {
+            function.scopes.pop();
+            function.scopes.pop();
+        }
+    }
+
+    private void emitScalarMatrixFallback(
+            Splc.MulExprContext product,
+            Splc.AssignExprContext resultAssignment,
+            Value outerStart, Value outerLimit, Value innerLimit, Value dotLimit,
+            Address userILocation, Address iLocation, Address jLocation,
+            Address kLocation, String iVariable, String j, String k) {
+        Scope outerScope = new Scope();
+        function.scopes.push(outerScope);
+        outerScope.variables.put(iVariable, iLocation);
+        outerScope.variables.put(j, jLocation);
+        Scope innerScope = new Scope();
+        function.scopes.push(innerScope);
+        innerScope.variables.put(k, kLocation);
+        try {
+            emitAffineLoop("matrix.fallback.i", outerStart, outerLimit,
+                    1, iLocation, ignored ->
+                    emitAffineLoop("matrix.fallback.j", Value.integer(0),
+                            innerLimit, 1, jLocation, jIndex -> {
+                                Value sum = new Value(INT, emitScalarMatrixDot(
+                                        product, dotLimit, kLocation, jIndex,
+                                        null, "0"));
+                                store(address(resultAssignment.expression(0)), sum);
+                            }));
+            store(userILocation, outerLimit);
+        } finally {
+            function.scopes.pop();
+            function.scopes.pop();
+        }
+    }
+
+    private static boolean usePackedB(
+            MatrixAccess a, MatrixAccess b, MatrixAccess c) {
+        if (MATRIX_PANEL_MODE >= 0) return MATRIX_PANEL_MODE > 0;
+        return a.rows >= MATRIX_ROWS * 4
+                && a.columns >= 64
+                && b.rows >= 64
+                && c.columns >= MATRIX_TILE;
+    }
+
+    private void emitMatrixMultiplyKernel(
+            Splc.MulExprContext product, Splc.AssignExprContext resultAssignment,
+            Value outerStart, Value outerLimit, Value innerLimit, Value dotLimit,
+            Address iLocation, Address jLocation, Address kLocation,
+            int rowCount, int lanes) {
+        emitAffineLoop("matrix.i", outerStart, outerLimit, rowCount,
+                null, iBase -> {
+            Value iEnd = clampedEnd(integerValue(iBase), outerLimit, rowCount);
+            Value[] rows = matrixRows(integerValue(iBase), iEnd, rowCount);
+            emitAffineLoop("matrix.j.tile", Value.integer(0), innerLimit,
+                    MATRIX_TILE, null, jBase -> {
+                        Value jEnd = clampedEnd(
+                                integerValue(jBase), innerLimit, MATRIX_TILE);
+                        String span = result("sub i32 " + jEnd.operand()
+                                + ", " + jBase);
+                        String remainder = result("srem i32 " + span + ", " + lanes);
+                        Value vectorEnd = integerValue(result("sub i32 "
+                                + jEnd.operand() + ", " + remainder));
+                        emitAffineLoop("matrix.vector.j", integerValue(jBase),
+                                vectorEnd, lanes, jLocation, jIndex -> {
+                                    String[] accumulators = emitMatrixMicrokernelDot(
+                                            product, dotLimit, kLocation, iLocation,
+                                            rows, lanes, jIndex, null, jBase);
+                                    for (int row = 0; row < rows.length; row++) {
+                                        store(iLocation, rows[row]);
+                                        Address destination = address(
+                                                resultAssignment.expression(0));
+                                        function.body.instruction("store "
+                                                + vectorType(lanes) + " "
+                                                + accumulators[row] + ", ptr "
+                                                + destination.pointer() + ", align 4");
+                                    }
+                                });
+                        emitAffineLoop("matrix.scalar.j", vectorEnd,
+                                jEnd, 1, jLocation, jIndex -> {
+                                    for (Value row : rows) {
+                                        store(iLocation, row);
+                                        Value scalarSum = new Value(INT,
+                                                emitScalarMatrixDot(product, dotLimit,
+                                                        kLocation, jIndex, null, jBase));
+                                        store(address(resultAssignment.expression(0)),
+                                                scalarSum);
+                                    }
+                                });
+                    });
+        });
+    }
+
+    private void emitPackedBMatrixMultiplyKernel(
+            Splc.MulExprContext product, Splc.AssignExprContext resultAssignment,
+            Value outerStart, Value outerLimit, Value innerLimit, Value dotLimit,
+            Address iLocation, Address jLocation, Address kLocation,
+            int rowCount, int lanes) {
+        emitAffineLoop("matrix.pack.j.tile", Value.integer(0), innerLimit,
+                MATRIX_TILE, null, jBase -> {
+                    Value jEnd = clampedEnd(
+                            integerValue(jBase), innerLimit, MATRIX_TILE);
+                    String span = result("sub i32 " + jEnd.operand()
+                            + ", " + jBase);
+                    String remainder = result("srem i32 " + span + ", " + lanes);
+                    String vectorSpan = result("sub i32 " + span + ", " + remainder);
+                    String absoluteVectorEnd = result("add i32 " + jBase
+                            + ", " + vectorSpan);
+                    String stack = result("call ptr @llvm.stacksave.p0()");
+                    String panel = result("alloca [32 x i32], i32 "
+                            + dotLimit.operand());
+                    emitAffineLoop("matrix.pack.k", Value.integer(0), dotLimit,
+                            1, kLocation, kIndex -> {
+                            emitAffineLoop("matrix.pack.vector.j", Value.integer(0),
+                                    integerValue(vectorSpan), lanes, null, localJ -> {
+                                        String absoluteJ = result("add i32 "
+                                                + jBase + ", " + localJ);
+                                        store(jLocation, new Value(INT, absoluteJ));
+                                        String source = address(
+                                                product.expression(1)).pointer();
+                                        String value = result("load " + vectorType(lanes)
+                                                + ", ptr " + source + ", align 4");
+                                        String row = result("getelementptr [32 x i32], ptr "
+                                                + panel + ", i32 " + kIndex);
+                                        String packed = result("getelementptr i32, ptr "
+                                                + row + ", i32 " + localJ);
+                                        function.body.instruction("store " + vectorType(lanes)
+                                                + " " + value + ", ptr " + packed
+                                                + ", align 4");
+                                    });
+                            emitAffineLoop("matrix.pack.scalar.tail.j",
+                                    integerValue(vectorSpan), integerValue(span),
+                                    1, null, localJ -> {
+                                        String absoluteJ = result("add i32 "
+                                                + jBase + ", " + localJ);
+                                        store(jLocation, new Value(INT, absoluteJ));
+                                        Value value = load(address(product.expression(1)));
+                                        String row = result("getelementptr [32 x i32], ptr "
+                                                + panel + ", i32 " + kIndex);
+                                        String packed = result("getelementptr i32, ptr "
+                                                + row + ", i32 " + localJ);
+                                        store(new Address(INT, packed), value);
+                                    });
+                    });
+                    Value vectorEnd = integerValue(absoluteVectorEnd);
+                    emitAffineLoop("matrix.pack.vector.j", integerValue(jBase),
+                            vectorEnd, lanes, jLocation, jIndex ->
+                            emitAffineLoop("matrix.pack.i", outerStart, outerLimit,
+                                    rowCount, null, iBase -> {
+                                        Value iEnd = clampedEnd(integerValue(iBase),
+                                                outerLimit, rowCount);
+                                        Value[] rows = matrixRows(
+                                                integerValue(iBase), iEnd, rowCount);
+                                        String[] accumulators = emitMatrixMicrokernelDot(
+                                                product, dotLimit, kLocation, iLocation,
+                                                rows, lanes, jIndex, panel, jBase);
+                                        for (int row = 0; row < rows.length; row++) {
+                                            store(iLocation, rows[row]);
+                                            Address destination = address(
+                                                    resultAssignment.expression(0));
+                                            function.body.instruction("store "
+                                                    + vectorType(lanes) + " "
+                                                    + accumulators[row] + ", ptr "
+                                                    + destination.pointer() + ", align 4");
+                                        }
+                                    }));
+                    emitAffineLoop("matrix.pack.scalar.j", vectorEnd,
+                            jEnd, 1, jLocation, jIndex ->
+                            emitAffineLoop("matrix.pack.i.tail", outerStart, outerLimit,
+                                    rowCount, null, iBase -> {
+                                        Value iEnd = clampedEnd(integerValue(iBase),
+                                                outerLimit, rowCount);
+                                        Value[] rows = matrixRows(
+                                                integerValue(iBase), iEnd, rowCount);
+                                        for (Value row : rows) {
+                                            store(iLocation, row);
+                                            Value scalarSum = new Value(INT,
+                                                    emitScalarMatrixDot(product, dotLimit,
+                                                            kLocation, jIndex, panel, jBase));
+                                            store(address(resultAssignment.expression(0)),
+                                                    scalarSum);
+                                        }
+                                    }));
+                    function.body.instruction("call void @llvm.stackrestore.p0(ptr "
+                            + stack + ")");
+                });
+    }
+
+    private Value[] matrixRows(Value base, Value end, int rowCount) {
+        var rows = new Value[rowCount];
+        rows[0] = base;
+        for (int row = 1; row < rowCount; row++) {
+            String candidate = result("add i32 " + base.operand() + ", " + row);
+            String available = result("icmp slt i32 " + candidate + ", " + end.operand());
+            rows[row] = integerValue(result("select i1 " + available
+                    + ", i32 " + candidate + ", i32 " + base.operand()));
+        }
+        return rows;
+    }
+
+    private String[] emitMatrixMicrokernelDot(
+            Splc.MulExprContext product, Value dotLimit, Address kLocation,
+            Address iLocation, Value[] rows, int lanes, String jValue,
+            String packedBPointer, String tileBase) {
+        store(kLocation, Value.integer(0));
+        if (MATRIX_K_TILE == 0) {
+            var initial = new String[rows.length];
+            java.util.Arrays.fill(initial, "zeroinitializer");
+            return emitMatrixMicrokernelRange(product, Value.integer(0), dotLimit,
+                    kLocation, iLocation, rows, lanes, jValue,
+                    packedBPointer, tileBase, initial);
+        }
+
+        var slots = new String[rows.length];
+        for (int row = 0; row < rows.length; row++) {
+            slots[row] = temp();
+            function.body.allocate(slots[row], vectorType(lanes));
+            function.body.instruction("store " + vectorType(lanes)
+                    + " zeroinitializer, ptr " + slots[row] + ", align 4");
+        }
+        emitAffineLoop("matrix.k.block", Value.integer(0), dotLimit,
+                MATRIX_K_TILE, null, kBase -> {
+                    Value kEnd = clampedEnd(integerValue(kBase), dotLimit,
+                            MATRIX_K_TILE);
+                    var accumulators = new String[rows.length];
+                    for (int row = 0; row < rows.length; row++) {
+                        accumulators[row] = result("load " + vectorType(lanes)
+                                + ", ptr " + slots[row] + ", align 4");
+                    }
+                    String[] updated = emitMatrixMicrokernelRange(
+                            product, integerValue(kBase), kEnd, kLocation,
+                            iLocation, rows, lanes, jValue,
+                            packedBPointer, tileBase, accumulators);
+                    for (int row = 0; row < rows.length; row++) {
+                        function.body.instruction("store " + vectorType(lanes)
+                                + " " + updated[row] + ", ptr " + slots[row]
+                                + ", align 4");
+                    }
+                });
+        var resultAccumulators = new String[rows.length];
+        for (int row = 0; row < rows.length; row++) {
+            resultAccumulators[row] = result("load " + vectorType(lanes)
+                    + ", ptr " + slots[row] + ", align 4");
+        }
+        return resultAccumulators;
+    }
+
+    private String[] emitMatrixMicrokernelRange(
+            Splc.MulExprContext product, Value kStart, Value kEnd,
+            Address kLocation, Address iLocation, Value[] rows, int lanes,
+            String jValue, String packedBPointer, String tileBase,
+            String[] initialAccumulators) {
+        String prefix = "matrix.vector." + rows.length + "x" + lanes;
+        String head = label(prefix + ".k");
+        String exit = label(prefix + ".k.exit");
+        String predecessor = function.currentBlock;
+        store(kLocation, kStart);
+        String initialCondition = result("icmp slt i32 " + kStart.operand()
+                + ", " + kEnd.operand());
+        conditionalBranch(initialCondition, head, exit);
+        begin(head);
+        String next = temp();
+        String kValue = temp();
+        String[] accumulators = new String[rows.length];
+        String[] nextAccumulators = new String[rows.length];
+        function.body.instruction(kValue + " = phi i32 [ " + kStart.operand()
+                + ", %" + predecessor
+                + " ], [ " + next + ", %" + head + " ]");
+        for (int row = 0; row < rows.length; row++) {
+            accumulators[row] = temp();
+            nextAccumulators[row] = temp();
+            function.body.instruction(accumulators[row]
+                    + " = phi " + vectorType(lanes) + " [ "
+                    + initialAccumulators[row] + ", %"
+                    + predecessor + " ], [ " + nextAccumulators[row]
+                    + ", %" + head + " ]");
+        }
+        store(kLocation, new Value(INT, kValue));
+        String right = matrixBPointer(product, kValue, jValue,
+                packedBPointer, tileBase);
+        String rightVector = result("load " + vectorType(lanes) + ", ptr "
+                + right + ", align 4");
+        for (int row = 0; row < rows.length; row++) {
+            store(iLocation, rows[row]);
+            Value left = readValue(product.expression(0));
+            String splat = emitVectorSplat(left, lanes);
+            String term = result("mul " + vectorType(lanes) + " "
+                    + splat + ", " + rightVector);
+            function.body.instruction(nextAccumulators[row]
+                    + " = add " + vectorType(lanes) + " "
+                    + accumulators[row] + ", " + term);
+        }
+        function.body.instruction(next + " = add i32 " + kValue + ", 1");
+        String condition = result("icmp slt i32 " + next + ", " + kEnd.operand());
+        conditionalBranch(condition, head, exit);
+        begin(exit);
+        String exitK = result("phi i32 [ " + kStart.operand() + ", %"
+                + predecessor + " ], [ "
+                + next + ", %" + head + " ]");
+        var resultAccumulators = new String[rows.length];
+        for (int row = 0; row < rows.length; row++) {
+            resultAccumulators[row] = result("phi " + vectorType(lanes)
+                    + " [ " + initialAccumulators[row] + ", %"
+                    + predecessor + " ], [ " + nextAccumulators[row]
+                    + ", %" + head + " ]");
+        }
+        store(kLocation, new Value(INT, exitK));
+        return resultAccumulators;
+    }
+
+    private String emitScalarMatrixDot(Splc.MulExprContext product, Value dotLimit,
+                                       Address kLocation, String jValue,
+                                       String packedBPointer, String tileBase) {
+        store(kLocation, Value.integer(0));
+        String head = label("matrix.scalar.k");
+        String exit = label("matrix.scalar.k.exit");
+        String predecessor = function.currentBlock;
+        String initialCondition = result("icmp slt i32 0, " + dotLimit.operand());
+        conditionalBranch(initialCondition, head, exit);
+        begin(head);
+        String next = temp();
+        String kValue = temp();
+        String accumulator = temp();
+        String accumulatorNext = temp();
+        function.body.instruction(kValue + " = phi i32 [ 0, %" + predecessor
+                + " ], [ " + next + ", %" + head + " ]");
+        function.body.instruction(accumulator + " = phi i32"
+                + " [ 0, %"
+                + predecessor + " ], [ " + accumulatorNext + ", %" + head + " ]");
+        store(kLocation, new Value(INT, kValue));
+        Value left = readValue(product.expression(0));
+        String rightPointer = matrixBPointer(product, kValue, jValue,
+                packedBPointer, tileBase);
+        Value right = new Value(INT, result("load i32, ptr "
+                + rightPointer + ", align 4"));
+        function.body.instruction(accumulatorNext + " = add i32 " + accumulator
+                + ", " + multiply(left, right).operand());
+        function.body.instruction(next + " = add i32 " + kValue + ", 1");
+        String condition = result("icmp slt i32 " + next + ", " + dotLimit.operand());
+        conditionalBranch(condition, head, exit);
+        begin(exit);
+        String exitK = result("phi i32 [ 0, %" + predecessor + " ], [ "
+                + next + ", %" + head + " ]");
+        String resultValue = result("phi i32 [ 0, %"
+                + predecessor + " ], [ " + accumulatorNext + ", %" + head + " ]");
+        store(kLocation, new Value(INT, exitK));
+        return resultValue;
+    }
+
+    private String matrixBPointer(
+            Splc.MulExprContext product, String kValue, String jValue,
+            String packedBPointer, String tileBase) {
+        if (packedBPointer == null) {
+            return address(product.expression(1)).pointer();
+        }
+        String localJ = result("sub i32 " + jValue + ", " + tileBase);
+        String row = result("getelementptr [32 x i32], ptr "
+                + packedBPointer + ", i32 " + kValue);
+        return result("getelementptr i32, ptr " + row + ", i32 " + localJ);
+    }
+
+    private String emitVectorSplat(Value scalar, int lanes) {
+        String firstLane = result("insertelement " + vectorType(lanes)
+                + " poison, i32 "
+                + scalar.operand() + ", i32 0");
+        return result("shufflevector " + vectorType(lanes) + " " + firstLane
+                + ", " + vectorType(lanes) + " poison, "
+                + vectorType(lanes) + " zeroinitializer");
+    }
+
+    private static String vectorType(int lanes) {
+        return "<" + lanes + " x i32>";
+    }
+
+    private Value clampedEnd(Value base, Value limit, int step) {
+        String candidate = result("add i32 " + base.operand() + ", " + step);
+        String full = result("icmp slt i32 " + candidate + ", " + limit.operand());
+        return new Value(INT, result("select i1 " + full + ", i32 " + candidate
+                + ", i32 " + limit.operand()));
+    }
+
+    private void emitAffineLoop(String prefix, Value initial, Value limit, int step,
+                                Address carriedSlot, LoopBody body) {
+        String head = label(prefix);
+        String exit = label(prefix + ".exit");
+        String predecessor = function.currentBlock;
+        if (carriedSlot != null) store(carriedSlot, initial);
+        String initialCondition = result("icmp slt i32 " + initial.operand() + ", "
+                + limit.operand());
+        conditionalBranch(initialCondition, head, exit);
+        begin(head);
+        String next = temp();
+        String index = temp();
+        int phiIndex = function.body.instructionCount(head);
+        function.body.instruction(index + " = phi i32 [ " + initial.operand()
+                + ", %" + predecessor + " ], [ " + next + ", %" + head + " ]");
+        if (carriedSlot != null) store(carriedSlot, new Value(INT, index));
+        function.body.instruction(next + " = add i32 " + index + ", " + step);
+        body.emit(index);
+        if (!function.terminated) {
+            String latch = function.currentBlock;
+            function.body.replaceInstruction(head, phiIndex, index + " = phi i32 [ "
+                    + initial.operand() + ", %" + predecessor + " ], [ " + next
+                    + ", %" + latch + " ]");
+            String condition = result("icmp slt i32 " + next + ", " + limit.operand());
+            conditionalBranch(condition, head, exit);
+            begin(exit);
+            if (carriedSlot != null) {
+                String exitIndex = result("phi i32 [ " + initial.operand() + ", %"
+                        + predecessor + " ], [ " + next + ", %" + latch + " ]");
+                store(carriedSlot, new Value(INT, exitIndex));
+            }
+            return;
+        }
+        begin(exit);
+    }
+
+    private static CountedLoop countedLoop(Splc.WhileStatementContext loop) {
+        Splc.ExpressionContext condition = unwrap(loop.expression());
+        if (!(condition instanceof Splc.RelationExprContext relation)
+                || relation.op.getType() != Splc.LT
+                || !(variableName(relation.expression(0)) != null)) return null;
+        return new CountedLoop(variableName(relation.expression(0)),
+                unwrap(relation.expression(1)));
+    }
+
+    private static Splc.LocalVarDefContext localDefinition(Splc.StatementContext statement) {
+        return statement.localVarDef();
+    }
+
+    private static Splc.WhileStatementContext whileLoop(Splc.StatementContext statement) {
+        return statement.whileStatement();
+    }
+
+    private static Splc.ExpressionStatementContext expressionStatement(
+            Splc.StatementContext statement) {
+        return statement.expressionStatement();
+    }
+
+    private static boolean simpleBound(Splc.ExpressionContext expression) {
+        expression = unwrap(expression);
+        return expression instanceof Splc.IntLiteralContext
+                || expression instanceof Splc.NameExprContext;
+    }
+
+    private static boolean zeroInitializer(Splc.LocalVarDefContext definition) {
+        if (definition.expression() == null) return false;
+        Splc.ExpressionContext value = unwrap(definition.expression());
+        return value instanceof Splc.IntLiteralContext literal
+                && new BigInteger(literal.Number().getText()).signum() == 0;
+    }
+
+    private static boolean incrementByOne(Splc.ExpressionContext expression,
+                                          String variable) {
+        if (!(unwrap(expression) instanceof Splc.AssignExprContext assignment)
+                || !variable.equals(variableName(assignment.expression(0)))
+                || !(assignment.expression(1) instanceof Splc.AddExprContext addition)
+                || addition.op.getType() != Splc.PLUS) return false;
+        String left = variableName(addition.expression(0));
+        String right = variableName(addition.expression(1));
+        return (variable.equals(left) && integerConstant(addition.expression(1)) == 1)
+                || (variable.equals(right) && integerConstant(addition.expression(0)) == 1);
+    }
+
+    private static Integer integerConstant(Splc.ExpressionContext expression) {
+        expression = unwrap(expression);
+        if (!(expression instanceof Splc.IntLiteralContext literal)) return null;
+        return new BigInteger(literal.Number().getText()).intValue();
+    }
+
+    private static Value integerValue(String operand) {
+        return new Value(INT, operand);
+    }
+
+    private static String variableName(Splc.ExpressionContext expression) {
+        expression = unwrap(expression);
+        return expression instanceof Splc.NameExprContext name
+                ? name.Identifier().getText() : null;
+    }
+
+    private static Splc.ExpressionContext unwrap(Splc.ExpressionContext expression) {
+        while (expression instanceof Splc.ParenExprContext paren) {
+            expression = paren.expression();
+        }
+        return expression;
+    }
+
+    private MatrixAccess matrixAccess(Splc.ExpressionContext expression,
+                                      String row, String column) {
+        if (!(unwrap(expression) instanceof Splc.SubscriptExprContext outer)
+                || !column.equals(variableName(outer.expression(1)))
+                || !(unwrap(outer.expression(0)) instanceof Splc.SubscriptExprContext inner)
+                || !row.equals(variableName(inner.expression(1)))
+                || !(unwrap(inner.expression(0)) instanceof Splc.NameExprContext base)) {
+            return null;
+        }
+        Address address = lookup(base.Identifier().getText());
+        if (!(address.type() instanceof ArrayType rows) || !(rows.element() instanceof ArrayType columns)
+                || columns.element() != INT) return null;
+        try {
+            return new MatrixAccess(base.Identifier().getText(), expression, address,
+                    Integer.parseInt(rows.length()), Integer.parseInt(columns.length()));
+        } catch (NumberFormatException ignored) {
+            return null;
+        }
+    }
+
+    private boolean purePointwiseExpression(Splc.ExpressionContext expression,
+                                            String row, String column) {
+        expression = unwrap(expression);
+        if (expression instanceof Splc.IntLiteralContext
+                || expression instanceof Splc.NameExprContext) return true;
+        if (expression instanceof Splc.SubscriptExprContext) {
+            return matrixAccess(expression, row, column) != null;
+        }
+        if (expression instanceof Splc.UnaryExprContext unary) {
+            return unary.op.getType() != Splc.NOT
+                    && purePointwiseExpression(unary.expression(), row, column);
+        }
+        if (expression instanceof Splc.MulExprContext binary) {
+            return purePointwiseExpression(binary.expression(0), row, column)
+                    && purePointwiseExpression(binary.expression(1), row, column);
+        }
+        if (expression instanceof Splc.AddExprContext binary) {
+            return purePointwiseExpression(binary.expression(0), row, column)
+                    && purePointwiseExpression(binary.expression(1), row, column);
+        }
+        if (expression instanceof Splc.PowerExprContext power) {
+            return purePointwiseExpression(power.expression(0), row, column)
+                    && simpleBound(power.expression(1));
+        }
+        return false;
+    }
+
+    private static boolean largeEnoughForTiling(MatrixAccess access) {
+        return access.rows >= MATRIX_TILE && access.columns >= MATRIX_TILE;
+    }
+
+    private static boolean hasShape(MatrixAccess access, int rows, int columns) {
+        return access.rows == rows && access.columns == columns;
+    }
+
+    private String matrixAliasSafeCondition(
+            MatrixAccess a, MatrixAccess b, MatrixAccess c) {
+        String cFromA = disjointRegionCondition(c, a);
+        String cFromB = disjointRegionCondition(c, b);
+        if ("true".equals(cFromA)) return "true".equals(cFromB) ? null : cFromB;
+        if ("true".equals(cFromB)) return cFromA;
+        if ("false".equals(cFromA) || "false".equals(cFromB)) {
+            return "false";
+        }
+        return result("and i1 " + cFromA + ", " + cFromB);
+    }
+
+    private String disjointRegionCondition(MatrixAccess first,
+                                           MatrixAccess second) {
+        String firstPointer = first.address.pointer();
+        String secondPointer = second.address.pointer();
+        if (firstPointer.equals(secondPointer)) return "false";
+        boolean firstRuntime = firstPointer.matches("%arg[0-9]+");
+        boolean secondRuntime = secondPointer.matches("%arg[0-9]+");
+        if (!firstRuntime && !secondRuntime) return "true";
+        String firstInt = result("ptrtoint ptr " + firstPointer + " to i64");
+        String secondInt = result("ptrtoint ptr " + secondPointer + " to i64");
+        String below = result("icmp slt i64 " + firstInt + ", " + secondInt);
+        String forward = result("sub i64 " + secondInt + ", " + firstInt);
+        String backward = result("sub i64 " + firstInt + ", " + secondInt);
+        String distance = result("select i1 " + below + ", i64 " + forward
+                + ", i64 " + backward);
+        long required = Math.max(matrixBytes(first), matrixBytes(second));
+        return result("icmp sge i64 " + distance + ", " + required);
+    }
+
+    private static long matrixBytes(MatrixAccess access) {
+        return Math.multiplyExact(Math.multiplyExact(
+                (long) access.rows, access.columns), Integer.BYTES);
+    }
+
+    private record CountedLoop(String variable, Splc.ExpressionContext limit) {}
+    private record MatrixAccess(String name, Splc.ExpressionContext expression,
+                                Address address, int rows, int columns) {}
 
     @Override
     public Void visitReturnStatement(Splc.ReturnStatementContext ctx) {
