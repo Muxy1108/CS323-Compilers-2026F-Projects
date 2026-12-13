@@ -87,6 +87,7 @@ final class FunctionInliner {
                 String callerBlock = null;
                 String currentBlock = null;
                 int budget = budgets.getOrDefault(callerName, MAX_INLINE_GROWTH);
+                boolean callerChanged = false;
                 var callerRecursion = recursionUses.computeIfAbsent(
                         callerName, ignored -> new HashMap<>());
                 for (String original : caller.body().split("\n", -1)) {
@@ -117,6 +118,7 @@ final class FunctionInliner {
                         continue;
                     }
                     changed = true;
+                    callerChanged = true;
                     rewritten.addAll(expansion.instructions());
                     if (call.group(1) != null && expansion.returnedValue() != null) {
                         callResults.put(call.group(1), expansion.returnedValue());
@@ -131,7 +133,8 @@ final class FunctionInliner {
                     }
                 }
                 budgets.put(callerName, budget);
-                if (!rewritten.isEmpty()) {
+                if (!rewritten.isEmpty()
+                        && (callerChanged || !OptimizationOptions.REOPTIMIZE_CHANGED_CALLERS)) {
                     if (!redirectedPredecessors.isEmpty()) {
                         for (int index : callerPhis) {
                             rewritten.set(index, rewritePhi(rewritten.get(index), redirectedPredecessors));

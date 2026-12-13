@@ -1218,8 +1218,7 @@ public class IRGenerator extends SplcBaseVisitor<Void> {
         Value base = value(ctx.expression(0));
         Value exponent = value(ctx.expression(1));
         Integer power = exponent.constant();
-        // Limit code growth for variable bases. Constant products emit no instructions.
-        if (power == null || (power > 16 && base.constant() == null)) {
+        if (power == null || (base.constant() == null && !expandPower(power))) {
             expressionResult = new Value(INT, result("call i32 @__spl_pow("
                     + base.typed() + ", " + exponent.typed() + ")"));
         } else if (power < 0) {
@@ -1228,6 +1227,14 @@ public class IRGenerator extends SplcBaseVisitor<Void> {
             expressionResult = emitPower(base, power);
         }
         return null;
+    }
+
+    private static boolean expandPower(int power) {
+        if (power <= 1) return true;
+        if (!OptimizationOptions.COST_CONSTANT_POWER) return power <= 16;
+        // One square per remaining bit, plus a multiply for each remaining set bit.
+        int multiplies = 31 - Integer.numberOfLeadingZeros(power) + Integer.bitCount(power) - 1;
+        return multiplies <= 7;
     }
 
     private Value emitPower(Value base, int power) {

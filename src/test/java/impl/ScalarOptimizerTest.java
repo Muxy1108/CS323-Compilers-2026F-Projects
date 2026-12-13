@@ -17,6 +17,7 @@ public final class ScalarOptimizerTest {
         multilevelInductionRequiresNoWrap();
         loopLoadsRespectAliases();
         blockLoadsRespectAliases();
+        unknownPointersAreNotIdentical();
         dynamicAliasesUseAffineOffsets();
         overwrittenDynamicStoresAreRemoved();
         dynamicRangesSeparateDisjointSubobjects();
@@ -27,15 +28,19 @@ public final class ScalarOptimizerTest {
         storeLoopVectorized();
         multipleSourceStoreVectorized();
         matrixLoopsTiledAndVectorized();
+        outerLoopVersionGuard();
+        guardedAffineAddressRecurrence();
         parameterMatrixAliasVersioned();
         fusionCostModelUsesAliasAndMachineCosts();
         memoryFusionCostModelKeepsStreamsSeparate();
         rangeAwareFusionUsesConstantSubobjects();
         crossBlockLoadsMeetAtJoins();
+        differentStoresAtJoin();
         callsInvalidateOnlyTheirWrites();
         smallFunctionInlined();
         tailRecursionConverted();
         constantArgumentsSpecialized();
+        boundedPowerExpansion();
         System.out.println("[PASS] aggregate SROA/CSE/DCE and loop address optimization");
     }
 
@@ -173,6 +178,130 @@ public final class ScalarOptimizerTest {
                 "%v8 = call ptr @base()\n  %v1 = getelementptr [4 x [8 x i32]], ptr %v8");
         require(!ScalarOptimizer.optimize(varyingBase).contains("phi ptr"),
                 "the initial address cannot depend on a pointer defined inside the loop");
+    }
+
+    private static void differentStoresAtJoin() {
+        String input = """
+                entry:
+                  %v0 = icmp ne i32 %arg0, 0
+                  br i1 %v0, label %left, label %right
+                left:
+                  store i32 4, ptr @a
+                  br label %join
+                right:
+                  store i32 17, ptr @a
+                  br label %join
+                join:
+                  %v1 = load i32, ptr @a
+                  ret i32 %v1
+                """;
+        String output = ScalarOptimizer.optimize(input);
+        if (OptimizationOptions.FORWARD_JOIN_VALUES) {
+            require(output.contains("phi i32") && !output.contains("load i32"),
+                    "known per-edge values should replace the join load:\n" + output);
+        }
+        String clobbered = ScalarOptimizer.optimize(input.replace("  %v1 = load",
+                "  call void @unknown()\n  %v1 = load"));
+        require(clobbered.contains("load i32"),
+                "an unknown call at the join must keep the reload:\n" + clobbered);
+    }
+
+    private static void boundedPowerExpansion() {
+        String output = generate("""
+                int main0() {
+                    int x = read();
+                    write(x ^ 32);
+                    write(x ^ 2147483647);
+                    return 0;
+                }
+                """);
+        require(output.contains(", i32 2147483647)"),
+                "a dense exponent should stay within the code-growth budget:\n" + output);
+        if (OptimizationOptions.COST_CONSTANT_POWER) {
+            require(!output.contains(", i32 32)") && count(output, "mul i32") == 5,
+                    "a sparse exponent of 32 needs five squares:\n" + output);
+        }
+    }
+
+    private static void outerLoopVersionGuard() {
+        String input = """
+                int a[128];
+                int b[128];
+                int main0() {
+                    int rounds = read();
+                    int limit = read();
+                    int r = 0;
+                    int sum = 10;
+                    while (r < rounds) {
+                        int i = 0;
+                        while (i < limit) {
+                            sum = sum + a[i] * b[i];
+                            i = i + 1;
+                        }
+                        r = r + 1;
+                    }
+                    write(sum + r);
+                    return 0;
+                }
+                """;
+        String ir = generate(input);
+        if (Boolean.parseBoolean(System.getProperty("p6.loop.hoist-version-guard", "true"))
+                && Boolean.parseBoolean(System.getProperty("p6.vector.short-dot", "true"))) {
+            require(ir.contains("\nguard.dispatch.") && ir.contains("load <8 x i32>"),
+                    "an invariant length should choose the outer loop version:\n" + ir);
+        }
+        require(!generate(input.replace("while (i < limit)", "while (i < limit + r)"))
+                        .contains("\nguard.dispatch."),
+                "the inner length depends on the outer induction variable");
+        require(!generate(input.replace("r = r + 1;", "write(r); r = r + 1;"))
+                        .contains("\nguard.dispatch."),
+                "outer loops with calls are outside the versioning policy");
+    }
+
+    private static void guardedAffineAddressRecurrence() {
+        String kernel = """
+                int a[64];
+                int scan(int n) {
+                    if (62 <= n) {
+                        return 0;
+                    }
+                    int i = 1;
+                    int sum = 0;
+                    while (i < n) {
+                        sum = sum + a[i + 2] + a[i - 1];
+                        i = i + 1;
+                    }
+                    return sum;
+                }
+                """;
+        String guarded = generate(kernel);
+        require(count(guarded, "phi ptr") == 1 && guarded.contains("icmp ne ptr")
+                        && guarded.contains(", i64 -3"),
+                "both offsets should share one checked recurrence:\n" + guarded);
+
+        String bypass = generate(kernel.replace("62 <= n", "62 <= n && read()"));
+        require(bypass.contains("add i32") && (!bypass.contains(", i64 -3")
+                        || bypass.contains("2147483646") && bypass.contains("offset.dispatch.")),
+                "bypassing the source guard must retain unchecked integer indexing:\n" + bypass);
+
+        String reverse = generate("""
+                int a[64];
+                int scan(int n) {
+                    if (n < 2) {
+                        return 0;
+                    }
+                    int i = 60;
+                    int sum = 0;
+                    while (i >= n) {
+                        sum = sum + a[i - 2] + a[i + 1];
+                        i = i - 2;
+                    }
+                    return sum;
+                }
+                """);
+        require(count(reverse, "phi ptr") == 1 && reverse.contains(", i64 -2")
+                        && reverse.contains(", i64 3"),
+                "a guarded lower bound should admit a reverse stride:\n" + reverse);
     }
 
     private static void loopLoadsRespectAliases() {
@@ -342,6 +471,18 @@ public final class ScalarOptimizerTest {
                 "both branch overwrites must remain:\n" + output);
     }
 
+    private static void unknownPointersAreNotIdentical() {
+        String output = ScalarOptimizer.optimize("""
+                entry:
+                  store i32 11, ptr %arg0
+                  %v0 = load i32, ptr %arg1
+                  store i32 22, ptr %arg2
+                  ret i32 %v0
+                """);
+        require(output.contains("load i32, ptr %arg1") && output.contains("store i32 11"),
+                "different pointer parameters may alias but need not be identical:\n" + output);
+    }
+
     private static void dynamicLoopPartiallyUnrolled() {
         String input = String.join("\n",
                 "entry:",
@@ -387,10 +528,29 @@ public final class ScalarOptimizerTest {
         String output = ScalarOptimizer.optimize(input);
         require(output.contains("load <8 x i32>"),
                 "eligible reduction should use an 8-lane vector load:\n" + output);
+        require(output.contains("align 4") && !output.contains("align 16"),
+                "a base address alone cannot prove vector alignment:\n" + output);
         require(output.contains("extractelement <8 x i32>"),
                 "vector accumulator should reduce through horizontal extracts:\n" + output);
+        String repeated = ScalarOptimizer.optimize(output);
+        require(repeated.contains("label %simd.init.") && repeated.contains(", %simd.init."),
+                "CFG cleanup must keep vector accumulator initialization behind the guard:\n" + repeated);
         require(output.contains("load i32"),
                 "scalar remainder loop must remain for non-multiple trip counts:\n" + output);
+
+        // Make the body too large for the full-unroll budget. The constant
+        // bound still rules out SIMD before any vector CFG is emitted.
+        var arithmetic = new StringBuilder();
+        String value = "%v4";
+        for (int i = 10; i < 18; i++) {
+            arithmetic.append("  %v").append(i).append(" = mul i32 ")
+                    .append(value).append(", 3\n");
+            value = "%v" + i;
+        }
+        String shortLoop = input.replace("%arg0", "7").replace("  %v5 = mul i32 %v4, 3",
+                arithmetic + "  %v5 = mul i32 " + value + ", 3");
+        require(!ScalarOptimizer.optimize(shortLoop).contains("<8 x i32>"),
+                "a trip count below the SIMD width must keep scalar execution");
     }
 
     private static void dotProductVectorized() {
@@ -418,6 +578,13 @@ public final class ScalarOptimizerTest {
                 "dot product should issue two vector loads:\n" + output);
         require(output.contains("mul <8 x i32>"),
                 "dot product should multiply vector lanes:\n" + output);
+        if (Boolean.parseBoolean(System.getProperty("p6.vector.short-dot", "true"))) {
+            require(count(output, "\nsimd.short.") == 7 && output.contains("\nsimd.tail."),
+                    "short dot products should have guarded scalar steps and a separate vector tail:\n" + output);
+            String repeated = ScalarOptimizer.optimize(output);
+            require(count(repeated, "load <8 x i32>") == 2,
+                    "reoptimization must not vectorize the bounded scalar tail:\n" + repeated);
+        }
     }
 
     private static void storeLoopVectorized() {
@@ -446,7 +613,9 @@ public final class ScalarOptimizerTest {
         require(output.contains("store i32"),
                 "scalar remainder loop must retain scalar stores:\n" + output);
         require(output.contains("ptrtoint") && output.contains("select i1"),
-                "pointer arrays should receive alignment and alias guards:\n" + output);
+                "pointer arrays must retain runtime alias guards:\n" + output);
+        require(output.contains("phi ptr") && output.contains("icmp ne ptr"),
+                "overlapping arrays should use scalar pointer recurrence:\n" + output);
     }
 
     private static void multipleSourceStoreVectorized() {
@@ -648,7 +817,12 @@ public final class ScalarOptimizerTest {
                 "both incoming edges should preserve the load:\n" + optimized);
         String conflicting = ScalarOptimizer.optimize(body.replace(
                 "store i32 %arg2, ptr @b", "store i32 %arg2, ptr @a"));
-        require(conflicting.contains("%v1 = load"), "a conflicting edge must retain the join load");
+        if (OptimizationOptions.FORWARD_JOIN_VALUES) {
+            require(conflicting.contains("phi i32") && !conflicting.contains("%v1 = load"),
+                    "a known overwrite on one edge must select the edge value");
+        } else {
+            require(conflicting.contains("%v1 = load"), "a conflicting edge must retain the join load");
+        }
     }
 
     private static void callsInvalidateOnlyTheirWrites() {

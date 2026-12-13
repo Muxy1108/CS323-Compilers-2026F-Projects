@@ -19,6 +19,9 @@ final class ScalarOptimizer {
     private static final Pattern BRANCH_TARGET = Pattern.compile("label %([^, ]+)");
     private static final boolean REGION_MATRIX_OPTIMIZATIONS = Boolean.parseBoolean(
             System.getProperty("p6.matrix.region.optimize", "true"));
+    private static final boolean HOIST_LOOP_VERSION_GUARDS = Boolean.parseBoolean(
+            System.getProperty("p6.loop.hoist-version-guard", "true"));
+    private static final boolean HOIST_AFFINE_VERSION_GUARDS = Boolean.getBoolean("p6.loop.hoist-affine-guard");
 
     private record Edge(String from, String to) {}
     private record Fact(Long constant) {}
@@ -91,15 +94,18 @@ final class ScalarOptimizer {
         pass.rewrite();
         if (pass.rewriteSucceeded) {
             pass.cleanControlFlow();
+            if (OptimizationOptions.EARLY_COUNTED_REDUCTION) pass.collapseCountedReductions();
             pass.inferLoopIndexRanges();
             LoopUnroller.unroll(pass.blocks, pass.indexRanges);
             pass.inferLoopIndexRanges();
             pass.hoistLoopInvariantExpressions();
             pass.eliminateOverwrittenStores();
+            if (OptimizationOptions.VERSION_AFFINE_OFFSETS) pass.versionAffineOffsetLoop();
             pass.strengthReduceLoopAddresses();
             pass.eliminateCommonExpressions();
             pass.forwardLoads();
             pass.collapseCountedReductions();
+            if (HOIST_LOOP_VERSION_GUARDS) pass.hoistLoopVersionGuard();
         }
         return pass.removeDeadDefinitions();
     }
@@ -346,7 +352,9 @@ final class ScalarOptimizer {
                 return true;
             }
             Set<String> incoming = predecessors.get(label);
-            if (instructions.size() != 1 || label.equals("entry")
+            // Keep the vector PHI copies on the taken SIMD edge. Clang -O0
+            // can otherwise initialize and spill vector accumulators before the guard.
+            if (instructions.size() != 1 || label.equals("entry") || label.startsWith("simd.init.")
                     || incoming.contains(label)
                     || !java.util.Collections.disjoint(incoming, predecessors.get(target))) {
                 continue;
@@ -661,13 +669,13 @@ final class ScalarOptimizer {
         var dominators = dominators(predecessors);
         var ranges = new HashMap<String, IndexRange>();
         for (LoopInfo loop : findNaturalLoops(predecessors, dominators)) {
-            Set<String> beforeLoop = dominators.get(loop.preheader);
+            var entryFacts = loopEntryFacts(loop, dominators.get(loop.preheader), predecessors, definitions);
             for (IrInstruction phi : blocks.get(loop.header)) {
                 if (phi.opcode != IrInstruction.Opcode.PHI
                         || !phi.type.text().equals("i32")) {
                     continue;
                 }
-                Induction induction = proveInduction(loop, phi.result, definitions, beforeLoop);
+                Induction induction = proveInduction(loop, phi.result, definitions, entryFacts);
                 if (induction != null) {
                     ranges.put(phi.result, new IndexRange(induction.min, induction.max));
                 }
@@ -694,13 +702,10 @@ final class ScalarOptimizer {
                     }
                     IndexRange range = ranges.get(base);
                     if (offset == null || range == null) continue;
-                    long signed = instruction.opcode == IrInstruction.Opcode.SUB ? -offset : offset;
-                    try {
-                        IndexRange updated = new IndexRange(Math.addExact(range.min, signed),
-                                Math.addExact(range.max, signed));
+                    long signed = instruction.opcode == IrInstruction.Opcode.SUB ? -(long) offset : offset;
+                    IndexRange updated = shiftRange(range, signed);
+                    if (updated != null) {
                         changed |= !updated.equals(ranges.put(instruction.result, updated));
-                    } catch (ArithmeticException ignored) {
-                        // No useful bounded range on overflow.
                     }
                 }
             }
@@ -916,6 +921,7 @@ final class ScalarOptimizer {
         var replacements = new HashMap<String, String>();
         var predecessors = predecessors();
         var outgoing = new HashMap<String, Map<String, AvailableLoad>>();
+        int next = OptimizationOptions.FORWARD_JOIN_VALUES ? nextValueNumber() : 0;
         for (String label : reversePostorder()) {
             if (protectedBlocks.contains(label)) {
                 outgoing.put(label, new HashMap<>());
@@ -923,6 +929,8 @@ final class ScalarOptimizer {
             }
             var available = mergeAvailableLoads(predecessors.get(label), outgoing);
             List<IrInstruction> block = blocks.get(label);
+            var joinPhis = new ArrayList<IrInstruction>();
+            boolean atJoin = OptimizationOptions.FORWARD_JOIN_VALUES && predecessors.get(label).size() == 2;
             var instructions = block.listIterator();
             while (instructions.hasNext()) {
                 IrInstruction instruction = instructions.next();
@@ -933,6 +941,15 @@ final class ScalarOptimizer {
                         MemoryLocation location = memoryLocation(pointer, definitions);
                         String key = locationKey(location);
                         AvailableLoad previous = available.get(key);
+                        if (previous == null && atJoin && location.precise && joinPhis.size() < 2) {
+                            List<String> inputs = joinLoadInputs(key, predecessors.get(label), outgoing);
+                            if (!inputs.isEmpty()) {
+                                String value = "%v" + next++;
+                                joinPhis.add(IrInstruction.parse(value + " = phi i32 " + String.join(", ", inputs)));
+                                previous = new AvailableLoad(location, value);
+                                available.put(key, previous);
+                            }
+                        }
                         if (previous == null) {
                             available.put(key, new AvailableLoad(location, instruction.result));
                         } else {
@@ -941,6 +958,7 @@ final class ScalarOptimizer {
                         }
                     }
                     case STORE -> {
+                        atJoin = false;
                         String pointer = instruction.operands.get(1).value();
                         MemoryLocation write = memoryLocation(pointer, definitions);
                         available.values().removeIf(load -> write.mayOverlap(load.location));
@@ -950,12 +968,18 @@ final class ScalarOptimizer {
                             available.put(locationKey(write), new AvailableLoad(write, value));
                         }
                     }
-                    case CALL -> available.values().removeIf(load ->
-                            callMayWrite(instruction, load.location, definitions));
-                    case OTHER -> available.clear();
+                    case CALL -> {
+                        atJoin = false;
+                        available.values().removeIf(load -> callMayWrite(instruction, load.location, definitions));
+                    }
+                    case OTHER -> {
+                        atJoin = false;
+                        available.clear();
+                    }
                     default -> { }
                 }
             }
+            block.addAll(0, joinPhis);
             outgoing.put(label, available);
         }
         if (!replacements.isEmpty()) {
@@ -973,6 +997,18 @@ final class ScalarOptimizer {
                 }
             });
         }
+    }
+
+    private static List<String> joinLoadInputs(String key, Set<String> predecessors,
+                                               Map<String, Map<String, AvailableLoad>> outgoing) {
+        var inputs = new ArrayList<String>();
+        for (String pred : predecessors) {
+            Map<String, AvailableLoad> incoming = outgoing.get(pred);
+            AvailableLoad load = incoming == null ? null : incoming.get(key);
+            if (load == null) return List.of();
+            inputs.add("[ " + load.value + ", %" + pred + " ]");
+        }
+        return inputs;
     }
 
     private void eliminateOverwrittenStores() {
@@ -1263,11 +1299,8 @@ final class ScalarOptimizer {
                 base = right;
             }
             if (offset != null) {
-                long signed = definition.opcode == IrInstruction.Opcode.SUB ? -offset : offset;
-                IndexRange baseRange = ranges.get(base);
-                IndexRange indexRange = baseRange == null ? null
-                        : new IndexRange(baseRange.min + signed, baseRange.max + signed);
-                return new SymbolicIndex(base, signed, null, indexRange);
+                long signed = definition.opcode == IrInstruction.Opcode.SUB ? -(long) offset : offset;
+                return new SymbolicIndex(base, signed, null, shiftRange(ranges.get(base), signed));
             }
             return null;
         }
@@ -1278,7 +1311,8 @@ final class ScalarOptimizer {
     }
 
     private static String locationKey(MemoryLocation location) {
-        if (location.root == null) return "unknown";
+        // Unknown roots may alias but only identical SSA pointers must alias.
+        if (location.root == null) return "unknown|" + location.source;
         var key = new StringBuilder(location.root);
         if (!location.precise) return key.append("|opaque:").append(location.source).toString();
         for (Subobject part : location.path) {
@@ -1350,7 +1384,354 @@ final class ScalarOptimizer {
     private record Induction(int initial, long step, long min, long max, String pointerLimit) {}
     private record AddressInduction(IrInstruction address, String base,
                                     List<IndexStep> indices, String element, long stride,
-                                    String pointerLimit) {}
+                                    String pointerLimit, int counterStart) {}
+    private record LoopEntryFacts(Set<String> dominators, Map<String, IndexRange> bounds) {}
+    private record PointerStream(String base, String arrayType, long stride) {}
+    private record StreamAddress(String pointer, int seed) {}
+
+    /** Specializes a small read-only outer loop for an invariant inner version check. */
+    private void hoistLoopVersionGuard() {
+        if (blocks.keySet().stream().anyMatch(label -> label.contains("guard.dispatch."))) return;
+        var predecessors = predecessors();
+        var dominators = dominators(predecessors);
+        var definitions = new HashMap<String, Definition>();
+        blocks.forEach((label, body) -> body.stream().filter(i -> i.result != null)
+                .forEach(i -> definitions.put(i.result, new Definition(label, i))));
+        for (LoopInfo loop : findNaturalLoops(predecessors, dominators)) {
+            if (loop.blocks.size() < 3 || loop.blocks.size() > 24) continue;
+            List<IrInstruction> before = blocks.get(loop.preheader);
+            IrInstruction entry = before.get(before.size() - 1);
+            if (entry.successors.size() != 2 || !entry.successors.get(0).equals(loop.header)) continue;
+            String exit = entry.successors.get(1);
+            if (loop.blocks.contains(exit) || !isSingleExitReadLoop(loop, exit, predecessors)) continue;
+            var body = new ArrayList<IrInstruction>();
+            loop.blocks.forEach(label -> body.addAll(blocks.get(label)));
+            for (String label : blocks.keySet()) {
+                if (!loop.blocks.contains(label)) continue;
+                IrInstruction branch = terminator(label);
+                if (branch.successors.size() != 2 || !loop.blocks.containsAll(branch.successors)) continue;
+                boolean simd = branch.successors.get(1).startsWith("simd.short.");
+                if (!simd && (!HOIST_AFFINE_VERSION_GUARDS || !label.startsWith("offset.dispatch."))) continue;
+                Definition guard = definitions.get(branch.operands.get(0).value());
+                if (guard == null || !signedI32Comparison(guard.instruction)
+                        || !guard.block.equals(label)) continue;
+                IrInstruction compare = guard.instruction;
+                String limit = compare.operands.get(0).value();
+                Integer threshold = intConstant(compare.operands.get(1).value());
+                Definition bound = definitions.get(limit);
+                if (threshold == null || bound == null && !limit.startsWith("%arg")
+                        || bound != null && !dominators.get(loop.preheader).contains(bound.block)
+                        || !compare.predicate.equals(simd ? "sge" : "sle")) continue;
+                if (!canCloneLoopExit(loop, exit, body)) continue;
+
+                var yes = new HashMap<String, String>();
+                yes.put(label, branch.successors.get(0));
+                var no = new HashMap<String, String>();
+                no.put(label, branch.successors.get(1));
+                var empty = new HashMap<String, String>();
+                String positiveBlock = null;
+                for (String current : loop.blocks) {
+                    IrInstruction candidate = terminator(current);
+                    if (!candidate.successors.equals(List.of(label, loop.latch))) continue;
+                    Definition positive = definitions.get(candidate.operands.get(0).value());
+                    if (positive != null && signedLessThan(positive.instruction)
+                            && positive.instruction.operands.get(0).value().equals("0")
+                            && positive.instruction.operands.get(1).value().equals(limit)) {
+                        positiveBlock = current;
+                        break;
+                    }
+                }
+                // When the inner positive-trip test is also invariant, keep
+                // its zero-trip edge as a third version of the outer loop.
+                if (positiveBlock != null) {
+                    yes.put(positiveBlock, label);
+                    no.put(positiveBlock, label);
+                    empty.put(positiveBlock, loop.latch);
+                }
+                var choices = new ArrayList<Map<String, String>>(List.of(yes, no));
+                if (!empty.isEmpty()) choices.add(empty);
+                var reachable = choices.stream().map(choice -> versionBlocks(loop, choice)).toList();
+                if (reachable.stream().anyMatch(set -> !set.contains(loop.latch) || set.equals(loop.blocks))) continue;
+                int growth = reachable.stream().flatMap(Set::stream).mapToInt(name -> blocks.get(name).size())
+                        .sum() - body.size();
+                if (growth > 32) continue;
+                applyOuterGuard(loop, exit, compare, choices, reachable);
+                return;
+            }
+        }
+    }
+
+    private IrInstruction terminator(String label) {
+        List<IrInstruction> instructions = blocks.get(label);
+        return instructions.get(instructions.size() - 1);
+    }
+
+    private boolean isSingleExitReadLoop(LoopInfo loop, String exit, Map<String, Set<String>> predecessors) {
+        for (String label : loop.blocks) {
+            if (!label.equals(loop.header) && !loop.blocks.containsAll(predecessors.get(label))) return false;
+            for (String successor : terminator(label).successors) {
+                if (!loop.blocks.contains(successor) && !(label.equals(loop.latch) && successor.equals(exit))) {
+                    return false;
+                }
+            }
+            if (blocks.get(label).stream().anyMatch(i -> switch (i.opcode) {
+                case CALL, ALLOCA, STORE, RET -> true;
+                case OTHER -> !i.rhs.startsWith("extractelement ");
+                default -> false;
+            })) return false;
+        }
+        return terminator(loop.latch).successors.contains(exit);
+    }
+
+    private Set<String> versionBlocks(LoopInfo loop, Map<String, String> forced) {
+        var reachable = new HashSet<String>();
+        var pending = new ArrayDeque<String>();
+        pending.add(loop.header);
+        while (!pending.isEmpty()) {
+            String label = pending.removeLast();
+            if (!loop.blocks.contains(label) || !reachable.add(label)) continue;
+            if (forced.containsKey(label)) pending.add(forced.get(label));
+            else pending.addAll(terminator(label).successors);
+        }
+        return reachable;
+    }
+
+    private record GuardVersion(Map<String, String> labels, Map<String, String> values,
+                                Map<String, List<IrInstruction>> blocks) {}
+
+    private GuardVersion cloneGuardVersion(LoopInfo loop, String dispatch, Map<String, String> forced,
+                                           Set<String> reachable, int[] next) {
+        var labels = new LinkedHashMap<String, String>();
+        var values = new HashMap<String, String>();
+        for (String label : blocks.keySet()) {
+            if (!reachable.contains(label)) continue;
+            labels.put(label, label + ".guard." + next[0]++);
+            for (IrInstruction i : blocks.get(label)) {
+                if (i.result != null) values.put(i.result, "%v" + next[0]++);
+            }
+        }
+        var copies = new LinkedHashMap<String, List<IrInstruction>>();
+        for (var entry : labels.entrySet()) {
+            String original = entry.getKey();
+            var instructions = new ArrayList<IrInstruction>();
+            for (IrInstruction i : blocks.get(original)) {
+                String rhs = i.rhs;
+                if (i.opcode == IrInstruction.Opcode.PHI) {
+                    var inputs = new ArrayList<IrInstruction.PhiInput>();
+                    for (var input : i.phiInputs) {
+                        String pred = input.predecessor();
+                        if (pred.equals(loop.preheader) || reachable.contains(pred)
+                                && (!forced.containsKey(pred) || forced.get(pred).equals(original))) {
+                            var operand = input.value();
+                            inputs.add(new IrInstruction.PhiInput(new IrInstruction.Operand(operand.type(),
+                                    values.getOrDefault(operand.value(), operand.value())),
+                                    pred.equals(loop.preheader) ? dispatch : labels.get(pred)));
+                        }
+                    }
+                    rhs = i.withPhiInputs(inputs).rhs;
+                } else {
+                    if (i.opcode == IrInstruction.Opcode.BR) {
+                        rhs = forced.containsKey(original) ? "br label %" + forced.get(original) : rhs;
+                        rhs = BRANCH_TARGET.matcher(rhs).replaceAll(match -> Matcher.quoteReplacement(
+                                "label %" + labels.getOrDefault(match.group(1), match.group(1))));
+                    }
+                    rhs = replaceNames(rhs, values);
+                }
+                instructions.add(IrInstruction.parse(i.result == null ? rhs : values.get(i.result) + " = " + rhs));
+            }
+            copies.put(entry.getValue(), instructions);
+        }
+        return new GuardVersion(labels, values, copies);
+    }
+
+    private void applyOuterGuard(LoopInfo loop, String exit, IrInstruction compare,
+                                 List<Map<String, String>> choices, List<Set<String>> reachable) {
+        int[] next = {nextValueNumber()};
+        String dispatch = "guard.dispatch." + next[0]++;
+        String check = "%v" + next[0]++;
+        String positiveEntry = choices.size() == 3 ? "guard.positive." + next[0]++ : dispatch;
+        var versions = new ArrayList<GuardVersion>();
+        for (int i = 0; i < choices.size(); i++) {
+            versions.add(cloneGuardVersion(loop, i == 2 ? positiveEntry : dispatch,
+                    choices.get(i), reachable.get(i), next));
+        }
+        var before = blocks.get(loop.preheader);
+        before.set(before.size() - 1, IrInstruction.parse("br i1 "
+                + terminator(loop.preheader).operands.get(0).value() + ", label %" + positiveEntry + ", label %" + exit));
+        var after = blocks.get(exit);
+        for (int n = 0; n < after.size() && after.get(n).opcode == IrInstruction.Opcode.PHI; n++) {
+            IrInstruction phi = after.get(n);
+            var incoming = new ArrayList<IrInstruction.PhiInput>();
+            for (var input : phi.phiInputs) {
+                if (!input.predecessor().equals(loop.latch)) {
+                    incoming.add(input);
+                    continue;
+                }
+                for (GuardVersion version : versions) {
+                    var operand = input.value();
+                    incoming.add(new IrInstruction.PhiInput(new IrInstruction.Operand(operand.type(),
+                            version.values.getOrDefault(operand.value(), operand.value())),
+                            version.labels.get(loop.latch)));
+                }
+            }
+            after.set(n, phi.withPhiInputs(incoming));
+        }
+        blocks.keySet().removeAll(loop.blocks);
+        if (versions.size() == 3) {
+            String positive = "%v" + next[0]++;
+            blocks.put(positiveEntry, new ArrayList<>(List.of(
+                    IrInstruction.parse(positive + " = icmp slt i32 0, " + compare.operands.get(0).value()),
+                    IrInstruction.parse("br i1 " + positive + ", label %" + dispatch + ", label %"
+                            + versions.get(2).labels.get(loop.header)))));
+        }
+        blocks.put(dispatch, new ArrayList<>(List.of(
+                IrInstruction.parse(check + " = " + compare.rhs),
+                IrInstruction.parse("br i1 " + check + ", label %" + versions.get(0).labels.get(loop.header)
+                        + ", label %" + versions.get(1).labels.get(loop.header)))));
+        versions.forEach(version -> blocks.putAll(version.blocks));
+        cleanControlFlow();
+    }
+
+    private void versionAffineOffsetLoop() {
+        // One small versioned loop per function, including later reruns after inlining.
+        if (blocks.keySet().stream().anyMatch(label -> label.contains("offset.dispatch."))) return;
+        var predecessors = predecessors();
+        var dominators = dominators(predecessors);
+        var definitions = new HashMap<String, Definition>();
+        blocks.forEach((label, body) -> body.stream().filter(i -> i.result != null)
+                .forEach(i -> definitions.put(i.result, new Definition(label, i))));
+        for (LoopInfo loop : findNaturalLoops(predecessors, dominators)) {
+            if (loop.blocks.size() != 1 || protectedBlocks.contains(loop.header)) continue;
+            List<IrInstruction> body = blocks.get(loop.header);
+            if (body.size() < 8 || body.size() > 14 || body.stream().anyMatch(i -> switch (i.opcode) {
+                case PHI, ADD, SUB, MUL, LOAD, GEP, ICMP, BR -> false;
+                default -> true;
+            })) continue;
+            IrInstruction branch = body.get(body.size() - 1);
+            if (branch.successors.size() != 2 || !branch.successors.get(0).equals(loop.header)) continue;
+            String exit = branch.successors.get(1);
+            List<IrInstruction> before = blocks.get(loop.preheader);
+            IrInstruction guard = before.get(before.size() - 1);
+            if (!guard.successors.equals(List.of(loop.header, exit))) continue;
+            Definition test = definitions.get(branch.operands.get(0).value());
+            if (test == null || !signedLessThan(test.instruction)) continue;
+            String limit = test.instruction.operands.get(1).value();
+            if (intConstant(limit) != null) continue;
+            AffineIndex update = affineIndex(test.instruction.operands.get(0).value(), loop.header, definitions);
+            if (update == null || update.offset != 1) continue;
+            Integer start = intConstant(phiFrom(definitions.get(update.phi).instruction, loop.preheader));
+            if (start == null || start < 0 || !startsBelowLimit(loop, start, limit, definitions)) continue;
+
+            String arrayBase = null;
+            long maximumOffset = 0;
+            boolean compatible = true;
+            int loads = 0;
+            for (IrInstruction load : body) {
+                if (load.opcode != IrInstruction.Opcode.LOAD) continue;
+                loads++;
+                Definition address = definitions.get(load.operands.get(0).value());
+                if (address == null || !address.block.equals(loop.header) || !arrayIndex(address.instruction)
+                        || !"i32".equals(arrayElementType(address.instruction.type.text()))) {
+                    compatible = false;
+                    break;
+                }
+                String base = address.instruction.operands.get(0).value();
+                Definition baseDefinition = definitions.get(base);
+                if (baseDefinition != null && baseDefinition.block.equals(loop.header)) {
+                    compatible = false;
+                    break;
+                }
+                AffineIndex index = affineIndex(address.instruction.operands.get(2).value(),
+                        loop.header, definitions);
+                if (index == null || !index.phi.equals(update.phi) || !fitsInt(start + index.offset)
+                        || Math.abs(index.offset) > 16 || (arrayBase != null && !arrayBase.equals(base))) {
+                    compatible = false;
+                    break;
+                }
+                arrayBase = base;
+                maximumOffset = Math.max(maximumOffset, index.offset);
+            }
+            if (!compatible || loads != 2 || maximumOffset < 2) continue;
+            long safeLimit = (long) Integer.MAX_VALUE + 1 - maximumOffset;
+            var facts = loopEntryFacts(loop, dominators.get(loop.preheader), predecessors, definitions);
+            IndexRange knownLimit = facts.bounds.get(limit);
+            if (knownLimit != null && knownLimit.max <= safeLimit) continue;
+            if (!canCloneLoopExit(loop, exit, body)) continue;
+            cloneOffsetLoop(loop, exit, limit, safeLimit);
+            return;
+        }
+    }
+
+    private boolean canCloneLoopExit(LoopInfo loop, String exit, List<IrInstruction> body) {
+        var locals = new HashSet<String>();
+        body.stream().filter(i -> i.result != null).forEach(i -> locals.add(i.result));
+        for (var entry : blocks.entrySet()) {
+            if (loop.blocks.contains(entry.getKey())) continue;
+            for (IrInstruction i : entry.getValue()) {
+                if (!containsTrackedValue(i.rhs, locals)) continue;
+                if (!entry.getKey().equals(exit) || i.opcode != IrInstruction.Opcode.PHI) return false;
+                if (i.phiInputs.stream().anyMatch(input ->
+                        locals.contains(input.value().value()) && !input.predecessor().equals(loop.latch))) {
+                    return false;
+                }
+            }
+        }
+        return true;
+    }
+
+    private void cloneOffsetLoop(LoopInfo loop, String exit, String limit, long safeLimit) {
+        int next = nextValueNumber();
+        String dispatch = "offset.dispatch." + next;
+        String fastEntry = "offset.entry." + next;
+        String fast = "offset.fast." + next;
+        String check = "%v" + next++;
+        List<IrInstruction> original = blocks.get(loop.header);
+        var values = new HashMap<String, String>();
+        for (IrInstruction i : original) {
+            if (i.result != null) values.put(i.result, "%v" + next++);
+        }
+        var cloned = new ArrayList<IrInstruction>();
+        for (IrInstruction i : original) {
+            if (i.opcode == IrInstruction.Opcode.PHI) {
+                var inputs = i.phiInputs.stream().map(input -> renameOffsetInput(input, values,
+                        loop.header, fast, loop.preheader, fastEntry)).toList();
+                cloned.add(IrInstruction.parse(values.get(i.result) + " = " + i.withPhiInputs(inputs).rhs));
+            } else if (i.opcode == IrInstruction.Opcode.BR) {
+                cloned.add(IrInstruction.parse("br i1 " + values.get(i.operands.get(0).value())
+                        + ", label %" + fast + ", label %" + exit));
+            } else {
+                cloned.add(IrInstruction.parse(values.get(i.result) + " = " + replaceNames(i.rhs, values)));
+            }
+        }
+        List<IrInstruction> before = blocks.get(loop.preheader);
+        int last = before.size() - 1;
+        before.set(last, IrInstruction.parse("br i1 " + before.get(last).operands.get(0).value()
+                + ", label %" + dispatch + ", label %" + exit));
+        rewritePhiPredecessor(loop.header, loop.preheader, Set.of(dispatch));
+        List<IrInstruction> after = blocks.get(exit);
+        for (int n = 0; n < after.size() && after.get(n).opcode == IrInstruction.Opcode.PHI; n++) {
+            IrInstruction phi = after.get(n);
+            var inputs = new ArrayList<>(phi.phiInputs);
+            phi.phiInputs.stream().filter(input -> input.predecessor().equals(loop.header))
+                    .map(input -> renameOffsetInput(input, values, loop.header, fast, loop.preheader, fastEntry))
+                    .forEach(inputs::add);
+            after.set(n, phi.withPhiInputs(inputs));
+        }
+        blocks.put(dispatch, new ArrayList<>(List.of(
+                IrInstruction.parse(check + " = icmp sle i32 " + limit + ", " + safeLimit),
+                IrInstruction.parse("br i1 " + check + ", label %" + fastEntry + ", label %" + loop.header))));
+        blocks.put(fastEntry, new ArrayList<>(List.of(IrInstruction.parse("br label %" + fast))));
+        blocks.put(fast, cloned);
+    }
+
+    private static IrInstruction.PhiInput renameOffsetInput(IrInstruction.PhiInput input,
+            Map<String, String> values, String oldLoop, String newLoop, String oldEntry, String newEntry) {
+        String predecessor = input.predecessor().equals(oldLoop) ? newLoop
+                : input.predecessor().equals(oldEntry) ? newEntry : input.predecessor();
+        var operand = input.value();
+        return new IrInstruction.PhiInput(new IrInstruction.Operand(operand.type(),
+                values.getOrDefault(operand.value(), operand.value())), predecessor);
+    }
 
     private void strengthReduceLoopAddresses() {
         var predecessors = predecessors();
@@ -1370,12 +1751,12 @@ final class ScalarOptimizer {
                 }
             });
             var candidates = new ArrayList<AddressInduction>();
-            Set<String> beforeLoop = dominators.get(loop.preheader);
+            var entryFacts = loopEntryFacts(loop, dominators.get(loop.preheader), predecessors, definitions);
             for (String label : loop.blocks) {
                 if (!dominators.get(loop.latch).contains(label)) continue;
                 for (IrInstruction instruction : blocks.get(label)) {
                     if (!arrayIndex(instruction) || addressParents.contains(instruction.result)) continue;
-                    AddressInduction candidate = analyzeAddress(instruction, loop, definitions, beforeLoop);
+                    AddressInduction candidate = analyzeAddress(instruction, loop, definitions, entryFacts);
                     if (candidate != null) candidates.add(candidate);
                 }
             }
@@ -1391,8 +1772,7 @@ final class ScalarOptimizer {
     }
 
     private AddressInduction analyzeAddress(IrInstruction address, LoopInfo loop,
-                                                   Map<String, Definition> definitions,
-                                                   Set<String> beforeLoop) {
+                                            Map<String, Definition> definitions, LoopEntryFacts entryFacts) {
         var chain = new ArrayList<IrInstruction>();
         IrInstruction current = address;
         String base;
@@ -1404,7 +1784,7 @@ final class ScalarOptimizer {
                 if (!base.startsWith("@") && !base.startsWith("%arg")) return null;
                 break;
             }
-            if (beforeLoop.contains(parent.block)) break;
+            if (entryFacts.dominators.contains(parent.block)) break;
             if (!loop.blocks.contains(parent.block) || !arrayIndex(parent.instruction)
                     || !current.type.text().equals(arrayElementType(parent.instruction.type.text()))) return null;
             current = parent.instruction;
@@ -1425,10 +1805,10 @@ final class ScalarOptimizer {
             if (affine == null || (phi != null && !phi.equals(affine.phi))) return null;
             if (phi == null) {
                 phi = affine.phi;
-                induction = proveInduction(loop, phi, definitions, beforeLoop);
+                induction = proveInduction(loop, phi, definitions, entryFacts);
                 if (induction == null) return null;
             }
-            if (!fitsInt(induction.min + affine.offset) || !fitsInt(induction.max + affine.offset)) return null;
+            if (shiftRange(new IndexRange(induction.min, induction.max), affine.offset) == null) return null;
             indices.add(new IndexStep(gep.type.text(), (int) (induction.initial + affine.offset), true));
         }
         if (induction == null) return null;
@@ -1447,14 +1827,64 @@ final class ScalarOptimizer {
             String pointerLimit = indices.size() == 1 && smallPointerElement(element)
                     ? induction.pointerLimit : null;
             return new AddressInduction(address, base, indices, element,
-                    Math.multiplyExact(stride, induction.step), pointerLimit);
+                    Math.multiplyExact(stride, induction.step), pointerLimit, induction.initial);
         } catch (ArithmeticException | NumberFormatException ignored) {
             return null;
         }
     }
 
+    private LoopEntryFacts loopEntryFacts(LoopInfo loop, Set<String> dominators,
+                                          Map<String, Set<String>> predecessors,
+                                          Map<String, Definition> definitions) {
+        var bounds = new HashMap<String, IndexRange>();
+        for (String target : dominators) {
+            Set<String> incoming = predecessors.get(target);
+            if (incoming.size() != 1) continue;
+            String source = incoming.iterator().next();
+            if (loop.blocks.contains(source) || loop.blocks.contains(target)) continue;
+            List<IrInstruction> instructions = blocks.get(source);
+            IrInstruction branch = instructions.get(instructions.size() - 1);
+            if (branch.successors.size() != 2 || branch.successors.get(0).equals(branch.successors.get(1))) continue;
+            Definition test = definitions.get(branch.operands.get(0).value());
+            if (test == null || !signedI32Comparison(test.instruction)) continue;
+            IrInstruction comparison = test.instruction;
+            String left = comparison.operands.get(0).value();
+            String right = comparison.operands.get(1).value();
+            Integer constant = intConstant(right);
+            String value = left;
+            boolean less = comparison.predicate.charAt(1) == 'l';
+            boolean inclusive = comparison.predicate.endsWith("e");
+            if (constant == null) {
+                constant = intConstant(left);
+                if (constant == null) continue;
+                value = right;
+                less = !less;
+            }
+            if (branch.successors.get(1).equals(target)) {
+                less = !less;
+                inclusive = !inclusive;
+            }
+            // The unique incoming edge to a dominating block was taken.
+            long adjustment = inclusive ? 0 : 1;
+            IndexRange edge = less ? new IndexRange(Integer.MIN_VALUE, constant - adjustment)
+                    : new IndexRange(constant + adjustment, Integer.MAX_VALUE);
+            bounds.merge(value, edge, (a, b) -> new IndexRange(Math.max(a.min, b.min),
+                    Math.min(a.max, b.max)));
+        }
+        return new LoopEntryFacts(dominators, bounds);
+    }
+
+    private static boolean signedI32Comparison(IrInstruction instruction) {
+        return instruction.opcode == IrInstruction.Opcode.ICMP
+                && instruction.operands.get(0).type().text().equals("i32")
+                && switch (instruction.predicate) {
+                    case "slt", "sle", "sgt", "sge" -> true;
+                    default -> false;
+                };
+    }
+
     private Induction proveInduction(LoopInfo loop, String phi, Map<String, Definition> definitions,
-                                     Set<String> beforeLoop) {
+                                     LoopEntryFacts entryFacts) {
         IrInstruction variable = definitions.get(phi).instruction;
         if (variable.phiInputs.size() != 2) return null;
         Integer initial = null;
@@ -1480,38 +1910,39 @@ final class ScalarOptimizer {
         Integer bound = intConstant(limit);
         if (bound == null) {
             Definition boundDefinition = definitions.get(limit);
-            if (boundDefinition != null ? !beforeLoop.contains(boundDefinition.block)
+            if (boundDefinition != null ? !entryFacts.dominators.contains(boundDefinition.block)
                     : !limit.startsWith("%arg")) return null;
         }
+        IndexRange limitRange = bound != null ? new IndexRange(bound, bound)
+                : entryFacts.bounds.getOrDefault(limit, new IndexRange(Integer.MIN_VALUE, Integer.MAX_VALUE));
+        if (limitRange.min > limitRange.max) return null;
 
         // A taken back edge bounds the next index. Include the initial index
         // separately, even when the first iteration is entered unconditionally.
         long min = initial;
         long max = initial;
         if (step > 0 && (compare.predicate.equals("slt") || compare.predicate.equals("sle"))) {
-            long upper = bound == null ? Integer.MAX_VALUE : bound;
-            max = Math.max(max, upper - (compare.predicate.equals("slt") ? 1 : 0));
+            max = Math.max(max, limitRange.max - (compare.predicate.equals("slt") ? 1 : 0));
         } else if (step < 0 && (compare.predicate.equals("sgt") || compare.predicate.equals("sge"))) {
-            long lower = bound == null ? Integer.MIN_VALUE : bound;
-            min = Math.min(min, lower + (compare.predicate.equals("sgt") ? 1 : 0));
+            min = Math.min(min, limitRange.min + (compare.predicate.equals("sgt") ? 1 : 0));
         } else {
             return null;
         }
         if (!fitsInt(min + step) || !fitsInt(max + step)) return null;
-        String pointerLimit = initial == 0 && step == 1 && compare.predicate.equals("slt")
-                && (bound != null ? bound > 0 : positiveOnEntry(loop, limit, definitions))
+        String pointerLimit = initial >= 0 && step == 1 && compare.predicate.equals("slt")
+                && (limitRange.min > initial || startsBelowLimit(loop, initial, limit, definitions))
                 ? limit : null;
         return new Induction(initial, step, min, max, pointerLimit);
     }
 
-    private boolean positiveOnEntry(LoopInfo loop, String limit, Map<String, Definition> definitions) {
+    private boolean startsBelowLimit(LoopInfo loop, int start, String limit, Map<String, Definition> definitions) {
         List<IrInstruction> entry = blocks.get(loop.preheader);
         IrInstruction branch = entry.get(entry.size() - 1);
         if (branch.successors.size() != 2 || !branch.successors.get(0).equals(loop.header)) return false;
         Definition guard = definitions.get(branch.operands.get(0).value());
         return guard != null && guard.instruction.opcode == IrInstruction.Opcode.ICMP
                 && guard.instruction.predicate.equals("slt")
-                && guard.instruction.operands.get(0).value().equals("0")
+                && guard.instruction.operands.get(0).value().equals(Integer.toString(start))
                 && guard.instruction.operands.get(1).value().equals(limit);
     }
 
@@ -1558,6 +1989,13 @@ final class ScalarOptimizer {
         return value >= Integer.MIN_VALUE && value <= Integer.MAX_VALUE;
     }
 
+    private static IndexRange shiftRange(IndexRange range, long offset) {
+        if (range == null) return null;
+        long min = range.min + offset;
+        long max = range.max + offset;
+        return fitsInt(min) && fitsInt(max) ? new IndexRange(min, max) : null;
+    }
+
     private List<LoopInfo> findNaturalLoops(Map<String, Set<String>> predecessors,
                                             Map<String, Set<String>> dominators) {
         var loops = new ArrayList<LoopInfo>();
@@ -1583,11 +2021,18 @@ final class ScalarOptimizer {
         List<IrInstruction> preheader = blocks.get(loop.preheader);
         List<IrInstruction> header = blocks.get(loop.header);
         List<IrInstruction> latch = blocks.get(loop.latch);
+        // Keep existing recurrences in loops that write memory. Sharing a
+        // pointer there can tie a load, store and backedge to the same update.
+        boolean readOnly = loop.blocks.stream().flatMap(label -> blocks.get(label).stream())
+                .noneMatch(instruction -> instruction.opcode == IrInstruction.Opcode.STORE
+                        || instruction.opcode == IrInstruction.Opcode.CALL
+                        || instruction.opcode == IrInstruction.Opcode.OTHER);
         int phiEnd = 0;
         while (phiEnd < header.size() && header.get(phiEnd).opcode == IrInstruction.Opcode.PHI) phiEnd++;
         boolean pointerExit = false;
         var replacements = new HashMap<String, String>();
         var addressPointers = new HashMap<String, String>();
+        var streams = new HashMap<PointerStream, StreamAddress>();
         for (AddressInduction candidate : candidates) {
             String addressKey = candidate.address.rhs;
             String existing = addressPointers.get(addressKey);
@@ -1596,10 +2041,28 @@ final class ScalarOptimizer {
                 blocks.get(blockContaining(candidate.address.result)).remove(candidate.address);
                 continue;
             }
+            // Same-array accesses with the same stride stay a constant
+            // distance apart. Retain only one loop-carried pointer when the
+            // byte displacement fits a signed 32-bit address displacement.
+            PointerStream stream = readOnly && candidate.indices.size() == 1 && candidate.element.equals("i32")
+                    ? new PointerStream(candidate.base, candidate.indices.get(0).type, candidate.stride)
+                    : null;
+            StreamAddress shared = stream == null ? null : streams.get(stream);
+            int seedIndex = candidate.indices.get(0).seed;
+            if (shared != null) {
+                long displacement = (long) seedIndex - shared.seed;
+                if (displacement != 0 && fitsInt(displacement * Integer.BYTES)) {
+                    var block = blocks.get(blockContaining(candidate.address.result));
+                    block.set(block.indexOf(candidate.address), IrInstruction.parse(candidate.address.result
+                            + " = getelementptr i32, ptr " + shared.pointer + ", i64 " + displacement));
+                    continue;
+                }
+            }
             String initial = "%v" + next++;
             String pointer = "%v" + next++;
             String increment = "%v" + next++;
             addressPointers.put(addressKey, pointer);
+            if (stream != null) streams.putIfAbsent(stream, new StreamAddress(pointer, seedIndex));
             var seed = new StringBuilder(initial + " = getelementptr " + candidate.indices.get(0).type
                     + ", ptr " + candidate.base + ", i32 0");
             candidate.indices.forEach(index -> seed.append(", i32 ").append(index.seed));
@@ -1609,11 +2072,20 @@ final class ScalarOptimizer {
             latch.add(latch.size() - 1, IrInstruction.parse(increment + " = getelementptr "
                     + candidate.element + ", ptr " + pointer + ", i64 " + candidate.stride));
             replacements.put(candidate.address.result, pointer);
-            if (!pointerExit && candidate.pointerLimit != null) {
+            // With a nonzero start, an extra end-pointer calculation pays
+            // for itself when both offsets can leave the integer index behind.
+            if (!pointerExit && candidate.pointerLimit != null
+                    && (candidate.counterStart == 0 || sharesDisplacement(stream, seedIndex, candidates))) {
+                String distance = candidate.pointerLimit;
+                if (candidate.counterStart != 0) {
+                    distance = "%v" + next++;
+                    preheader.add(preheader.size() - 1, IrInstruction.parse(distance + " = sub i32 "
+                            + candidate.pointerLimit + ", " + candidate.counterStart));
+                }
                 String end = "%v" + next++;
                 String test = "%v" + next++;
                 preheader.add(preheader.size() - 1, IrInstruction.parse(end + " = getelementptr "
-                        + candidate.element + ", ptr " + initial + ", i32 " + candidate.pointerLimit));
+                        + candidate.element + ", ptr " + initial + ", i32 " + distance));
                 latch.add(latch.size() - 1, IrInstruction.parse(test + " = icmp ne ptr "
                         + increment + ", " + end));
                 int last = latch.size() - 1;
@@ -1629,6 +2101,15 @@ final class ScalarOptimizer {
             block.replaceAll(instruction ->
                     instruction.withRhs(replaceNames(instruction.rhs, replacements)));
         });
+    }
+
+    private static boolean sharesDisplacement(PointerStream stream, int seed,
+                                               List<AddressInduction> candidates) {
+        return stream != null && candidates.stream().anyMatch(other ->
+                other.indices.size() == 1 && other.base.equals(stream.base)
+                        && other.indices.get(0).type.equals(stream.arrayType) && other.stride == stream.stride
+                        && other.indices.get(0).seed != seed
+                        && fitsInt(((long) other.indices.get(0).seed - seed) * Integer.BYTES));
     }
 
     private String blockContaining(String result) {

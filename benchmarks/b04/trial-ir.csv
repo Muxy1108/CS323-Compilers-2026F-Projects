@@ -1,0 +1,97 @@
+config,name,hash,instructions,blocks,phi,load,store,gep,br,ptrphi,ptrexit,stacksave_mentions,vector,spill,reload,sse_subset,events
+E0,sample,1ac2b0e366aa3fc4252c,40,3,4,0,0,0,2,0,0,1,0,7,6,0,
+E0,loop_fusion_perf,3f68ad70622d0923bc17,23,5,6,0,0,0,4,0,0,1,0,11,10,0,
+E0,loop_blocking,56687f0725b9ff0968b2,32,3,4,5,2,8,2,3,1,1,0,13,9,0,
+E0,loop_fusion,3a472afa698464e1f9e7,35,5,4,4,2,8,4,2,2,1,0,15,12,0,
+E0,loop_alias_perf,c9722ed3d672ec31243a,15,3,3,0,1,2,2,0,0,1,0,5,4,0,
+E0,specialization_loop,4ff4e6ae6ef2e676750a,47,20,3,0,0,0,10,0,0,1,0,9,22,0,
+E0,multiblock_inline,f1d360d4aab4db93aab9,40,11,4,2,1,0,6,0,0,1,0,12,14,0,
+E0,loop_address,92a65121fc685b432089,100,18,17,6,2,24,15,8,5,1,0,44,34,0,
+E0,nested_loop,2f7d90b040fe9aa7bee5,74,9,11,4,1,17,8,4,3,1,0,29,24,0,
+E0,dot_product,fa340ddd6d0e0bff526a,41,7,10,2,2,8,6,4,2,1,0,24,20,0,
+E0,loop_vector,c518f4d095427d4653af,34,7,8,1,1,5,6,2,2,1,0,19,17,0,
+E0,array_transform_vector,8244b4c8a5e9f8ad627c,37,7,5,2,2,8,6,3,2,1,0,18,15,0,
+E0,fixed_unroll,cb1ba76e00226285b0b6,42,5,7,3,1,9,4,2,1,1,0,18,14,0,
+E0,matrix_multiply_blocked,e53a5b6ec6502957ca56,94,15,12,8,7,25,14,7,6,1,0,44,46,0,
+E0,mixed,f4c1e88db56fb61c0522,103,17,14,8,7,25,16,7,6,1,0,49,50,0,
+E0,matrix_update_blocked,d9b32e7e6f479ffc3a18,88,13,14,6,3,29,12,10,6,1,0,49,47,0,
+E0,offset,c4af87ab65fe4545b47a,59,7,12,3,4,14,6,6,2,1,0,29,23,0,
+E0,stride,80f870bf5007750e5589,56,7,11,2,4,11,6,4,1,1,0,23,20,0,
+E0,raw,5932cd8349145d2cac75,64,7,14,3,5,15,6,7,2,1,0,33,25,0,
+E0,war,2c13ee22e9f14a62c420,65,7,14,3,5,16,6,7,2,1,0,33,25,0,
+E0,waw,7f4aaca478fa557523e1,71,7,16,3,7,18,6,9,2,1,0,37,28,0,
+E0,streams,efad14cd6778b5cb234d,94,7,29,7,4,21,6,10,2,1,0,53,43,0,
+E0,cube,69cd6bda0eda4c897eeb,66,7,11,2,4,15,6,5,2,1,0,25,21,0,
+E0,reverse,9d6787859d020bf4e8c7,55,7,11,2,4,11,6,4,1,1,0,23,20,0,
+E0,producer,964a15122a3c3954ed62,64,9,13,2,5,13,8,6,3,1,0,30,29,0,
+E0,update,68e37156a48795d1df0d,56,7,9,3,5,16,6,7,2,1,0,27,20,0,
+E0,sum,62b05bf828cc85695b9d,55,7,11,2,4,13,6,5,2,1,0,26,21,0,
+E0,transpose,e850ab7d66fac29cf998,48,9,8,2,2,15,8,5,4,1,0,27,26,0,
+E0,allocation,3cab94d4fbb2d30e75f1,22,3,3,0,1,1,2,0,0,2,0,5,4,0,
+E0,same,8fa326d371bbc1984118,36,6,3,4,1,8,4,2,1,1,0,11,11,0,
+E0,distinct,c68884be72a8342a8445,36,6,3,4,1,8,4,2,1,1,0,11,11,0,
+E0,overlap,e9bb86c04266bd46036f,37,6,3,4,1,9,4,2,1,1,0,12,12,0,
+E1,sample,569df79f06028750dcb5,99,6,4,0,0,0,5,0,0,1,0,14,16,0,pair=1
+E1,loop_fusion_perf,b53e3e785c62c562362f,18,3,5,0,0,0,2,0,0,1,0,7,6,0,fusion=1
+E1,loop_blocking,5555b47eab53eecdc4de,41,6,1,4,6,10,5,0,0,1,0,6,10,0,pair=1
+E1,loop_fusion,68dd1ce429de8f3b1e14,51,11,2,4,6,10,10,0,0,1,0,11,18,0,pair=2
+E1,loop_alias_perf,26af14781fc389f0bcce,23,6,3,1,1,2,5,0,0,1,0,12,11,0,pair=1
+E1,specialization_loop,89e24a9325cab981c7f5,55,24,3,0,0,0,13,0,0,1,0,13,27,0,pair=1 spec=1
+E1,multiblock_inline,b7218bd88563bd6146f0,87,26,8,3,2,0,21,0,0,1,0,26,34,0,inline=4 pair=1
+E1,loop_address,6966055d777af017e835,292,23,18,39,42,73,18,6,0,1,0,76,60,0,full=5 inline=1 pair=2 recurrence=2 spec=2
+E1,nested_loop,2738e4310a9991056671,87,12,9,8,1,16,11,1,1,1,0,30,31,0,exit=1 pair=1 recurrence=1
+E1,dot_product,3bddeae38816b321502c,79,11,11,4,2,9,10,2,1,1,13,33,29,6,exit=1 recurrence=1 reduce=1
+E1,loop_vector,c7fd487551ce16964502,67,11,10,2,1,5,10,1,1,1,12,31,28,6,exit=1 recurrence=1 reduce=1
+E1,array_transform_vector,5a79a8ff8aa4782852a7,56,10,5,3,3,8,9,1,1,1,4,17,16,4,exit=1 recurrence=1 store=1
+E1,fixed_unroll,fb851e32f95fc0ac65a7,50,5,5,2,4,9,4,0,0,1,0,15,11,0,block=1 full=1
+E1,matrix_multiply_blocked,c3cef637564efe7597a5,284,33,32,34,41,55,32,0,0,1,29,77,108,24,matrix=1 pair=2
+E1,mixed,7f9b5543e5d49b125a63,304,38,35,34,41,55,37,0,0,1,29,87,120,24,matrix=1 pair=3
+E1,matrix_update_blocked,a688038c942e469283ae,128,22,10,8,8,28,21,3,0,1,5,43,63,6,pair=2 recurrence=1 store=1
+E1,offset,1c8eff0ba5a1a045c7ab,80,10,11,7,4,16,9,4,1,1,0,29,28,0,exit=1 pair=1 recurrence=1
+E1,stride,49adc4c2bc231e38da4d,71,10,11,4,4,13,9,4,1,1,0,29,28,0,exit=1 pair=1 recurrence=1
+E1,raw,442bfba1c841ac3c4751,66,9,13,2,5,12,8,4,1,1,0,32,25,0,block=1 exit=1 recurrence=1
+E1,war,c82fe3e10bfd59e8d82a,65,9,13,2,5,12,8,4,1,1,0,32,25,0,block=1 exit=1 recurrence=1
+E1,waw,ad46ba660ab58b1a8468,65,9,13,1,6,12,8,4,1,1,0,32,26,0,block=1 exit=1 recurrence=1
+E1,streams,2da3d0abdd69cfe6e85f,116,10,23,13,4,22,9,4,1,1,0,53,51,0,exit=1 pair=1 recurrence=1
+E1,cube,063601a1fde16f774830,76,10,11,4,4,15,9,4,1,1,0,30,30,0,exit=1 pair=1 recurrence=1
+E1,reverse,4916edd4635f5b9b86c6,68,10,11,4,4,13,9,4,1,1,0,29,30,0,exit=1 pair=1 recurrence=1
+E1,producer,ac3d20e591892c88730b,107,16,14,3,7,15,15,4,1,1,12,41,44,6,exit=1 pair=1 recurrence=1 reduce=1
+E1,update,115b3cbd96c2703d881d,70,10,7,7,7,16,9,4,1,1,0,21,21,0,exit=1 pair=1 recurrence=1
+E1,sum,c22c35c0eb2342bdec12,65,10,11,4,4,13,9,4,1,1,0,29,28,0,exit=1 pair=1 recurrence=1
+E1,transpose,b10d8dff1393860b4557,64,15,4,4,6,16,14,0,0,1,0,18,32,0,pair=2
+E1,allocation,3cab94d4fbb2d30e75f1,22,3,3,0,1,1,2,0,0,2,0,5,4,0,
+E1,same,7690533b284cba6d1557,71,12,3,5,2,7,10,0,0,1,4,17,25,4,pair=1 store=1
+E1,distinct,79bc6e3dba4aed6ea897,71,12,3,5,2,7,10,0,0,1,4,17,25,4,pair=1 store=1
+E1,overlap,c2b82192a042af30e887,72,12,3,5,2,8,10,0,0,1,4,18,28,4,pair=1 store=1
+F,sample,569df79f06028750dcb5,99,6,4,0,0,0,5,0,0,1,0,14,16,0,
+F,loop_fusion_perf,b53e3e785c62c562362f,18,3,5,0,0,0,2,0,0,1,0,7,6,0,
+F,loop_blocking,5555b47eab53eecdc4de,41,6,1,4,6,10,5,0,0,1,0,6,10,0,
+F,loop_fusion,68dd1ce429de8f3b1e14,51,11,2,4,6,10,10,0,0,1,0,11,18,0,
+F,loop_alias_perf,d5c8cd6f95a6d7265b89,13,3,1,0,1,2,2,0,0,1,0,3,2,0,
+F,specialization_loop,89e24a9325cab981c7f5,55,24,3,0,0,0,13,0,0,1,0,13,27,0,
+F,multiblock_inline,b7218bd88563bd6146f0,87,26,8,3,2,0,21,0,0,1,0,26,34,0,
+F,loop_address,0bdfbec9af2663f451bd,194,14,17,23,30,59,9,8,2,1,0,53,32,0,
+F,nested_loop,2738e4310a9991056671,87,12,9,8,1,16,11,1,1,1,0,30,31,0,
+F,dot_product,dbfeaf234abc22c32c7a,73,11,11,4,2,9,10,2,1,1,13,35,28,6,
+F,loop_vector,d6384206303d3fb5e933,65,11,10,2,1,5,10,1,1,1,12,33,27,6,
+F,array_transform_vector,def55b35444f1bdc26d2,50,10,5,3,3,8,9,1,1,1,4,17,16,4,
+F,fixed_unroll,a9c7d2294337952bc26c,91,6,3,2,12,19,5,0,0,1,0,12,15,0,
+F,matrix_multiply_blocked,c3cef637564efe7597a5,284,33,32,34,41,55,32,0,0,1,29,77,108,24,
+F,mixed,7f9b5543e5d49b125a63,304,38,35,34,41,55,37,0,0,1,29,87,120,24,
+F,matrix_update_blocked,9d37e62a9137f899ea0d,110,22,7,8,8,23,21,0,0,1,5,33,53,6,
+F,offset,25193094793d1c40a3dc,59,7,12,3,4,12,6,5,1,1,0,26,22,0,
+F,stride,5bba8e9e8cc71ce5ccc8,56,7,11,2,4,11,6,4,1,1,0,23,20,0,
+F,raw,e58ee98e3674acf017c1,60,7,13,2,5,13,6,6,1,1,0,29,24,0,
+F,war,735360c72b9fe50684b4,61,7,13,2,5,14,6,6,1,1,0,29,24,0,
+F,waw,e5cf57b014c77be0e131,61,7,13,1,6,14,6,6,1,1,0,29,25,0,
+F,streams,e5ac24c09ae4db774a63,87,7,27,5,4,18,6,8,1,1,0,47,41,0,
+F,cube,063601a1fde16f774830,76,10,11,4,4,15,9,4,1,1,0,30,30,0,
+F,reverse,4757cd583adf7249081c,55,7,11,2,4,11,6,4,1,1,0,23,20,0,
+F,producer,06a9d2b2c4d832b13a24,105,16,14,3,7,15,15,4,1,1,12,43,43,6,
+F,update,c5b5321ac0a2c01db4ba,55,7,9,3,5,14,6,6,1,1,0,25,20,0,
+F,sum,c22c35c0eb2342bdec12,65,10,11,4,4,13,9,4,1,1,0,29,28,0,
+F,transpose,b10d8dff1393860b4557,64,15,4,4,6,16,14,0,0,1,0,18,32,0,
+F,allocation,3cab94d4fbb2d30e75f1,22,3,3,0,1,1,2,0,0,2,0,5,4,0,
+F,same,857aa5fa2df2f6e092be,65,12,3,5,2,7,10,0,0,1,4,16,24,4,
+F,distinct,2fb3984d63d09ff812c9,65,12,3,5,2,7,10,0,0,1,4,16,24,4,
+F,overlap,4be333dbbe7ab862dc48,66,12,3,5,2,8,10,0,0,1,4,17,27,4,

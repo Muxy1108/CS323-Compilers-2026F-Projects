@@ -3,6 +3,7 @@ package impl;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.HashSet;
+import java.util.LinkedHashMap;
 import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
@@ -17,6 +18,11 @@ final class LoopUnroller {
     private static final int MAX_FUNCTION_GROWTH = 128;
     private static final int PARTIAL_FACTOR = 2;
     private static final int VECTOR_LANES = 8;
+    private static final boolean SHORT_DOT_LOOP =
+            Boolean.parseBoolean(System.getProperty("p6.vector.short-dot", "true"));
+    // Splitting a single stream into four-element chunks adds control flow
+    // without changing access order or exposing any additional reuse.
+    private static final boolean BLOCK_LINEAR_LOOPS = Boolean.getBoolean("p6.loop.block");
     private static final boolean LOOP_FUSION_ENABLED =
             Boolean.parseBoolean(System.getProperty("p6.loop.fusion", "true"));
     private static final boolean STORE_VECTORIZATION_ENABLED =
@@ -92,7 +98,7 @@ final class LoopUnroller {
         fuseAdjacentLoops(blocks, next, indexRanges, protectedBlocks);
         vectorizeReductions(blocks, next, protectedBlocks, false);
         vectorizeStores(blocks, next, protectedBlocks, false);
-        blockLoops(blocks, next, protectedBlocks);
+        if (BLOCK_LINEAR_LOOPS) blockLoops(blocks, next, protectedBlocks);
         partialUnroll(blocks, next, protectedBlocks);
     }
 
@@ -580,7 +586,9 @@ final class LoopUnroller {
             VectorPlan plan = analyzeVector(blocks, header);
             // Explicit vectors at Clang -O0 need enough per-element work to
             // repay extraction and vector spills. Start with transformed loads.
-            if (plan != null) applyVector(blocks, plan, next);
+            if (plan != null && mayHaveFullVector(plan.inductionPhi, plan.entry, plan.limit)) {
+                applyVector(blocks, plan, next, !matrixOnly && SHORT_DOT_LOOP);
+            }
         }
     }
 
@@ -593,8 +601,16 @@ final class LoopUnroller {
             boolean protectedHeader = protectedBlocks.contains(header);
             if (matrixOnly != protectedHeader) continue;
             StoreVectorPlan plan = analyzeStoreVector(blocks, header);
-            if (plan != null) applyStoreVector(blocks, plan, next);
+            if (plan != null && mayHaveFullVector(plan.inductionPhi, plan.entry, plan.limit)) {
+                applyStoreVector(blocks, plan, next);
+            }
         }
+    }
+
+    private static boolean mayHaveFullVector(IrInstruction induction, String entry, String limit) {
+        Integer start = integer(phiValue(induction, entry));
+        Integer end = integer(limit);
+        return start == null || end == null || (long) end - start >= VECTOR_LANES;
     }
 
     private static StoreVectorPlan analyzeStoreVector(
@@ -709,42 +725,42 @@ final class LoopUnroller {
         String start = phiValue(plan.inductionPhi, plan.entry);
 
         var header = new ArrayList<IrInstruction>();
-        header.add(IrInstruction.parse(vectorIndex + " = phi i32 [ " + start
-                + ", %" + plan.entry + " ], [ " + nextIndex + ", %" + vector + " ]"));
-        String remaining = "%v" + next[0]++;
-        String canVector = "%v" + next[0]++;
-        header.add(IrInstruction.parse(remaining + " = sub i32 " + plan.limit
-                + ", " + vectorIndex));
-        header.add(IrInstruction.parse(canVector + " = icmp sge i32 " + remaining
-                + ", " + VECTOR_LANES));
-        var alignmentPointers = new LinkedHashSet<>(plan.sourceBases);
-        alignmentPointers.add(plan.targetBase);
+        String canVector = fullChunk(header, plan.limit, start, next);
         var bodyDefinitions = instructionMap(plan.body);
-        var hoisted = new HashSet<String>();
-        for (String pointer : alignmentPointers) {
-            addPointerDefinitions(pointer, bodyDefinitions, hoisted, header);
-        }
-        String vectorGuard = alignmentCondition(
-                new ArrayList<>(alignmentPointers), header, next);
+        // The base may be aligned while base + start is not. SPL i32
+        // accesses guarantee four bytes; retain all overlap checks.
+        String vectorEntry = plan.header;
+        String scalarEntry = plan.header;
         if (plan.runtimeAliasGuard) {
+            vectorEntry = freshLabel(labels, next);
+            scalarEntry = freshLabel(labels, next);
+            header.add(IrInstruction.parse("br i1 " + canVector + ", label %"
+                    + vectorEntry + ", label %" + scalarEntry));
+            var checks = new ArrayList<IrInstruction>();
+            String safe = null;
+            var hoisted = new HashSet<String>();
+            addPointerDefinitions(plan.targetBase, bodyDefinitions, hoisted, checks);
             for (String sourceBase : new LinkedHashSet<>(plan.sourceBases)) {
-                String aliasSafe = aliasSafeCondition(sourceBase, plan.targetBase,
-                        header, next);
-                vectorGuard = vectorGuard == null ? aliasSafe
-                        : combineI1(vectorGuard, aliasSafe, header, next);
+                addPointerDefinitions(sourceBase, bodyDefinitions, hoisted, checks);
+                String aliasSafe = aliasSafeCondition(sourceBase, plan.targetBase, checks, next);
+                safe = safe == null ? aliasSafe : combineI1(safe, aliasSafe, checks, next);
             }
+            checks.add(IrInstruction.parse("br i1 " + safe + ", label %"
+                    + vector + ", label %" + scalarEntry));
+            blocks.put(vectorEntry, checks);
+            blocks.put(scalarEntry, new ArrayList<>(List.of(IrInstruction.parse("br label %" + tailBody))));
+        } else {
+            header.add(IrInstruction.parse("br i1 " + canVector + ", label %"
+                    + vector + ", label %" + tailBody));
         }
-        vectorGuard = vectorGuard == null ? canVector
-                : combineI1(canVector, vectorGuard, header, next);
-        header.add(IrInstruction.parse("br i1 " + vectorGuard + ", label %"
-                + vector + ", label %" + tailHeader));
 
-        var definitions = instructionMap(plan.body);
         var expressionInstructions = new LinkedHashSet<IrInstruction>();
-        collectExpressionInstructions(plan.storedValue, definitions, expressionInstructions);
+        collectExpressionInstructions(plan.storedValue, bodyDefinitions, expressionInstructions);
         var replacements = new HashMap<String, String>();
         replacements.put(plan.induction.phi, vectorIndex);
         var vectorBody = new ArrayList<IrInstruction>();
+        vectorBody.add(IrInstruction.parse(vectorIndex + " = phi i32 [ " + start
+                + ", %" + vectorEntry + " ], [ " + nextIndex + ", %" + vector + " ]"));
         for (IrInstruction instruction : plan.body) {
             if (plan.loads.contains(instruction) || instruction == plan.store
                     || expressionInstructions.contains(instruction)
@@ -764,68 +780,115 @@ final class LoopUnroller {
                     load.operands.get(0).value(), load.operands.get(0).value());
             String chunk = "%v" + next[0]++;
             vectorBody.add(IrInstruction.parse(chunk + " = load " + vectorType
-                    + ", ptr " + sourcePointer + ", align 16"));
+                    + ", ptr " + sourcePointer + ", align 4"));
             vectorLoads.put(load.result, chunk);
         }
-        String vectorValue = vectorOperand(plan.storedValue, definitions,
+        String vectorValue = vectorOperand(plan.storedValue, bodyDefinitions,
                 vectorLoads, vectorType, vectorBody, next);
         String targetPointer = replacements.getOrDefault(
                 plan.store.operands.get(1).value(), plan.store.operands.get(1).value());
         vectorBody.add(IrInstruction.parse("store " + vectorType + " " + vectorValue
-                + ", ptr " + targetPointer + ", align 16"));
+                + ", ptr " + targetPointer + ", align 4"));
         vectorBody.add(IrInstruction.parse(nextIndex + " = add i32 " + vectorIndex
                 + ", " + VECTOR_LANES));
-        vectorBody.add(IrInstruction.parse("br label %" + plan.header));
+        String more = fullChunk(vectorBody, plan.limit, nextIndex, next);
+        vectorBody.add(IrInstruction.parse("br i1 " + more + ", label %" + vector
+                + ", label %" + tailHeader));
 
+        String done = plan.exit;
         var tail = new ArrayList<IrInstruction>();
+        branchIfRemaining(tail, nextIndex, plan.limit, tailBody, done, next);
         String scalarIndex = "%v" + next[0]++;
-        String scalarNext = "%v" + next[0]++;
-        tail.add(IrInstruction.parse(scalarIndex + " = phi i32 [ " + vectorIndex
-                + ", %" + plan.header + " ], [ " + scalarNext + ", %" + tailBody + " ]"));
-        String condition = "%v" + next[0]++;
-        tail.add(IrInstruction.parse(condition + " = icmp slt i32 " + scalarIndex
-                + ", " + plan.limit));
-        tail.add(IrInstruction.parse("br i1 " + condition + ", label %"
-                + tailBody + ", label %" + plan.exit));
+        CloneResult clone = cloneBody(plan.body, Map.of(plan.induction.phi, scalarIndex), next);
+        String scalarNext = clone.values.get(plan.induction.update);
+        var scalar = new ArrayList<IrInstruction>();
+        scalar.add(tailPhi(scalarIndex, start, scalarEntry, nextIndex, tailHeader, scalarNext, tailBody));
+        scalar.addAll(clone.instructions);
+        String pointerTest = null;
+        if (start.equals("0") && positiveTripGuard(blocks.get(plan.entry), plan.limit)) {
+            pointerTest = advanceTailPointers(scalar, scalarIndex, scalarEntry, tail, tailHeader,
+                    nextIndex, tailBody, next, blocks.get(plan.entry), plan.limit);
+        }
+        if (pointerTest == null) {
+            branchIfRemaining(scalar, scalarNext, plan.limit, tailBody, done, next);
+        } else {
+            scalar.add(IrInstruction.parse("br i1 " + pointerTest + ", label %" + tailBody
+                    + ", label %" + done));
+        }
 
-        CloneResult clone = cloneBody(plan.body,
-                Map.of(plan.induction.phi, scalarIndex), next);
-        Map<String, String> nextValues = nextPhiValues(
-                List.of(plan.inductionPhi), plan.header, clone.values());
-        scalarNext = nextValues.get(plan.induction.phi);
-        tail.set(0, IrInstruction.parse(scalarIndex + " = phi i32 [ " + vectorIndex
-                + ", %" + plan.header + " ], [ " + scalarNext + ", %" + tailBody + " ]"));
-        var tailInstructions = new ArrayList<>(clone.instructions);
-        tailInstructions.add(IrInstruction.parse("br label %" + tailHeader));
-
-        rewriteStoreVectorExit(blocks.get(plan.exit), plan, scalarIndex, tailHeader);
+        rewriteVectorExit(blocks.get(plan.exit), plan.header, tailHeader,
+                Map.of(plan.induction.update, nextIndex), tailBody,
+                Map.of(plan.induction.update, scalarNext));
         blocks.put(plan.header, header);
         blocks.put(vector, vectorBody);
         blocks.put(tailHeader, tail);
-        blocks.put(tailBody, tailInstructions);
+        blocks.put(tailBody, scalar);
     }
 
-    private static void rewriteStoreVectorExit(List<IrInstruction> exit,
-                                               StoreVectorPlan plan, String index,
-                                               String predecessor) {
-        for (int i = 0; i < exit.size(); i++) {
-            IrInstruction phi = exit.get(i);
-            if (phi.opcode != IrInstruction.Opcode.PHI) break;
-            var inputs = new ArrayList<IrInstruction.PhiInput>();
-            for (IrInstruction.PhiInput input : phi.phiInputs) {
-                if (input.predecessor().equals(plan.header)) {
-                    inputs.add(new IrInstruction.PhiInput(
-                            new IrInstruction.Operand(input.value().type(), index), predecessor));
-                } else {
-                    inputs.add(input);
-                }
+    private static boolean positiveTripGuard(List<IrInstruction> entry, String limit) {
+        IrInstruction branch = entry.get(entry.size() - 1);
+        IrInstruction check = instructionMap(entry).get(branch.operands.get(0).value());
+        return check != null && check.opcode == IrInstruction.Opcode.ICMP
+                && check.predicate.equals("slt") && check.operands.get(0).value().equals("0")
+                && check.operands.get(1).value().equals(limit);
+    }
+
+    // A failed alias check can leave the entire traversal to the tail.
+    // Its two entry edges prevent the normal single-preheader recurrence.
+    private static String advanceTailPointers(List<IrInstruction> scalar, String index, String entry,
+                                            List<IrInstruction> tail, String fromVector,
+                                            String nextIndex, String body, int[] next,
+                                            List<IrInstruction> preheader, String limit) {
+        var local = instructionMap(scalar);
+        String test = null;
+        for (IrInstruction gep : List.copyOf(scalar)) {
+            if (gep.opcode != IrInstruction.Opcode.GEP || gep.operands.size() != 3
+                    || !gep.operands.get(1).value().equals("0")
+                    || !gep.operands.get(2).value().equals(index)
+                    || !"i32".equals(arrayElementType(gep.type.text()))) continue;
+            String base = gep.operands.get(0).value();
+            if (local.containsKey(base)) continue;
+            String after = "%v" + next[0]++;
+            String increment = "%v" + next[0]++;
+            tail.add(tail.size() - 1, IrInstruction.parse(after + " = getelementptr i32, ptr "
+                    + base + ", i32 " + nextIndex));
+            scalar.remove(gep);
+            scalar.add(0, IrInstruction.parse(gep.result + " = phi ptr [ " + base + ", %" + entry
+                    + " ], [ " + after + ", %" + fromVector + " ], [ " + increment + ", %" + body + " ]"));
+            scalar.add(IrInstruction.parse(increment + " = getelementptr i32, ptr " + gep.result + ", i32 1"));
+            if (test == null) {
+                // Zero-based, unit-step i32 range. Entry has passed the
+                // positive-trip guard, so equality is reached before wrap.
+                String end = "%v" + next[0]++;
+                test = "%v" + next[0]++;
+                preheader.add(preheader.size() - 1, IrInstruction.parse(end
+                        + " = getelementptr i32, ptr " + base + ", i32 " + limit));
+                scalar.add(IrInstruction.parse(test + " = icmp ne ptr " + increment + ", " + end));
             }
-            exit.set(i, phi.withPhiInputs(inputs));
         }
+        return test;
+    }
+
+    // Entry already passed the original loop guard. A short or overlapping
+    // input enters the scalar body directly. Only the vector exit can have
+    // an empty remainder. A single-block scalar backedge avoids -O0 spills.
+    private static void branchIfRemaining(List<IrInstruction> block, String index, String limit,
+                                          String body, String done, int[] next) {
+        String more = "%v" + next[0]++;
+        block.add(IrInstruction.parse(more + " = icmp slt i32 " + index + ", " + limit));
+        block.add(IrInstruction.parse("br i1 " + more + ", label %" + body + ", label %" + done));
+    }
+
+    private static IrInstruction tailPhi(String name, String initial, String entry, String chunk,
+                                         String vector, String update, String body) {
+        return IrInstruction.parse(name + " = phi i32 [ " + initial + ", %" + entry
+                + " ], [ " + chunk + ", %" + vector + " ], [ " + update + ", %" + body + " ]");
     }
 
     private static VectorPlan analyzeVector(Map<String, List<IrInstruction>> blocks,
                                             String header) {
+        // The vector loop leaves fewer than VECTOR_LANES elements here.
+        if (header.startsWith("simd.tail.")) return null;
         List<IrInstruction> instructions = blocks.get(header);
         if (instructions.size() < 5) return null;
         IrInstruction branch = instructions.get(instructions.size() - 1);
@@ -956,11 +1019,11 @@ final class LoopUnroller {
     }
 
     private static void applyVector(Map<String, List<IrInstruction>> blocks,
-                                    VectorPlan plan, int[] next) {
+                                    VectorPlan plan, int[] next, boolean allowShortLoop) {
         Set<String> labels = new LinkedHashSet<>(blocks.keySet());
         String vector = freshLabel(labels, next);
+        String vectorEntry = freshLabel(labels, next, "simd.init");
         String horizontalBlock = freshLabel(labels, next);
-        String tailHeader = freshLabel(labels, next);
         String tailBody = freshLabel(labels, next);
         String vectorAcc = "%v" + next[0]++;
         String vectorIndex = "%v" + next[0]++;
@@ -968,43 +1031,26 @@ final class LoopUnroller {
         String zeroVector = vectorConstant(0);
         String start = phiValue(plan.inductionPhi, plan.entry);
         String initialAccumulator = phiValue(plan.accumulator, plan.entry);
+        String shortLoop = allowShortLoop && canSeparateShortDot(blocks, plan, start)
+                ? freshLabel(labels, next, "simd.short") : null;
 
+        if (shortLoop != null) tailBody = freshLabel(labels, next, "simd.tail");
         var header = new ArrayList<IrInstruction>();
         String nextVector = "%v" + next[0]++;
         String nextIndex = "%v" + next[0]++;
-        header.add(IrInstruction.parse(vectorAcc + " = phi " + vectorType + " [ "
-                + zeroVector + ", %" + plan.entry + " ], [ " + nextVector + ", %"
-                + vector + " ]"));
-        header.add(IrInstruction.parse(vectorIndex + " = phi i32 [ " + start
-                + ", %" + plan.entry + " ], [ " + nextIndex + ", %" + vector + " ]"));
-        String remaining = "%v" + next[0]++;
-        String canVector = "%v" + next[0]++;
-        header.add(IrInstruction.parse(remaining + " = sub i32 " + plan.limit
-                + ", " + vectorIndex));
-        header.add(IrInstruction.parse(canVector + " = icmp sge i32 " + remaining
-                + ", " + VECTOR_LANES));
-        String vectorGuard = alignmentCondition(plan.loads.stream()
-                .map(load -> {
-                    IrInstruction address = instructionMap(plan.body)
-                            .get(load.operands.get(0).value());
-                    return address == null ? load.operands.get(0).value()
-                            : address.operands.get(0).value();
-                }).toList(), header, next);
-        if (vectorGuard != null) {
-            String combined = "%v" + next[0]++;
-            header.add(IrInstruction.parse(combined + " = and i1 " + canVector
-                    + ", " + vectorGuard));
-            vectorGuard = combined;
-        } else {
-            vectorGuard = canVector;
-        }
-        header.add(IrInstruction.parse("br i1 " + vectorGuard + ", label %"
-                + vector + ", label %" + horizontalBlock));
+        String canVector = fullChunk(header, plan.limit, start, next);
+        header.add(IrInstruction.parse("br i1 " + canVector + ", label %"
+                + vectorEntry + ", label %" + (shortLoop == null ? tailBody : shortLoop)));
 
         var replacements = new HashMap<String, String>();
         replacements.put(plan.induction.phi, vectorIndex);
         var vectorBody = new ArrayList<IrInstruction>();
-        Map<String, IrInstruction> bodyDefinitions = instructionMap(plan.body);
+        vectorBody.add(IrInstruction.parse(vectorIndex + " = phi i32 [ " + start
+                + ", %" + vectorEntry + " ], [ " + nextIndex + ", %" + vector + " ]"));
+        vectorBody.add(IrInstruction.parse(vectorAcc + " = phi " + vectorType + " [ "
+                + zeroVector + ", %" + vectorEntry + " ], [ " + nextVector + ", %"
+                + vector + " ]"));
+        var bodyDefinitions = instructionMap(plan.body);
         var expressionInstructions = new LinkedHashSet<IrInstruction>();
         collectExpressionInstructions(plan.reducedValue, bodyDefinitions,
                 expressionInstructions);
@@ -1027,7 +1073,7 @@ final class LoopUnroller {
                     load.operands.get(0).value());
             String chunk = "%v" + next[0]++;
             vectorBody.add(IrInstruction.parse(chunk + " = load " + vectorType
-                    + ", ptr " + pointer + ", align 16"));
+                    + ", ptr " + pointer + ", align 4"));
             vectorLoads.put(load.result, chunk);
         }
         String vectorValue = vectorOperand(plan.reducedValue, bodyDefinitions,
@@ -1036,7 +1082,9 @@ final class LoopUnroller {
                 + vectorAcc + ", " + vectorValue));
         vectorBody.add(IrInstruction.parse(nextIndex + " = add i32 " + vectorIndex
                 + ", " + VECTOR_LANES));
-        vectorBody.add(IrInstruction.parse("br label %" + plan.header));
+        String more = fullChunk(vectorBody, plan.limit, nextIndex, next);
+        vectorBody.add(IrInstruction.parse("br i1 " + more + ", label %" + vector
+                + ", label %" + horizontalBlock));
 
         String scalarAccumulator = "%v" + next[0]++;
         String scalarIndex = "%v" + next[0]++;
@@ -1045,70 +1093,116 @@ final class LoopUnroller {
         for (int lane = 0; lane < VECTOR_LANES; lane++) {
             String extracted = "%v" + next[0]++;
             horizontalBlockInstructions.add(IrInstruction.parse(extracted
-                    + " = extractelement " + vectorType + " " + vectorAcc
+                    + " = extractelement " + vectorType + " " + nextVector
                     + ", i32 " + lane));
             String sum = "%v" + next[0]++;
             horizontalBlockInstructions.add(IrInstruction.parse(sum
                     + " = add i32 " + horizontal + ", " + extracted));
             horizontal = sum;
         }
-        horizontalBlockInstructions.add(IrInstruction.parse("br label %" + tailHeader));
-        var tail = new ArrayList<IrInstruction>();
-        String tailNextAccumulator = "%v" + next[0]++;
-        String tailNextIndex = "%v" + next[0]++;
-        tail.add(IrInstruction.parse(scalarAccumulator + " = phi i32 [ "
-                + horizontal + ", %" + horizontalBlock + " ], [ " + tailNextAccumulator
-                + ", %" + tailBody + " ]"));
-        tail.add(IrInstruction.parse(scalarIndex + " = phi i32 [ " + vectorIndex
-                + ", %" + horizontalBlock + " ], [ " + tailNextIndex + ", %" + tailBody + " ]"));
-        String tailCondition = "%v" + next[0]++;
-        tail.add(IrInstruction.parse(tailCondition + " = icmp slt i32 " + scalarIndex
-                + ", " + plan.limit));
-        tail.add(IrInstruction.parse("br i1 " + tailCondition + ", label %"
-                + tailBody + ", label %" + plan.exit));
+        branchIfRemaining(horizontalBlockInstructions, nextIndex, plan.limit, tailBody, plan.exit, next);
+        CloneResult clone = cloneBody(plan.body, Map.of(plan.accumulator.result, scalarAccumulator,
+                plan.induction.phi, scalarIndex), next);
+        String scalarNext = clone.values.get(plan.induction.update);
+        String sumNext = clone.values.get(plan.reduction.result);
+        var scalar = new ArrayList<IrInstruction>();
+        if (shortLoop == null) {
+            scalar.add(tailPhi(scalarAccumulator, initialAccumulator, plan.header, horizontal,
+                    horizontalBlock, sumNext, tailBody));
+            scalar.add(tailPhi(scalarIndex, start, plan.header, nextIndex, horizontalBlock, scalarNext, tailBody));
+        } else {
+            scalar.add(twoEdgePhi(scalarAccumulator, horizontal, horizontalBlock, sumNext, tailBody));
+            scalar.add(twoEdgePhi(scalarIndex, nextIndex, horizontalBlock, scalarNext, tailBody));
+        }
+        scalar.addAll(clone.instructions);
+        branchIfRemaining(scalar, scalarNext, plan.limit, tailBody, plan.exit, next);
 
-        Map<String, String> tailStarts = new HashMap<>();
-        tailStarts.put(plan.accumulator.result, scalarAccumulator);
-        tailStarts.put(plan.induction.phi, scalarIndex);
-        CloneResult tailClone = cloneBody(plan.body, tailStarts, next);
-        Map<String, String> tailValues = nextPhiValues(
-                plan.phis, plan.header, tailClone.values());
-        tailNextAccumulator = tailValues.get(plan.accumulator.result);
-        tailNextIndex = tailValues.get(plan.induction.phi);
-        // Replace the placeholder updates in the tail header with the clone outputs.
-        tail.set(0, IrInstruction.parse(scalarAccumulator
-                + " = phi i32 [ " + horizontal
-                + ", %" + horizontalBlock + " ], [ " + tailNextAccumulator + ", %" + tailBody + " ]"));
-        tail.set(1, IrInstruction.parse(scalarIndex + " = phi i32 [ " + vectorIndex
-                + ", %" + horizontalBlock + " ], [ " + tailNextIndex + ", %" + tailBody + " ]"));
-        var tailInstructions = new ArrayList<>(tailClone.instructions);
-        tailInstructions.add(IrInstruction.parse("br label %" + tailHeader));
-
-        rewriteVectorExit(blocks.get(plan.exit), plan, scalarAccumulator,
-                scalarIndex, tailHeader);
+        var shortExits = shortLoop == null ? Map.<String, Map<String, String>>of()
+                : emitShortDot(blocks, plan, labels, shortLoop, initialAccumulator, next);
+        rewriteVectorExit(blocks.get(plan.exit), plan.header, horizontalBlock,
+                Map.of(plan.reduction.result, horizontal, plan.induction.update, nextIndex),
+                tailBody, Map.of(plan.reduction.result, sumNext, plan.induction.update, scalarNext), shortExits);
         blocks.put(plan.header, header);
+        blocks.put(vectorEntry, new ArrayList<>(List.of(IrInstruction.parse("br label %" + vector))));
         blocks.put(vector, vectorBody);
         blocks.put(horizontalBlock, horizontalBlockInstructions);
-        blocks.put(tailHeader, tail);
-        blocks.put(tailBody, tailInstructions);
+        blocks.put(tailBody, scalar);
     }
 
-    private static void rewriteVectorExit(List<IrInstruction> exit, VectorPlan plan,
-                                          String accumulator, String index,
-                                          String predecessor) {
-        var values = Map.of(phiValue(plan.accumulator, plan.header), accumulator,
-                plan.induction.update, index);
+    // The original positive-trip test and SIMD width guard prove that
+    // this path takes 1..7 steps. Each branch protects the next two loads.
+    private static Map<String, Map<String, String>> emitShortDot(
+            Map<String, List<IrInstruction>> blocks, VectorPlan plan, Set<String> labels,
+            String label, String accumulator, int[] next) {
+        var exits = new LinkedHashMap<String, Map<String, String>>();
+        for (int i = 0; i < VECTOR_LANES - 1; i++) {
+            CloneResult step = cloneBody(plan.body, Map.of(plan.accumulator.result, accumulator,
+                    plan.induction.phi, Integer.toString(i)), next);
+            accumulator = step.values.get(plan.reduction.result);
+            String index = Integer.toString(i + 1);
+            exits.put(label, Map.of(plan.reduction.result, accumulator, plan.induction.update, index));
+            var body = new ArrayList<>(step.instructions);
+            blocks.put(label, body);
+            if (i == VECTOR_LANES - 2) {
+                body.add(IrInstruction.parse("br label %" + plan.exit));
+            } else {
+                label = freshLabel(labels, next, "simd.short");
+                branchIfRemaining(body, index, plan.limit, label, plan.exit, next);
+            }
+        }
+        return exits;
+    }
+
+    private static boolean canSeparateShortDot(Map<String, List<IrInstruction>> blocks,
+                                               VectorPlan plan, String start) {
+        if (!start.equals("0") || integer(plan.limit) != null || plan.loads.size() != 2
+                || plan.body.size() != 7 || !positiveTripGuard(blocks.get(plan.entry), plan.limit)) return false;
+        var definitions = instructionMap(plan.body);
+        IrInstruction product = definitions.get(plan.reducedValue);
+        if (product == null || product.opcode != IrInstruction.Opcode.MUL) return false;
+        var bases = new HashSet<String>();
+        for (IrInstruction load : plan.loads) {
+            if (product.operands.stream().noneMatch(operand -> operand.value().equals(load.result))) return false;
+            IrInstruction gep = definitions.get(load.operands.get(0).value());
+            String base = gep.operands.get(0).value();
+            if (!gep.operands.get(1).value().equals("0") || definitions.containsKey(base)
+                    || !bases.add(base)) return false;
+        }
+        return true;
+    }
+
+    private static IrInstruction twoEdgePhi(String result, String initial, String entry,
+                                            String update, String backedge) {
+        return IrInstruction.parse(result + " = phi i32 [ " + initial + ", %" + entry
+                + " ], [ " + update + ", %" + backedge + " ]");
+    }
+
+    // Feed both paths directly into the original exit PHIs. An extra
+    // merge block adds another round of PHI copies at Clang -O0.
+    private static void rewriteVectorExit(List<IrInstruction> exit, String original,
+                                          String vectorExit, Map<String, String> vectorValues,
+                                          String scalarExit, Map<String, String> scalarValues) {
+        rewriteVectorExit(exit, original, vectorExit, vectorValues, scalarExit, scalarValues, Map.of());
+    }
+
+    private static void rewriteVectorExit(List<IrInstruction> exit, String original,
+                                          String vectorExit, Map<String, String> vectorValues,
+                                          String scalarExit, Map<String, String> scalarValues,
+                                          Map<String, Map<String, String>> shortExits) {
         for (int i = 0; i < exit.size(); i++) {
             IrInstruction phi = exit.get(i);
             if (phi.opcode != IrInstruction.Opcode.PHI) break;
             var inputs = new ArrayList<IrInstruction.PhiInput>();
             for (IrInstruction.PhiInput input : phi.phiInputs) {
-                if (input.predecessor().equals(plan.header)) {
-                    String value = input.value().value();
-                    inputs.add(new IrInstruction.PhiInput(
-                            new IrInstruction.Operand(input.value().type(),
-                                    values.getOrDefault(value, value)),
-                            predecessor));
+                if (input.predecessor().equals(original)) {
+                    IrInstruction.Operand operand = input.value();
+                    inputs.add(new IrInstruction.PhiInput(new IrInstruction.Operand(operand.type(),
+                            vectorValues.getOrDefault(operand.value(), operand.value())), vectorExit));
+                    inputs.add(new IrInstruction.PhiInput(new IrInstruction.Operand(operand.type(),
+                            scalarValues.getOrDefault(operand.value(), operand.value())), scalarExit));
+                    shortExits.forEach((label, values) -> inputs.add(new IrInstruction.PhiInput(
+                            new IrInstruction.Operand(operand.type(),
+                                    values.getOrDefault(operand.value(), operand.value())), label)));
                 } else {
                     inputs.add(input);
                 }
@@ -1198,14 +1292,37 @@ final class LoopUnroller {
             if (!blocks.containsKey(header)) continue;
             if (protectedBlocks.contains(header)) continue;
             PartialPlan plan = analyzePartial(blocks, header);
-            if (plan == null || plan.body.size() * (PARTIAL_FACTOR + 1) > remaining) continue;
+            if (plan == null || plan.body.size() * (PARTIAL_FACTOR + 1) > remaining
+                    || !profitablePair(plan)) continue;
             applyPartial(blocks, plan, next);
             remaining -= plan.body.size() * PARTIAL_FACTOR + 8;
         }
     }
 
+    private static boolean profitablePair(PartialPlan plan) {
+        // A second copy keeps every carried value live through the pair
+        // guard and epilogue. Prefer scalar recurrences under pressure.
+        if (plan.phis.size() > 3) return false;
+        int loads = 0;
+        int stores = 0;
+        boolean indexed = false;
+        for (IrInstruction instruction : plan.body) {
+            if (instruction.opcode == IrInstruction.Opcode.LOAD) loads++;
+            if (instruction.opcode == IrInstruction.Opcode.STORE) stores++;
+            indexed |= instruction.opcode == IrInstruction.Opcode.GEP
+                    && instruction.operands.stream().anyMatch(op -> op.value().equals(plan.induction.phi));
+        }
+        // Invariant loads can become constant deltas after LICM. Keep the
+        // single-block form required by collapseCountedReductions.
+        if (loads == 0 || stores > 1) return true;
+        if (stores == 1) return loads == 1 && plan.phis.size() == 1;
+        return indexed || plan.body.stream().anyMatch(instruction ->
+                instruction.opcode == IrInstruction.Opcode.MUL);
+    }
+
     private static PartialPlan analyzePartial(Map<String, List<IrInstruction>> blocks,
                                               String header) {
+        if (header.startsWith("simd.tail.")) return null;
         List<IrInstruction> instructions = blocks.get(header);
         if (instructions.size() < 4) return null;
         IrInstruction branch = instructions.get(instructions.size() - 1);
@@ -1573,21 +1690,19 @@ final class LoopUnroller {
         return "<" + String.join(", ", parts) + ">";
     }
 
-    private static String alignmentCondition(List<String> pointers,
-                                             List<IrInstruction> output,
-                                             int[] next) {
-        String condition = null;
-        for (String pointer : pointers) {
-            String integer = "%v" + next[0]++;
-            String masked = "%v" + next[0]++;
-            String aligned = "%v" + next[0]++;
-            output.add(IrInstruction.parse(integer + " = ptrtoint ptr " + pointer + " to i64"));
-            output.add(IrInstruction.parse(masked + " = and i64 " + integer + ", 15"));
-            output.add(IrInstruction.parse(aligned + " = icmp eq i64 " + masked + ", 0"));
-            condition = condition == null ? aligned
-                    : combineI1(condition, aligned, output, next);
+    // Enter the vector body only with a full chunk left. Signed subtraction
+    // that overflows for a very large positive distance takes the scalar path.
+    private static String fullChunk(List<IrInstruction> output, String limit,
+                                    String index, int[] next) {
+        String remaining = limit;
+        if (!index.equals("0")) {
+            remaining = "%v" + next[0]++;
+            output.add(IrInstruction.parse(remaining + " = sub i32 " + limit + ", " + index));
         }
-        return condition;
+        String fits = "%v" + next[0]++;
+        output.add(IrInstruction.parse(fits + " = icmp sge i32 " + remaining
+                + ", " + VECTOR_LANES));
+        return fits;
     }
 
     private static String aliasSafeCondition(String source, String target,
