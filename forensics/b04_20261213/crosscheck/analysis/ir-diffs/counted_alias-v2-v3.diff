@@ -1,0 +1,34 @@
+--- /tmp/b04-ir-asm-forensics-20261213/artifacts/ir/final/counted_alias/v2.ll	2026-12-13 13:54:51.840376360 +0800
++++ /tmp/b04-ir-asm-forensics-20261213/artifacts/ir/final/counted_alias/v3.ll	2026-12-13 13:55:03.089705119 +0800
+@@ -16,26 +16,13 @@
+   %v8 = icmp slt i32 0, %v1
+   br i1 %v8, label %while.body.0, label %while.end.1
+ while.body.0:
+-  %merge1 = phi i32 [ 0, %entry ], [ %v33, %partial.21 ]
+-  %merge0 = phi i32 [ 0, %entry ], [ %v32, %partial.21 ]
+-  %v34 = add i32 %merge1, 1
+-  %v35 = icmp slt i32 %v34, %v1
+-  br i1 %v35, label %partial.21, label %partial.22
++  %v21 = sub i32 %v1, 0
++  %v22 = mul i32 %v21, 5
++  %v13 = add i32 0, %v22
++  br label %while.end.1
+ while.end.1:
+-  %merge3 = phi i32 [ 0, %entry ], [ %merge0, %partial.22 ], [ %v40, %partial.23 ]
++  %merge3 = phi i32 [ 0, %entry ], [ %v13, %while.body.0 ]
+   %v20 = call i32 @write(i32 %merge3)
+   ret i32 0
+-partial.21:
+-  %v27 = add i32 %merge0, 5
+-  %v32 = add i32 %v27, 5
+-  %v33 = add i32 %v34, 1
+-  br label %while.body.0
+-partial.22:
+-  %v36 = icmp slt i32 %merge1, %v1
+-  br i1 %v36, label %partial.23, label %while.end.1
+-partial.23:
+-  %v39 = load i32, ptr %v3
+-  %v40 = add i32 %merge0, %v39
+-  br label %while.end.1
+ 
+ }

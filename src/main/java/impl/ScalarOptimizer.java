@@ -84,6 +84,10 @@ final class ScalarOptimizer {
             pass.hoistLoopInvariantExpressions();
             pass.eliminateOverwrittenStores();
             pass.strengthReduceLoopAddresses();
+            pass.collapseCountedReductions();
+            if (pass.shouldHoistAfterAddressRecurrence()) {
+                pass.hoistLoopInvariantExpressions(true);
+            }
             pass.eliminateCommonExpressions();
             pass.forwardLoads();
             pass.collapseCountedReductions();
@@ -102,6 +106,10 @@ final class ScalarOptimizer {
             pass.eliminateOverwrittenStores();
             if (OptimizationOptions.VERSION_AFFINE_OFFSETS) pass.versionAffineOffsetLoop();
             pass.strengthReduceLoopAddresses();
+            pass.collapseCountedReductions();
+            if (pass.shouldHoistAfterAddressRecurrence()) {
+                pass.hoistLoopInvariantExpressions(true);
+            }
             pass.eliminateCommonExpressions();
             pass.forwardLoads();
             pass.collapseCountedReductions();
@@ -714,6 +722,10 @@ final class ScalarOptimizer {
     }
 
     private void hoistLoopInvariantExpressions() {
+        hoistLoopInvariantExpressions(false);
+    }
+
+    private void hoistLoopInvariantExpressions(boolean speculateAddresses) {
         var predecessors = predecessors();
         var dominators = dominators(predecessors);
         boolean moved;
@@ -743,10 +755,17 @@ final class ScalarOptimizer {
                     for (String label : blocks.keySet()) {
                         // Hoist only expressions executed on every loop iteration.
                         // Moving work out of a cold conditional branch can increase cost.
-                        if (!loop.contains(label) || !dominators.get(latch).contains(label)) continue;
+                        if (!loop.contains(label)) continue;
+                        boolean alwaysExecuted = dominators.get(latch).contains(label);
                         List<IrInstruction> instructions = blocks.get(label);
                         for (int i = 0; i < instructions.size(); i++) {
                             IrInstruction instruction = instructions.get(i);
+                            // Address formation is non-trapping and may be safely
+                            // speculated out of a cold nested path. Other operations
+                            // remain limited to blocks executed on every iteration.
+                            if (speculateAddresses && !alwaysExecuted
+                                    && instruction.opcode != IrInstruction.Opcode.GEP) continue;
+                            if (!speculateAddresses && !alwaysExecuted) continue;
                             if (!safeToHoist(instruction, loop, instructionsByName)
                                     || referencesLoopDefinition(instruction, loop, definitions)) {
                                 continue;
@@ -764,6 +783,16 @@ final class ScalarOptimizer {
                 if (moved) break;
             }
         } while (moved);
+    }
+
+    private boolean shouldHoistAfterAddressRecurrence() {
+        boolean vectorReduction = blocks.values().stream().flatMap(List::stream)
+                .anyMatch(instruction -> instruction.rhs.startsWith("load <8 x i32>"));
+        boolean vectorStore = blocks.values().stream().flatMap(List::stream)
+                .anyMatch(instruction -> instruction.rhs.startsWith("store <8 x i32>"));
+        if (OptimizationOptions.DEFER_PARTIAL_UNROLL && !vectorStore) return true;
+        return (OptimizationOptions.SCALAR_SHORT_REDUCTION && vectorReduction)
+                || (OptimizationOptions.COST_SHORT_STORE && vectorStore);
     }
 
     private static Set<String> naturalLoop(String header, String latch,
@@ -2075,7 +2104,9 @@ final class ScalarOptimizer {
             // With a nonzero start, an extra end-pointer calculation pays
             // for itself when both offsets can leave the integer index behind.
             if (!pointerExit && candidate.pointerLimit != null
-                    && (candidate.counterStart == 0 || sharesDisplacement(stream, seedIndex, candidates))) {
+                    && (candidate.counterStart == 0
+                    || sharesDisplacement(stream, seedIndex, candidates)
+                    || OptimizationOptions.DEFER_PARTIAL_UNROLL)) {
                 String distance = candidate.pointerLimit;
                 if (candidate.counterStart != 0) {
                     distance = "%v" + next++;

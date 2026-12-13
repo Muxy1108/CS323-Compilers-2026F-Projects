@@ -1,0 +1,232 @@
+--- asm/v2-raw.s
++++ asm/v3-raw.s
+@@ -1,39 +1,40 @@
+ 	.text
+-	.file	"v2-raw.spl.ll"
++	.file	"v3-raw.spl.ll"
+ 	.globl	main0                           # -- Begin function main0
+ 	.p2align	4, 0x90
+ 	.type	main0,@function
+ main0:                                  # @main0
+ 	.cfi_startproc
+ # %bb.0:                                # %entry
+-	subq	$104, %rsp
+-	.cfi_def_cfa_offset 112
++	subq	$120, %rsp
++	.cfi_def_cfa_offset 128
+ 	callq	read@PLT
+-	movl	%eax, 48(%rsp)                  # 4-byte Spill
++	movl	%eax, 56(%rsp)                  # 4-byte Spill
+ 	callq	read@PLT
+-	movl	%eax, 52(%rsp)                  # 4-byte Spill
++	movl	%eax, 60(%rsp)                  # 4-byte Spill
+ 	movq	spl.global.a@GOTPCREL(%rip), %rsi
++	movq	%rsi, 64(%rsp)                  # 8-byte Spill
+ 	movq	%rsi, %rax
+ 	addq	$16384, %rax                    # imm = 0x4000
+-	movq	%rax, 56(%rsp)                  # 8-byte Spill
++	movq	%rax, 72(%rsp)                  # 8-byte Spill
+ 	movq	spl.global.b@GOTPCREL(%rip), %rdx
+ 	movq	spl.global.c@GOTPCREL(%rip), %rcx
+ 	movq	spl.global.d@GOTPCREL(%rip), %rax
+ 	xorl	%edi, %edi
+-	movl	%edi, 68(%rsp)                  # 4-byte Spill
+-	movq	%rsi, 72(%rsp)                  # 8-byte Spill
+-	movq	%rdx, 80(%rsp)                  # 8-byte Spill
+-	movq	%rcx, 88(%rsp)                  # 8-byte Spill
+-	movq	%rax, 96(%rsp)                  # 8-byte Spill
++	movl	%edi, 84(%rsp)                  # 4-byte Spill
++	movq	%rsi, 88(%rsp)                  # 8-byte Spill
++	movq	%rdx, 96(%rsp)                  # 8-byte Spill
++	movq	%rcx, 104(%rsp)                 # 8-byte Spill
++	movq	%rax, 112(%rsp)                 # 8-byte Spill
+ .LBB0_1:                                # %while.body.0
+                                         # =>This Inner Loop Header: Depth=1
+-	movq	96(%rsp), %rax                  # 8-byte Reload
+-	movq	88(%rsp), %rcx                  # 8-byte Reload
+-	movq	80(%rsp), %rdx                  # 8-byte Reload
+-	movq	72(%rsp), %rsi                  # 8-byte Reload
+-	movl	68(%rsp), %r10d                 # 4-byte Reload
+-	movq	56(%rsp), %r8                   # 8-byte Reload
+-	movl	52(%rsp), %r9d                  # 4-byte Reload
++	movq	112(%rsp), %rax                 # 8-byte Reload
++	movq	104(%rsp), %rcx                 # 8-byte Reload
++	movq	96(%rsp), %rdx                  # 8-byte Reload
++	movq	88(%rsp), %rsi                  # 8-byte Reload
++	movl	84(%rsp), %r10d                 # 4-byte Reload
++	movq	72(%rsp), %r8                   # 8-byte Reload
++	movl	60(%rsp), %r9d                  # 4-byte Reload
+ 	movl	%r10d, (%rsi)
+ 	movl	%r9d, %edi
+ 	subl	%r10d, %edi
+@@ -48,78 +49,84 @@
+ 	addq	$4, %rcx
+ 	addq	$4, %rax
+ 	cmpq	%r8, %rsi
+-	movl	%edi, 68(%rsp)                  # 4-byte Spill
+-	movq	%rsi, 72(%rsp)                  # 8-byte Spill
+-	movq	%rdx, 80(%rsp)                  # 8-byte Spill
+-	movq	%rcx, 88(%rsp)                  # 8-byte Spill
+-	movq	%rax, 96(%rsp)                  # 8-byte Spill
++	movl	%edi, 84(%rsp)                  # 4-byte Spill
++	movq	%rsi, 88(%rsp)                  # 8-byte Spill
++	movq	%rdx, 96(%rsp)                  # 8-byte Spill
++	movq	%rcx, 104(%rsp)                 # 8-byte Spill
++	movq	%rax, 112(%rsp)                 # 8-byte Spill
+ 	jne	.LBB0_1
+ # %bb.2:                                # %while.end.1
+-	movl	48(%rsp), %ecx                  # 4-byte Reload
+-	movl	52(%rsp), %edx                  # 4-byte Reload
++	movl	56(%rsp), %ecx                  # 4-byte Reload
++	movl	60(%rsp), %edx                  # 4-byte Reload
+ 	movl	$1, %eax
+ 	cmpl	%edx, %eax
+ 	setl	%al
+ 	movb	%al, 39(%rsp)                   # 1-byte Spill
++	movq	spl.global.a@GOTPCREL(%rip), %rax
++	addq	$4, %rax
++	movq	%rax, 40(%rsp)                  # 8-byte Spill
+ 	xorl	%eax, %eax
+ 	cmpl	%ecx, %eax
+ 	movl	%eax, %ecx
+-	movl	%ecx, 40(%rsp)                  # 4-byte Spill
+-	movl	%eax, 44(%rsp)                  # 4-byte Spill
++	movl	%ecx, 48(%rsp)                  # 4-byte Spill
++	movl	%eax, 52(%rsp)                  # 4-byte Spill
+ 	jge	.LBB0_6
+ .LBB0_3:                                # %while.body.2
+                                         # =>This Loop Header: Depth=1
+                                         #     Child Loop BB0_4 Depth 2
+-                                        #       Child Loop BB0_7 Depth 3
+-	movb	39(%rsp), %dl                   # 1-byte Reload
+-	movl	40(%rsp), %ecx                  # 4-byte Reload
+-	movl	44(%rsp), %eax                  # 4-byte Reload
+-	movl	%ecx, 20(%rsp)                  # 4-byte Spill
+-	movl	$1, %ecx
+-	testb	$1, %dl
+-	movl	%ecx, 24(%rsp)                  # 4-byte Spill
+-	movl	%eax, %ecx
+-	movl	%ecx, 28(%rsp)                  # 4-byte Spill
+-	movl	%eax, 32(%rsp)                  # 4-byte Spill
++	movq	64(%rsp), %rax                  # 8-byte Reload
++	movq	40(%rsp), %rcx                  # 8-byte Reload
++	movb	39(%rsp), %dil                  # 1-byte Reload
++	movl	48(%rsp), %esi                  # 4-byte Reload
++	movl	52(%rsp), %edx                  # 4-byte Reload
++	movl	%esi, 4(%rsp)                   # 4-byte Spill
++	movl	$1, %esi
++	testb	$1, %dil
++	movl	%esi, 8(%rsp)                   # 4-byte Spill
++	movl	%edx, 12(%rsp)                  # 4-byte Spill
++	movq	%rcx, 16(%rsp)                  # 8-byte Spill
++	movq	%rax, 24(%rsp)                  # 8-byte Spill
+ 	jne	.LBB0_4
+ 	jmp	.LBB0_5
+ .LBB0_4:                                # %while.body.4
+                                         #   Parent Loop BB0_3 Depth=1
+-                                        # =>  This Loop Header: Depth=2
+-                                        #       Child Loop BB0_7 Depth 3
+-	movl	52(%rsp), %edx                  # 4-byte Reload
+-	movl	24(%rsp), %ecx                  # 4-byte Reload
+-	movl	28(%rsp), %eax                  # 4-byte Reload
+-	movl	%ecx, %edi
+-	addl	$4, %edi
+-	cmpl	%edx, %edi
+-	movl	%edx, %esi
+-	cmovll	%edi, %esi
++                                        # =>  This Inner Loop Header: Depth=2
++	movq	24(%rsp), %rax                  # 8-byte Reload
++	movq	16(%rsp), %rcx                  # 8-byte Reload
++	movl	12(%rsp), %edx                  # 4-byte Reload
++	movl	8(%rsp), %esi                   # 4-byte Reload
++	movl	60(%rsp), %edi                  # 4-byte Reload
++	movl	%esi, %r8d
++	addl	(%rax), %r8d
++	movl	%r8d, (%rcx)
++	addl	%r8d, %edx
++	addl	$1, %esi
++	addq	$4, %rcx
++	addq	$4, %rax
++	cmpl	%edi, %esi
+ 	movl	%esi, 8(%rsp)                   # 4-byte Spill
+-	cmpl	%edx, %ecx
+-	movl	%eax, %edx
+-	movl	%edx, 32(%rsp)                  # 4-byte Spill
+-	movl	%ecx, 12(%rsp)                  # 4-byte Spill
+-	movl	%eax, 16(%rsp)                  # 4-byte Spill
+-	jl	.LBB0_7
++	movl	%edx, 12(%rsp)                  # 4-byte Spill
++	movq	%rcx, 16(%rsp)                  # 8-byte Spill
++	movq	%rax, 24(%rsp)                  # 8-byte Spill
++	jl	.LBB0_4
+ .LBB0_5:                                # %while.end.5
+                                         #   in Loop: Header=BB0_3 Depth=1
+-	movl	48(%rsp), %edx                  # 4-byte Reload
+-	movl	20(%rsp), %ecx                  # 4-byte Reload
+-	movl	32(%rsp), %eax                  # 4-byte Reload
++	movl	56(%rsp), %edx                  # 4-byte Reload
++	movl	4(%rsp), %ecx                   # 4-byte Reload
++	movl	12(%rsp), %eax                  # 4-byte Reload
+ 	addl	$1, %ecx
+ 	cmpl	%edx, %ecx
+-	movl	%ecx, 40(%rsp)                  # 4-byte Spill
+-	movl	%eax, 44(%rsp)                  # 4-byte Spill
++	movl	%ecx, 48(%rsp)                  # 4-byte Spill
++	movl	%eax, 52(%rsp)                  # 4-byte Spill
+ 	jl	.LBB0_3
+ .LBB0_6:                                # %while.end.3
+-	movl	44(%rsp), %edi                  # 4-byte Reload
++	movl	52(%rsp), %edi                  # 4-byte Reload
+ 	addl	$1, %edi
+ 	addl	$2, %edi
+ 	addl	$3, %edi
+ 	callq	write@PLT
+                                         # kill: def $ecx killed $eax
+-	movl	52(%rsp), %eax                  # 4-byte Reload
++	movl	60(%rsp), %eax                  # 4-byte Reload
+ 	subl	$1, %eax
+ 	movq	spl.global.a@GOTPCREL(%rip), %rcx
+ 	movslq	%eax, %rdx
+@@ -127,41 +134,9 @@
+ 	cltq
+ 	callq	write@PLT
+ 	xorl	%eax, %eax
+-	addq	$104, %rsp
++	addq	$120, %rsp
+ 	.cfi_def_cfa_offset 8
+ 	retq
+-.LBB0_7:                                # %block.inner.75
+-                                        #   Parent Loop BB0_3 Depth=1
+-                                        #     Parent Loop BB0_4 Depth=2
+-                                        # =>    This Inner Loop Header: Depth=3
+-	.cfi_def_cfa_offset 112
+-	movl	8(%rsp), %ecx                   # 4-byte Reload
+-	movl	12(%rsp), %edx                  # 4-byte Reload
+-	movl	16(%rsp), %eax                  # 4-byte Reload
+-	movl	%eax, (%rsp)                    # 4-byte Spill
+-	movl	%edx, 4(%rsp)                   # 4-byte Spill
+-	cmpl	%ecx, %edx
+-	movl	%ecx, 24(%rsp)                  # 4-byte Spill
+-	movl	%eax, 28(%rsp)                  # 4-byte Spill
+-	jge	.LBB0_4
+-# %bb.8:                                # %block.body.76
+-                                        #   in Loop: Header=BB0_7 Depth=3
+-	movl	4(%rsp), %ecx                   # 4-byte Reload
+-	movl	(%rsp), %eax                    # 4-byte Reload
+-	movl	%ecx, %edx
+-	subl	$1, %edx
+-	movq	spl.global.a@GOTPCREL(%rip), %rsi
+-	movslq	%edx, %rdi
+-	movl	%ecx, %edx
+-	addl	(%rsi,%rdi,4), %edx
+-	movq	spl.global.a@GOTPCREL(%rip), %rsi
+-	movslq	%ecx, %rdi
+-	movl	%edx, (%rsi,%rdi,4)
+-	addl	%edx, %eax
+-	addl	$1, %ecx
+-	movl	%ecx, 12(%rsp)                  # 4-byte Spill
+-	movl	%eax, 16(%rsp)                  # 4-byte Spill
+-	jmp	.LBB0_7
+ .Lfunc_end0:
+ 	.size	main0, .Lfunc_end0-main0
+ 	.cfi_endproc

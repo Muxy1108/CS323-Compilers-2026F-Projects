@@ -1,0 +1,61 @@
+--- ir/final/v1-cfg_cse.spl.ll
++++ ir/final/v2-cfg_cse.spl.ll
+@@ -45,14 +45,50 @@
+ define i32 @main0() {
+ entry:
+   %v1 = call i32 @read()
+-  %v3 = call i32 @spl.fn.compute(i32 %v1, i32 1)
+-  %v4 = call i32 @write(i32 %v3)
+-  %v6 = call i32 @spl.fn.compute(i32 %v1, i32 0)
+-  %v7 = call i32 @write(i32 %v6)
+-  %v9 = call i32 @spl.fn.siblings(i32 %v1, i32 1)
+-  %v10 = call i32 @write(i32 %v9)
+-  %v12 = call i32 @spl.fn.siblings(i32 %v1, i32 0)
+-  %v13 = call i32 @write(i32 %v12)
++  %v14 = mul i32 %v1, %v1
++  %v15 = call i32 @write(i32 1)
++  %v16 = add i32 %v14, %v14
++  %v4 = call i32 @write(i32 %v16)
++  %v18 = call i32 @write(i32 0)
++  %v7 = call i32 @write(i32 %v16)
++  %v21 = add i32 %v14, 1
++  %v10 = call i32 @write(i32 %v21)
++  %v23 = add i32 %v14, 2
++  %v13 = call i32 @write(i32 %v23)
+   ret i32 0
+ 
+ }
++
++define i32 @spl.fn.compute.const.0(i32 %arg0, i32 %arg1) {
++entry:
++  %v5 = mul i32 %arg0, %arg0
++  %v9 = call i32 @write(i32 1)
++  %v15 = add i32 %v5, %v5
++  ret i32 %v15
++
++}
++
++define i32 @spl.fn.compute.const.1(i32 %arg0, i32 %arg1) {
++entry:
++  %v5 = mul i32 %arg0, %arg0
++  %v10 = call i32 @write(i32 0)
++  %v15 = add i32 %v5, %v5
++  ret i32 %v15
++
++}
++
++define i32 @spl.fn.siblings.const.2(i32 %arg0, i32 %arg1) {
++entry:
++  %v6 = mul i32 %arg0, %arg0
++  %v7 = add i32 %v6, 1
++  ret i32 %v7
++
++}
++
++define i32 @spl.fn.siblings.const.3(i32 %arg0, i32 %arg1) {
++entry:
++  %v10 = mul i32 %arg0, %arg0
++  %v11 = add i32 %v10, 2
++  ret i32 %v11
++
++}

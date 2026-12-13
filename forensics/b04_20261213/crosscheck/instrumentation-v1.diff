@@ -1,0 +1,104 @@
+diff --git a/src/main/java/impl/IRGenerator.java b/src/main/java/impl/IRGenerator.java
+index 92847cb..7f8149d 100644
+--- a/src/main/java/impl/IRGenerator.java
++++ b/src/main/java/impl/IRGenerator.java
+@@ -96,7 +96,10 @@ public class IRGenerator extends SplcBaseVisitor<Void> {
+         functions.clear();
+         expressionResult = null;
+         visit(tree);
+-        return FunctionInliner.optimize(ir.toString());
++        TraceDump.dump("00-initial-module", ir.toString());
++        String optimized = FunctionInliner.optimize(ir.toString());
++        TraceDump.dump("99-final-module", optimized);
++        return optimized;
+     }
+ 
+     @Override
+diff --git a/src/main/java/impl/ScalarOptimizer.java b/src/main/java/impl/ScalarOptimizer.java
+index b002c5d..2428116 100644
+--- a/src/main/java/impl/ScalarOptimizer.java
++++ b/src/main/java/impl/ScalarOptimizer.java
+@@ -42,16 +42,23 @@ final class ScalarOptimizer {
+             }
+         }
+         pass.promoteAggregateSlots();
++        pass.trace("01-cfg-input");
+         pass.propagate();
+         pass.rewrite();
++        pass.trace("02-scalar-pre-loop");
+         if (pass.rewriteSucceeded) {
+             pass.cleanControlFlow();
+             pass.hoistLoopInvariantExpressions();
++            pass.trace("04-loop-licm");
+             pass.strengthReduceLoopAddresses();
++            pass.trace("05-loop-address");
+             pass.eliminateCommonExpressions();
+             pass.forwardBlockLoads();
++            pass.trace("06-scalar-post-loop");
+         }
+-        return pass.removeDeadDefinitions();
++        String optimized = pass.removeDeadDefinitions();
++        TraceDump.dump("08-final-function", optimized);
++        return optimized;
+     }
+ 
+     private Fact value(String token) {
+@@ -1164,6 +1171,22 @@ final class ScalarOptimizer {
+                 Matcher.quoteReplacement(replacements.getOrDefault(match.group(), match.group())));
+     }
+ 
++    private void trace(String stage) {
++        if (!TraceDump.enabled()) return;
++        var output = new StringBuilder();
++        blocks.forEach((label, instructions) -> {
++            output.append(label).append(":\n");
++            for (IrInstruction instruction : instructions) {
++                output.append("  ");
++                if (instruction.result != null) {
++                    output.append(instruction.result).append(" = ");
++                }
++                output.append(instruction.rhs).append('\n');
++            }
++        });
++        TraceDump.dump(stage, output.toString());
++    }
++
+     private String removeDeadDefinitions() {
+         var definitions = new HashMap<String, IrInstruction>();
+         var pending = new ArrayDeque<String>();
+diff --git a/target/classes/impl/IRGenerator.class b/target/classes/impl/IRGenerator.class
+index 3bb13d6..4410153 100644
+Binary files a/target/classes/impl/IRGenerator.class and b/target/classes/impl/IRGenerator.class differ
+diff --git a/target/classes/impl/IrInstruction.class b/target/classes/impl/IrInstruction.class
+index 569090f..e1f08e4 100644
+Binary files a/target/classes/impl/IrInstruction.class and b/target/classes/impl/IrInstruction.class differ
+diff --git a/target/classes/impl/ScalarOptimizer$1.class b/target/classes/impl/ScalarOptimizer$1.class
+index 03d9423..97e8f91 100644
+Binary files a/target/classes/impl/ScalarOptimizer$1.class and b/target/classes/impl/ScalarOptimizer$1.class differ
+diff --git a/target/classes/impl/ScalarOptimizer$1Definition.class b/target/classes/impl/ScalarOptimizer$1Definition.class
+index 2d1f8bf..7a412ea 100644
+Binary files a/target/classes/impl/ScalarOptimizer$1Definition.class and b/target/classes/impl/ScalarOptimizer$1Definition.class differ
+diff --git a/target/classes/impl/ScalarOptimizer$AddressInduction.class b/target/classes/impl/ScalarOptimizer$AddressInduction.class
+index 12b2bc8..098ec01 100644
+Binary files a/target/classes/impl/ScalarOptimizer$AddressInduction.class and b/target/classes/impl/ScalarOptimizer$AddressInduction.class differ
+diff --git a/target/classes/impl/ScalarOptimizer$AffineIndex.class b/target/classes/impl/ScalarOptimizer$AffineIndex.class
+index 80fb12a..5d02234 100644
+Binary files a/target/classes/impl/ScalarOptimizer$AffineIndex.class and b/target/classes/impl/ScalarOptimizer$AffineIndex.class differ
+diff --git a/target/classes/impl/ScalarOptimizer$Definition.class b/target/classes/impl/ScalarOptimizer$Definition.class
+index ecd8a0c..b4d1cce 100644
+Binary files a/target/classes/impl/ScalarOptimizer$Definition.class and b/target/classes/impl/ScalarOptimizer$Definition.class differ
+diff --git a/target/classes/impl/ScalarOptimizer$Edge.class b/target/classes/impl/ScalarOptimizer$Edge.class
+index 5c6dbe1..a571a89 100644
+Binary files a/target/classes/impl/ScalarOptimizer$Edge.class and b/target/classes/impl/ScalarOptimizer$Edge.class differ
+diff --git a/target/classes/impl/ScalarOptimizer$Fact.class b/target/classes/impl/ScalarOptimizer$Fact.class
+index 4280c71..fe7e9b4 100644
+Binary files a/target/classes/impl/ScalarOptimizer$Fact.class and b/target/classes/impl/ScalarOptimizer$Fact.class differ
+diff --git a/target/classes/impl/ScalarOptimizer$LoopInfo.class b/target/classes/impl/ScalarOptimizer$LoopInfo.class
+index 179bc58..9c8badb 100644
+Binary files a/target/classes/impl/ScalarOptimizer$LoopInfo.class and b/target/classes/impl/ScalarOptimizer$LoopInfo.class differ
+diff --git a/target/classes/impl/ScalarOptimizer.class b/target/classes/impl/ScalarOptimizer.class
+index 105cb45..077331a 100644
+Binary files a/target/classes/impl/ScalarOptimizer.class and b/target/classes/impl/ScalarOptimizer.class differ
+diff --git a/target/project.jar b/target/project.jar
+index 0329c76..0db9909 100644
+Binary files a/target/project.jar and b/target/project.jar differ

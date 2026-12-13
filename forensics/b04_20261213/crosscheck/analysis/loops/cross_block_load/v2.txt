@@ -1,0 +1,5 @@
+Loop info for function 'spl.fn.choose':
+Loop info for function 'main0':
+Loop at depth 1 containing: %while.body.0<header>,%if.else.4,%if.then.2,%if.end.3<latch><exiting>
+Loop info for function 'spl.fn.choose.const.0':
+Loop info for function 'spl.fn.choose.const.1':

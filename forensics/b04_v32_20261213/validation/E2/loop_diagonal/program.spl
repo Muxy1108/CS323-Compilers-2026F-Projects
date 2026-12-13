@@ -1,0 +1,17 @@
+int matrix[4][4];
+
+int main0() {
+    int count = read();
+    int i = 0;
+    while (i < count) {
+        matrix[i][i] = i + 10;
+        matrix[i][i + 1] = i + 20;
+        i = i + 1;
+    }
+    write(matrix[0][0]);
+    write(matrix[1][1]);
+    write(matrix[2][2]);
+    write(matrix[2][3]);
+    write(matrix[1][2]);
+    return 0;
+}

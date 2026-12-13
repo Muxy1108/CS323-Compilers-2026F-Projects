@@ -1,0 +1,119 @@
+	.text
+	.file	"final.ll"
+	.globl	spl.fn.choose                   # -- Begin function spl.fn.choose
+	.p2align	4, 0x90
+	.type	spl.fn.choose,@function
+spl.fn.choose:                          # @spl.fn.choose
+	.cfi_startproc
+# %bb.0:                                # %entry
+	movq	spl.global.data@GOTPCREL(%rip), %rax
+	movq	%rax, -8(%rsp)                  # 8-byte Spill
+	movq	spl.global.data@GOTPCREL(%rip), %rax
+	movl	$3, (%rax)
+	cmpl	$0, %edi
+	je	.LBB0_2
+# %bb.1:                                # %if.then.0
+	movq	-8(%rsp), %rax                  # 8-byte Reload
+	movl	$9, (%rax)
+.LBB0_2:                                # %if.end.1
+	movq	-8(%rsp), %rax                  # 8-byte Reload
+	movl	(%rax), %eax
+	retq
+.Lfunc_end0:
+	.size	spl.fn.choose, .Lfunc_end0-spl.fn.choose
+	.cfi_endproc
+                                        # -- End function
+	.globl	main0                           # -- Begin function main0
+	.p2align	4, 0x90
+	.type	main0,@function
+main0:                                  # @main0
+	.cfi_startproc
+# %bb.0:                                # %entry
+	subq	$40, %rsp
+	.cfi_def_cfa_offset 48
+	callq	read@PLT
+	movl	%eax, %ecx
+	movl	%ecx, 20(%rsp)                  # 4-byte Spill
+	movl	$0, 36(%rsp)
+	movq	spl.global.data@GOTPCREL(%rip), %rax
+	movq	%rax, 24(%rsp)                  # 8-byte Spill
+	xorl	%eax, %eax
+	cmpl	%ecx, %eax
+	movl	%eax, 32(%rsp)                  # 4-byte Spill
+	jge	.LBB1_5
+.LBB1_1:                                # %while.body.0
+                                        # =>This Inner Loop Header: Depth=1
+	movq	24(%rsp), %rcx                  # 8-byte Reload
+	movl	32(%rsp), %eax                  # 4-byte Reload
+	movl	%eax, 12(%rsp)                  # 4-byte Spill
+	movl	36(%rsp), %eax
+	movl	%eax, %edx
+	addl	$3, %edx
+	movl	%edx, 16(%rsp)                  # 4-byte Spill
+	movl	%edx, (%rcx)
+	movl	%eax, %edx
+	shrl	$31, %edx
+	movl	%eax, %ecx
+	addl	%edx, %ecx
+	andl	$-2, %ecx
+	subl	%ecx, %eax
+	cmpl	$0, %eax
+	je	.LBB1_3
+# %bb.2:                                # %if.then.2
+                                        #   in Loop: Header=BB1_1 Depth=1
+	movl	36(%rsp), %ecx
+	movq	spl.global.data@GOTPCREL(%rip), %rax
+	movl	%ecx, 4(%rax)
+	jmp	.LBB1_4
+.LBB1_3:                                # %if.else.4
+                                        #   in Loop: Header=BB1_1 Depth=1
+	movl	36(%rsp), %ecx
+	movq	spl.global.data@GOTPCREL(%rip), %rax
+	movl	%ecx, 8(%rax)
+.LBB1_4:                                # %if.end.3
+                                        #   in Loop: Header=BB1_1 Depth=1
+	movl	20(%rsp), %edx                  # 4-byte Reload
+	movq	24(%rsp), %rcx                  # 8-byte Reload
+	movl	16(%rsp), %esi                  # 4-byte Reload
+	movl	12(%rsp), %eax                  # 4-byte Reload
+	addl	%esi, %eax
+	addl	(%rcx), %eax
+	movl	36(%rsp), %ecx
+	addl	$1, %ecx
+	movl	%ecx, 36(%rsp)
+	cmpl	%edx, %ecx
+	movl	%eax, 32(%rsp)                  # 4-byte Spill
+	jl	.LBB1_1
+.LBB1_5:                                # %while.end.1
+	movl	32(%rsp), %edi                  # 4-byte Reload
+	callq	write@PLT
+	movl	$1, %edi
+	callq	spl.fn.choose@PLT
+	movl	%eax, %edi
+	callq	write@PLT
+	xorl	%edi, %edi
+	callq	spl.fn.choose@PLT
+	movl	%eax, %edi
+	callq	write@PLT
+	xorl	%eax, %eax
+	addq	$40, %rsp
+	.cfi_def_cfa_offset 8
+	retq
+.Lfunc_end1:
+	.size	main0, .Lfunc_end1-main0
+	.cfi_endproc
+                                        # -- End function
+	.type	spl.global.data,@object         # @spl.global.data
+	.bss
+	.globl	spl.global.data
+	.p2align	2, 0x0
+spl.global.data:
+	.zero	12
+	.size	spl.global.data, 12
+
+	.section	".note.GNU-stack","",@progbits
+	.addrsig
+	.addrsig_sym read
+	.addrsig_sym write
+	.addrsig_sym spl.fn.choose
+	.addrsig_sym spl.global.data

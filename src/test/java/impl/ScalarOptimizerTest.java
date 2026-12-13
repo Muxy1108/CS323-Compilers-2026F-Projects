@@ -22,7 +22,7 @@ public final class ScalarOptimizerTest {
         overwrittenDynamicStoresAreRemoved();
         dynamicRangesSeparateDisjointSubobjects();
         crossBlockDeadStoresAreRemoved();
-        dynamicLoopPartiallyUnrolled();
+        dynamicLoopPreservesPointerInduction();
         vectorReductionVersioned();
         dotProductVectorized();
         storeLoopVectorized();
@@ -483,7 +483,7 @@ public final class ScalarOptimizerTest {
                 "different pointer parameters may alias but need not be identical:\n" + output);
     }
 
-    private static void dynamicLoopPartiallyUnrolled() {
+    private static void dynamicLoopPreservesPointerInduction() {
         String input = String.join("\n",
                 "entry:",
                 "  %v0 = icmp slt i32 0, %arg0",
@@ -501,10 +501,10 @@ public final class ScalarOptimizerTest {
                 "  %v8 = phi i32 [ 0, %entry ], [ %v5, %loop ]",
                 "  ret i32 %v8");
         String output = ScalarOptimizer.optimize(input);
-        require(output.contains("partial."),
-                "dynamic loop should receive a pair-unrolled body and epilogue:\n" + output);
-        require(count(output, "load i32") == 3,
-                "pair body and single-iteration epilogue should both remain:\n" + output);
+        require(output.contains("phi ptr") && output.contains("icmp ne ptr"),
+                "read-only indexed loop should keep pointer induction before pair unroll:\n" + output);
+        require(!output.contains("partial.") && count(output, "load i32") == 1,
+                "pair unroll must not replace a proven pointer recurrence:\n" + output);
     }
 
     private static void vectorReductionVersioned() {
@@ -579,7 +579,9 @@ public final class ScalarOptimizerTest {
         require(output.contains("mul <8 x i32>"),
                 "dot product should multiply vector lanes:\n" + output);
         if (Boolean.parseBoolean(System.getProperty("p6.vector.short-dot", "true"))) {
-            require(count(output, "\nsimd.short.") == 7 && output.contains("\nsimd.tail."),
+            int expectedSteps = 7;
+            require(count(output, "\nsimd.short.") == expectedSteps
+                            && output.contains("\nsimd.tail."),
                     "short dot products should have guarded scalar steps and a separate vector tail:\n" + output);
             String repeated = ScalarOptimizer.optimize(output);
             require(count(repeated, "load <8 x i32>") == 2,
@@ -616,6 +618,11 @@ public final class ScalarOptimizerTest {
                 "pointer arrays must retain runtime alias guards:\n" + output);
         require(output.contains("phi ptr") && output.contains("icmp ne ptr"),
                 "overlapping arrays should use scalar pointer recurrence:\n" + output);
+        if (OptimizationOptions.COST_SHORT_STORE) {
+            require(output.contains("store.scalar.pair."),
+                    "alias-versioned store loops should retain a cheap scalar pair fallback:\n"
+                            + output);
+        }
     }
 
     private static void multipleSourceStoreVectorized() {

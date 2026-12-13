@@ -1,0 +1,5 @@
+Loop info for function 'spl.fn.transform':
+Loop at depth 1 containing: %partial.19<header><latch><exiting>
+Loop at depth 1 containing: %partial.17<header><latch><exiting>
+Loop info for function 'main0':
+Loop at depth 1 containing: %while.body.0<header><exiting>,%partial.30<latch>

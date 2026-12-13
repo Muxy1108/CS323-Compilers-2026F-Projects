@@ -1,0 +1,2 @@
+Loop info for function 'main0':
+Loop at depth 1 containing: %while.body.0<header><exiting>,%partial.46<latch>

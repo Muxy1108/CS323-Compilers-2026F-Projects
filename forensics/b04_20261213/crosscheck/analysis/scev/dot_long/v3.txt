@@ -1,0 +1,213 @@
+Printing analysis 'Scalar Evolution Analysis' for function 'main0':
+Classifying expressions for: @main0
+  %v1 = call i32 @read()
+  -->  %v1 U: full-set S: full-set
+  %v3 = call i32 @read()
+  -->  %v3 U: full-set S: full-set
+  %v152 = getelementptr [4096 x i32], ptr @spl.global.left, i32 0, i32 0
+  -->  @spl.global.left U: [16,-16399) S: [-9223372036854775808,9223372036854775793)
+  %v155 = getelementptr i32, ptr %v152, i32 4096
+  -->  (16384 + @spl.global.left)<nuw> U: [16400,-15) S: [-9223372036854775808,9223372036854775793)
+  %v157 = getelementptr [4096 x i32], ptr @spl.global.right, i32 0, i32 0
+  -->  @spl.global.right U: [16,-16399) S: [-9223372036854775808,9223372036854775793)
+  %merge0 = phi i32 [ 0, %entry ], [ %v14, %while.body.0 ]
+  -->  {0,+,1}<nuw><nsw><%while.body.0> U: [0,4096) S: [0,4096)		Exits: 4095		LoopDispositions: { %while.body.0: Computable }
+  %v153 = phi ptr [ %v152, %entry ], [ %v154, %while.body.0 ]
+  -->  {@spl.global.left,+,4}<nuw><%while.body.0> U: [16,-19) S: [-9223372036854775808,9223372036854775805)		Exits: (16380 + @spl.global.left)<nuw>		LoopDispositions: { %while.body.0: Computable }
+  %v158 = phi ptr [ %v157, %entry ], [ %v159, %while.body.0 ]
+  -->  {@spl.global.right,+,4}<nuw><%while.body.0> U: [16,-19) S: [-9223372036854775808,9223372036854775805)		Exits: (16380 + @spl.global.right)<nuw>		LoopDispositions: { %while.body.0: Computable }
+  %v14 = add i32 %merge0, 1
+  -->  {1,+,1}<nuw><nsw><%while.body.0> U: [1,4097) S: [1,4097)		Exits: 4096		LoopDispositions: { %while.body.0: Computable }
+  %v154 = getelementptr i32, ptr %v153, i64 1
+  -->  {(4 + @spl.global.left)<nuw><nsw>,+,4}<nuw><%while.body.0> U: [20,-15) S: [-9223372036854775808,9223372036854775805)		Exits: (16384 + @spl.global.left)<nuw>		LoopDispositions: { %while.body.0: Computable }
+  %v159 = getelementptr i32, ptr %v158, i64 1
+  -->  {(4 + @spl.global.right)<nuw><nsw>,+,4}<nuw><%while.body.0> U: [20,-15) S: [-9223372036854775808,9223372036854775805)		Exits: (16384 + @spl.global.right)<nuw>		LoopDispositions: { %while.body.0: Computable }
+  %merge8 = phi i32 [ 0, %while.end.1 ], [ %v169, %while.end.5.guard.168 ], [ %v220, %while.end.5.guard.219 ], [ 0, %while.body.2.guard.283 ]
+  -->  %merge8 U: full-set S: full-set
+  %v45 = call i32 @write(i32 %merge8)
+  -->  %v45 U: full-set S: full-set
+  %v224 = load i32, ptr %v152, align 4
+  -->  %v224 U: full-set S: full-set
+  %v225 = load i32, ptr %v157, align 4
+  -->  %v225 U: full-set S: full-set
+  %v226 = mul i32 %v224, %v225
+  -->  (%v225 * %v224) U: full-set S: full-set
+  %v164 = phi i32 [ 0, %guard.dispatch.160 ], [ %v170, %while.end.5.guard.168 ]
+  -->  {0,+,1}<nuw><nsw><%while.body.2.guard.163> U: [0,2147483647) S: [0,2147483647)		Exits: (-1 + %v1)		LoopDispositions: { %while.body.2.guard.163: Computable, %partial.46.guard.173: Invariant, %simd.tail.53.guard.203: Invariant }
+  %v165 = phi i32 [ 0, %guard.dispatch.160 ], [ %v169, %while.end.5.guard.168 ]
+  -->  %v165 U: full-set S: full-set		Exits: <<Unknown>>		LoopDispositions: { %while.body.2.guard.163: Variant, %partial.46.guard.173: Invariant, %simd.tail.53.guard.203: Invariant }
+  %v169 = phi i32 [ %v201, %partial.48.guard.185 ], [ %v211, %simd.tail.53.guard.203 ]
+  -->  %v169 U: full-set S: full-set		Exits: <<Unknown>>		LoopDispositions: { %while.body.2.guard.163: Variant, %partial.46.guard.173: Invariant, %simd.tail.53.guard.203: Invariant }
+  %v170 = add i32 %v164, 1
+  -->  {1,+,1}<nuw><nsw><%while.body.2.guard.163> U: [1,-2147483648) S: [1,-2147483648)		Exits: %v1		LoopDispositions: { %while.body.2.guard.163: Computable, %partial.46.guard.173: Invariant, %simd.tail.53.guard.203: Invariant }
+  %v174 = phi i32 [ 0, %while.body.2.guard.163 ], [ %v182, %partial.46.guard.173 ]
+  -->  {0,+,8}<nuw><%partial.46.guard.173> U: [0,2147483641) S: [0,2147483641)		Exits: (8 * ((-8 + %v3) /u 8))<nuw>		LoopDispositions: { %partial.46.guard.173: Computable, %while.body.2.guard.163: Variant }
+  %v176 = getelementptr [4096 x i32], ptr @spl.global.left, i32 0, i32 %v174
+  -->  {@spl.global.left,+,32}<nw><%partial.46.guard.173> U: [0,-15) S: [-9223372036854775808,9223372036854775793)		Exits: ((32 * ((zext i32 (-8 + %v3) to i64) /u 8))<nuw><nsw> + @spl.global.left)		LoopDispositions: { %partial.46.guard.173: Computable, %while.body.2.guard.163: Variant }
+  %v177 = getelementptr [4096 x i32], ptr @spl.global.right, i32 0, i32 %v174
+  -->  {@spl.global.right,+,32}<nw><%partial.46.guard.173> U: [0,-15) S: [-9223372036854775808,9223372036854775793)		Exits: ((32 * ((zext i32 (-8 + %v3) to i64) /u 8))<nuw><nsw> + @spl.global.right)		LoopDispositions: { %partial.46.guard.173: Computable, %while.body.2.guard.163: Variant }
+  %v182 = add i32 %v174, 8
+  -->  {8,+,8}<nuw><%partial.46.guard.173> U: [8,-2147483647) S: [-2147483648,2147483641)		Exits: (8 + (8 * ((-8 + %v3) /u 8))<nuw>)		LoopDispositions: { %partial.46.guard.173: Computable, %while.body.2.guard.163: Variant }
+  %v183 = sub i32 %v3, %v182
+  -->  {(-8 + %v3),+,-8}<nw><%partial.46.guard.173> U: full-set S: full-set		Exits: (-8 + (-8 * ((-8 + %v3) /u 8)) + %v3)		LoopDispositions: { %partial.46.guard.173: Computable, %while.body.2.guard.163: Variant }
+  %v186 = extractelement <8 x i32> %v181, i32 0
+  -->  %v186 U: full-set S: full-set		Exits: <<Unknown>>		LoopDispositions: { %while.body.2.guard.163: Variant, %partial.46.guard.173: Invariant, %simd.tail.53.guard.203: Invariant }
+  %v187 = add i32 %v165, %v186
+  -->  (%v165 + %v186) U: full-set S: full-set		Exits: <<Unknown>>		LoopDispositions: { %while.body.2.guard.163: Variant, %partial.46.guard.173: Invariant, %simd.tail.53.guard.203: Invariant }
+  %v188 = extractelement <8 x i32> %v181, i32 1
+  -->  %v188 U: full-set S: full-set		Exits: <<Unknown>>		LoopDispositions: { %while.body.2.guard.163: Variant, %partial.46.guard.173: Invariant, %simd.tail.53.guard.203: Invariant }
+  %v189 = add i32 %v187, %v188
+  -->  (%v165 + %v188 + %v186) U: full-set S: full-set		Exits: <<Unknown>>		LoopDispositions: { %while.body.2.guard.163: Variant, %partial.46.guard.173: Invariant, %simd.tail.53.guard.203: Invariant }
+  %v190 = extractelement <8 x i32> %v181, i32 2
+  -->  %v190 U: full-set S: full-set		Exits: <<Unknown>>		LoopDispositions: { %while.body.2.guard.163: Variant, %partial.46.guard.173: Invariant, %simd.tail.53.guard.203: Invariant }
+  %v191 = add i32 %v189, %v190
+  -->  (%v165 + %v190 + %v188 + %v186) U: full-set S: full-set		Exits: <<Unknown>>		LoopDispositions: { %while.body.2.guard.163: Variant, %partial.46.guard.173: Invariant, %simd.tail.53.guard.203: Invariant }
+  %v192 = extractelement <8 x i32> %v181, i32 3
+  -->  %v192 U: full-set S: full-set		Exits: <<Unknown>>		LoopDispositions: { %while.body.2.guard.163: Variant, %partial.46.guard.173: Invariant, %simd.tail.53.guard.203: Invariant }
+  %v193 = add i32 %v191, %v192
+  -->  (%v165 + %v192 + %v190 + %v188 + %v186) U: full-set S: full-set		Exits: <<Unknown>>		LoopDispositions: { %while.body.2.guard.163: Variant, %partial.46.guard.173: Invariant, %simd.tail.53.guard.203: Invariant }
+  %v194 = extractelement <8 x i32> %v181, i32 4
+  -->  %v194 U: full-set S: full-set		Exits: <<Unknown>>		LoopDispositions: { %while.body.2.guard.163: Variant, %partial.46.guard.173: Invariant, %simd.tail.53.guard.203: Invariant }
+  %v195 = add i32 %v193, %v194
+  -->  (%v165 + %v194 + %v192 + %v190 + %v188 + %v186) U: full-set S: full-set		Exits: <<Unknown>>		LoopDispositions: { %while.body.2.guard.163: Variant, %partial.46.guard.173: Invariant, %simd.tail.53.guard.203: Invariant }
+  %v196 = extractelement <8 x i32> %v181, i32 5
+  -->  %v196 U: full-set S: full-set		Exits: <<Unknown>>		LoopDispositions: { %while.body.2.guard.163: Variant, %partial.46.guard.173: Invariant, %simd.tail.53.guard.203: Invariant }
+  %v197 = add i32 %v195, %v196
+  -->  (%v165 + %v196 + %v194 + %v192 + %v190 + %v188 + %v186) U: full-set S: full-set		Exits: <<Unknown>>		LoopDispositions: { %while.body.2.guard.163: Variant, %partial.46.guard.173: Invariant, %simd.tail.53.guard.203: Invariant }
+  %v198 = extractelement <8 x i32> %v181, i32 6
+  -->  %v198 U: full-set S: full-set		Exits: <<Unknown>>		LoopDispositions: { %while.body.2.guard.163: Variant, %partial.46.guard.173: Invariant, %simd.tail.53.guard.203: Invariant }
+  %v199 = add i32 %v197, %v198
+  -->  (%v165 + %v198 + %v196 + %v194 + %v192 + %v190 + %v188 + %v186) U: full-set S: full-set		Exits: <<Unknown>>		LoopDispositions: { %while.body.2.guard.163: Variant, %partial.46.guard.173: Invariant, %simd.tail.53.guard.203: Invariant }
+  %v200 = extractelement <8 x i32> %v181, i32 7
+  -->  %v200 U: full-set S: full-set		Exits: <<Unknown>>		LoopDispositions: { %while.body.2.guard.163: Variant, %partial.46.guard.173: Invariant, %simd.tail.53.guard.203: Invariant }
+  %v201 = add i32 %v199, %v200
+  -->  (%v165 + %v200 + %v198 + %v196 + %v194 + %v192 + %v190 + %v188 + %v186) U: full-set S: full-set		Exits: <<Unknown>>		LoopDispositions: { %while.body.2.guard.163: Variant, %partial.46.guard.173: Invariant, %simd.tail.53.guard.203: Invariant }
+  %v204 = phi i32 [ %v201, %partial.48.guard.185 ], [ %v211, %simd.tail.53.guard.203 ]
+  -->  %v204 U: full-set S: full-set		Exits: <<Unknown>>		LoopDispositions: { %simd.tail.53.guard.203: Variant, %while.body.2.guard.163: Variant }
+  %v205 = phi i32 [ %v182, %partial.48.guard.185 ], [ %v212, %simd.tail.53.guard.203 ]
+  -->  {{8,+,8}<nuw><%partial.46.guard.173>,+,1}<%simd.tail.53.guard.203> U: full-set S: full-set  -->  {(8 + (8 * ((-8 + %v3) /u 8))<nuw>),+,1}<%simd.tail.53.guard.203> U: full-set S: full-set		Exits: (-1 + ((9 + (8 * ((-8 + %v3) /u 8))<nuw>) smax %v3))		LoopDispositions: { %simd.tail.53.guard.203: Computable, %while.body.2.guard.163: Variant }
+  %v206 = getelementptr [4096 x i32], ptr @spl.global.left, i32 0, i32 %v205
+  -->  {((4 * (sext i32 {8,+,8}<nuw><%partial.46.guard.173> to i64))<nsw> + @spl.global.left),+,4}<nw><%simd.tail.53.guard.203> U: [0,-3) S: [-9223372036854775808,9223372036854775805)  -->  {((4 * (sext i32 (8 + (8 * ((-8 + %v3) /u 8))<nuw>) to i64))<nsw> + @spl.global.left),+,4}<nw><%simd.tail.53.guard.203> U: [0,-3) S: [-9223372036854775808,9223372036854775805)		Exits: ((4 * (zext i32 (-9 + (-8 * ((-8 + %v3) /u 8)) + ((9 + (8 * ((-8 + %v3) /u 8))<nuw>) smax %v3)) to i64))<nuw><nsw> + (4 * (sext i32 (8 + (8 * ((-8 + %v3) /u 8))<nuw>) to i64))<nsw> + @spl.global.left)		LoopDispositions: { %simd.tail.53.guard.203: Computable, %while.body.2.guard.163: Variant }
+  %v207 = load i32, ptr %v206, align 4
+  -->  %v207 U: full-set S: full-set		Exits: <<Unknown>>		LoopDispositions: { %simd.tail.53.guard.203: Variant, %while.body.2.guard.163: Variant }
+  %v208 = getelementptr [4096 x i32], ptr @spl.global.right, i32 0, i32 %v205
+  -->  {((4 * (sext i32 {8,+,8}<nuw><%partial.46.guard.173> to i64))<nsw> + @spl.global.right),+,4}<nw><%simd.tail.53.guard.203> U: [0,-3) S: [-9223372036854775808,9223372036854775805)  -->  {((4 * (sext i32 (8 + (8 * ((-8 + %v3) /u 8))<nuw>) to i64))<nsw> + @spl.global.right),+,4}<nw><%simd.tail.53.guard.203> U: [0,-3) S: [-9223372036854775808,9223372036854775805)		Exits: ((4 * (zext i32 (-9 + (-8 * ((-8 + %v3) /u 8)) + ((9 + (8 * ((-8 + %v3) /u 8))<nuw>) smax %v3)) to i64))<nuw><nsw> + (4 * (sext i32 (8 + (8 * ((-8 + %v3) /u 8))<nuw>) to i64))<nsw> + @spl.global.right)		LoopDispositions: { %simd.tail.53.guard.203: Computable, %while.body.2.guard.163: Variant }
+  %v209 = load i32, ptr %v208, align 4
+  -->  %v209 U: full-set S: full-set		Exits: <<Unknown>>		LoopDispositions: { %simd.tail.53.guard.203: Variant, %while.body.2.guard.163: Variant }
+  %v210 = mul i32 %v207, %v209
+  -->  (%v209 * %v207) U: full-set S: full-set		Exits: <<Unknown>>		LoopDispositions: { %simd.tail.53.guard.203: Variant, %while.body.2.guard.163: Variant }
+  %v211 = add i32 %v204, %v210
+  -->  ((%v209 * %v207) + %v204) U: full-set S: full-set		Exits: <<Unknown>>		LoopDispositions: { %simd.tail.53.guard.203: Variant, %while.body.2.guard.163: Variant }
+  %v212 = add i32 %v205, 1
+  -->  {{9,+,8}<nuw><%partial.46.guard.173>,+,1}<%simd.tail.53.guard.203> U: full-set S: full-set  -->  {(9 + (8 * ((-8 + %v3) /u 8))<nuw>),+,1}<%simd.tail.53.guard.203> U: full-set S: full-set		Exits: ((9 + (8 * ((-8 + %v3) /u 8))<nuw>) smax %v3)		LoopDispositions: { %simd.tail.53.guard.203: Computable, %while.body.2.guard.163: Variant }
+  %v215 = phi i32 [ 0, %guard.dispatch.160 ], [ %v221, %while.end.5.guard.219 ]
+  -->  {0,+,1}<nuw><nsw><%while.body.2.guard.214> U: [0,2147483647) S: [0,2147483647)		Exits: (-1 + %v1)		LoopDispositions: { %while.body.2.guard.214: Computable }
+  %v216 = phi i32 [ 0, %guard.dispatch.160 ], [ %v220, %while.end.5.guard.219 ]
+  -->  %v216 U: full-set S: full-set		Exits: <<Unknown>>		LoopDispositions: { %while.body.2.guard.214: Variant }
+  %v227 = add i32 %v216, %v226
+  -->  ((%v225 * %v224) + %v216) U: full-set S: full-set		Exits: <<Unknown>>		LoopDispositions: { %while.body.2.guard.214: Variant }
+  %v220 = phi i32 [ %v227, %while.body.2.guard.214 ], [ %v236, %simd.short.98.guard.230 ], [ %v245, %simd.short.107.guard.239 ], [ %v254, %simd.short.116.guard.248 ], [ %v263, %simd.short.125.guard.257 ], [ %v272, %simd.short.134.guard.266 ], [ %v281, %simd.short.143.guard.275 ]
+  -->  %v220 U: full-set S: full-set		Exits: <<Unknown>>		LoopDispositions: { %while.body.2.guard.214: Variant }
+  %v221 = add i32 %v215, 1
+  -->  {1,+,1}<nuw><nsw><%while.body.2.guard.214> U: [1,-2147483648) S: [1,-2147483648)		Exits: %v1		LoopDispositions: { %while.body.2.guard.214: Computable }
+  %v231 = getelementptr [4096 x i32], ptr @spl.global.left, i32 0, i32 1
+  -->  (4 + @spl.global.left)<nuw><nsw> U: [20,-16395) S: [-9223372036854775804,9223372036854775797)		Exits: (4 + @spl.global.left)<nuw><nsw>		LoopDispositions: { %while.body.2.guard.214: Invariant }
+  %v232 = load i32, ptr %v231, align 4
+  -->  %v232 U: full-set S: full-set		Exits: <<Unknown>>		LoopDispositions: { %while.body.2.guard.214: Variant }
+  %v233 = getelementptr [4096 x i32], ptr @spl.global.right, i32 0, i32 1
+  -->  (4 + @spl.global.right)<nuw><nsw> U: [20,-16395) S: [-9223372036854775804,9223372036854775797)		Exits: (4 + @spl.global.right)<nuw><nsw>		LoopDispositions: { %while.body.2.guard.214: Invariant }
+  %v234 = load i32, ptr %v233, align 4
+  -->  %v234 U: full-set S: full-set		Exits: <<Unknown>>		LoopDispositions: { %while.body.2.guard.214: Variant }
+  %v235 = mul i32 %v232, %v234
+  -->  (%v234 * %v232) U: full-set S: full-set		Exits: <<Unknown>>		LoopDispositions: { %while.body.2.guard.214: Variant }
+  %v236 = add i32 %v227, %v235
+  -->  ((%v225 * %v224) + (%v234 * %v232) + %v216) U: full-set S: full-set		Exits: <<Unknown>>		LoopDispositions: { %while.body.2.guard.214: Variant }
+  %v240 = getelementptr [4096 x i32], ptr @spl.global.left, i32 0, i32 2
+  -->  (8 + @spl.global.left)<nuw><nsw> U: [24,-16391) S: [-9223372036854775800,9223372036854775801)		Exits: (8 + @spl.global.left)<nuw><nsw>		LoopDispositions: { %while.body.2.guard.214: Invariant }
+  %v241 = load i32, ptr %v240, align 4
+  -->  %v241 U: full-set S: full-set		Exits: <<Unknown>>		LoopDispositions: { %while.body.2.guard.214: Variant }
+  %v242 = getelementptr [4096 x i32], ptr @spl.global.right, i32 0, i32 2
+  -->  (8 + @spl.global.right)<nuw><nsw> U: [24,-16391) S: [-9223372036854775800,9223372036854775801)		Exits: (8 + @spl.global.right)<nuw><nsw>		LoopDispositions: { %while.body.2.guard.214: Invariant }
+  %v243 = load i32, ptr %v242, align 4
+  -->  %v243 U: full-set S: full-set		Exits: <<Unknown>>		LoopDispositions: { %while.body.2.guard.214: Variant }
+  %v244 = mul i32 %v241, %v243
+  -->  (%v243 * %v241) U: full-set S: full-set		Exits: <<Unknown>>		LoopDispositions: { %while.body.2.guard.214: Variant }
+  %v245 = add i32 %v236, %v244
+  -->  ((%v225 * %v224) + (%v243 * %v241) + (%v234 * %v232) + %v216) U: full-set S: full-set		Exits: <<Unknown>>		LoopDispositions: { %while.body.2.guard.214: Variant }
+  %v249 = getelementptr [4096 x i32], ptr @spl.global.left, i32 0, i32 3
+  -->  (12 + @spl.global.left)<nuw><nsw> U: [28,-16387) S: [-9223372036854775796,9223372036854775805)		Exits: (12 + @spl.global.left)<nuw><nsw>		LoopDispositions: { %while.body.2.guard.214: Invariant }
+  %v250 = load i32, ptr %v249, align 4
+  -->  %v250 U: full-set S: full-set		Exits: <<Unknown>>		LoopDispositions: { %while.body.2.guard.214: Variant }
+  %v251 = getelementptr [4096 x i32], ptr @spl.global.right, i32 0, i32 3
+  -->  (12 + @spl.global.right)<nuw><nsw> U: [28,-16387) S: [-9223372036854775796,9223372036854775805)		Exits: (12 + @spl.global.right)<nuw><nsw>		LoopDispositions: { %while.body.2.guard.214: Invariant }
+  %v252 = load i32, ptr %v251, align 4
+  -->  %v252 U: full-set S: full-set		Exits: <<Unknown>>		LoopDispositions: { %while.body.2.guard.214: Variant }
+  %v253 = mul i32 %v250, %v252
+  -->  (%v252 * %v250) U: full-set S: full-set		Exits: <<Unknown>>		LoopDispositions: { %while.body.2.guard.214: Variant }
+  %v254 = add i32 %v245, %v253
+  -->  ((%v225 * %v224) + (%v252 * %v250) + (%v243 * %v241) + (%v234 * %v232) + %v216) U: full-set S: full-set		Exits: <<Unknown>>		LoopDispositions: { %while.body.2.guard.214: Variant }
+  %v258 = getelementptr [4096 x i32], ptr @spl.global.left, i32 0, i32 4
+  -->  (16 + @spl.global.left)<nuw> U: [32,-16383) S: [-9223372036854775808,9223372036854775793)		Exits: (16 + @spl.global.left)<nuw>		LoopDispositions: { %while.body.2.guard.214: Invariant }
+  %v259 = load i32, ptr %v258, align 4
+  -->  %v259 U: full-set S: full-set		Exits: <<Unknown>>		LoopDispositions: { %while.body.2.guard.214: Variant }
+  %v260 = getelementptr [4096 x i32], ptr @spl.global.right, i32 0, i32 4
+  -->  (16 + @spl.global.right)<nuw> U: [32,-16383) S: [-9223372036854775808,9223372036854775793)		Exits: (16 + @spl.global.right)<nuw>		LoopDispositions: { %while.body.2.guard.214: Invariant }
+  %v261 = load i32, ptr %v260, align 4
+  -->  %v261 U: full-set S: full-set		Exits: <<Unknown>>		LoopDispositions: { %while.body.2.guard.214: Variant }
+  %v262 = mul i32 %v259, %v261
+  -->  (%v261 * %v259) U: full-set S: full-set		Exits: <<Unknown>>		LoopDispositions: { %while.body.2.guard.214: Variant }
+  %v263 = add i32 %v254, %v262
+  -->  ((%v225 * %v224) + (%v261 * %v259) + (%v252 * %v250) + (%v243 * %v241) + (%v234 * %v232) + %v216) U: full-set S: full-set		Exits: <<Unknown>>		LoopDispositions: { %while.body.2.guard.214: Variant }
+  %v267 = getelementptr [4096 x i32], ptr @spl.global.left, i32 0, i32 5
+  -->  (20 + @spl.global.left)<nuw> U: [36,-16379) S: [-9223372036854775808,9223372036854775805)		Exits: (20 + @spl.global.left)<nuw>		LoopDispositions: { %while.body.2.guard.214: Invariant }
+  %v268 = load i32, ptr %v267, align 4
+  -->  %v268 U: full-set S: full-set		Exits: <<Unknown>>		LoopDispositions: { %while.body.2.guard.214: Variant }
+  %v269 = getelementptr [4096 x i32], ptr @spl.global.right, i32 0, i32 5
+  -->  (20 + @spl.global.right)<nuw> U: [36,-16379) S: [-9223372036854775808,9223372036854775805)		Exits: (20 + @spl.global.right)<nuw>		LoopDispositions: { %while.body.2.guard.214: Invariant }
+  %v270 = load i32, ptr %v269, align 4
+  -->  %v270 U: full-set S: full-set		Exits: <<Unknown>>		LoopDispositions: { %while.body.2.guard.214: Variant }
+  %v271 = mul i32 %v268, %v270
+  -->  (%v270 * %v268) U: full-set S: full-set		Exits: <<Unknown>>		LoopDispositions: { %while.body.2.guard.214: Variant }
+  %v272 = add i32 %v263, %v271
+  -->  ((%v225 * %v224) + (%v270 * %v268) + (%v261 * %v259) + (%v252 * %v250) + (%v243 * %v241) + (%v234 * %v232) + %v216) U: full-set S: full-set		Exits: <<Unknown>>		LoopDispositions: { %while.body.2.guard.214: Variant }
+  %v276 = getelementptr [4096 x i32], ptr @spl.global.left, i32 0, i32 6
+  -->  (24 + @spl.global.left)<nuw> U: [40,-16375) S: [-9223372036854775808,9223372036854775801)		Exits: (24 + @spl.global.left)<nuw>		LoopDispositions: { %while.body.2.guard.214: Invariant }
+  %v277 = load i32, ptr %v276, align 4
+  -->  %v277 U: full-set S: full-set		Exits: <<Unknown>>		LoopDispositions: { %while.body.2.guard.214: Variant }
+  %v278 = getelementptr [4096 x i32], ptr @spl.global.right, i32 0, i32 6
+  -->  (24 + @spl.global.right)<nuw> U: [40,-16375) S: [-9223372036854775808,9223372036854775801)		Exits: (24 + @spl.global.right)<nuw>		LoopDispositions: { %while.body.2.guard.214: Invariant }
+  %v279 = load i32, ptr %v278, align 4
+  -->  %v279 U: full-set S: full-set		Exits: <<Unknown>>		LoopDispositions: { %while.body.2.guard.214: Variant }
+  %v280 = mul i32 %v277, %v279
+  -->  (%v279 * %v277) U: full-set S: full-set		Exits: <<Unknown>>		LoopDispositions: { %while.body.2.guard.214: Variant }
+  %v281 = add i32 %v272, %v280
+  -->  ((%v225 * %v224) + (%v279 * %v277) + (%v270 * %v268) + (%v261 * %v259) + (%v252 * %v250) + (%v243 * %v241) + (%v234 * %v232) + %v216) U: full-set S: full-set		Exits: <<Unknown>>		LoopDispositions: { %while.body.2.guard.214: Variant }
+  %v284 = phi i32 [ 0, %guard.positive.162 ], [ %v288, %while.body.2.guard.283 ]
+  -->  {0,+,1}<nuw><nsw><%while.body.2.guard.283> U: [0,2147483647) S: [0,2147483647)		Exits: (-1 + %v1)		LoopDispositions: { %while.body.2.guard.283: Computable }
+  %v288 = add i32 %v284, 1
+  -->  {1,+,1}<nuw><nsw><%while.body.2.guard.283> U: [1,-2147483648) S: [1,-2147483648)		Exits: %v1		LoopDispositions: { %while.body.2.guard.283: Computable }
+Determining loop execution counts for: @main0
+Loop %partial.46.guard.173: backedge-taken count is ((-8 + %v3) /u 8)
+Loop %partial.46.guard.173: constant max backedge-taken count is i32 268435455
+Loop %partial.46.guard.173: symbolic max backedge-taken count is ((-8 + %v3) /u 8)
+Loop %partial.46.guard.173: Trip multiple is 1
+Loop %simd.tail.53.guard.203: backedge-taken count is (-9 + (-8 * ((-8 + %v3) /u 8)) + ((9 + (8 * ((-8 + %v3) /u 8))<nuw>) smax %v3))
+Loop %simd.tail.53.guard.203: constant max backedge-taken count is i32 -1
+Loop %simd.tail.53.guard.203: symbolic max backedge-taken count is (-9 + (-8 * ((-8 + %v3) /u 8)) + ((9 + (8 * ((-8 + %v3) /u 8))<nuw>) smax %v3))
+Loop %simd.tail.53.guard.203: Trip multiple is 1
+Loop %while.body.2.guard.163: backedge-taken count is (-1 + %v1)
+Loop %while.body.2.guard.163: constant max backedge-taken count is i32 2147483646
+Loop %while.body.2.guard.163: symbolic max backedge-taken count is (-1 + %v1)
+Loop %while.body.2.guard.163: Trip multiple is 1
+Loop %while.body.2.guard.214: backedge-taken count is (-1 + %v1)
+Loop %while.body.2.guard.214: constant max backedge-taken count is i32 2147483646
+Loop %while.body.2.guard.214: symbolic max backedge-taken count is (-1 + %v1)
+Loop %while.body.2.guard.214: Trip multiple is 1
+Loop %while.body.2.guard.283: backedge-taken count is (-1 + %v1)
+Loop %while.body.2.guard.283: constant max backedge-taken count is i32 2147483646
+Loop %while.body.2.guard.283: symbolic max backedge-taken count is (-1 + %v1)
+Loop %while.body.2.guard.283: Trip multiple is 1
+Loop %while.body.0: backedge-taken count is i64 4095
+Loop %while.body.0: constant max backedge-taken count is i64 4095
+Loop %while.body.0: symbolic max backedge-taken count is i64 4095
+Loop %while.body.0: Trip multiple is 4096

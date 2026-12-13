@@ -1,0 +1,61 @@
+Printing analysis 'Scalar Evolution Analysis' for function 'spl.fn.choose':
+Classifying expressions for: @spl.fn.choose
+  %v1 = getelementptr [3 x i32], ptr @spl.global.data, i32 0, i32 0
+  -->  @spl.global.data U: [4,-15) S: [-9223372036854775808,9223372036854775805)
+  %v6 = load i32, ptr %v1, align 4
+  -->  %v6 U: full-set S: full-set
+Determining loop execution counts for: @spl.fn.choose
+Printing analysis 'Scalar Evolution Analysis' for function 'main0':
+Classifying expressions for: @main0
+  %v2 = alloca i32, align 4
+  -->  %v2 U: [4,-7) S: [-9223372036854775808,9223372036854775805)
+  %v1 = call i32 @read()
+  -->  %v1 U: full-set S: full-set
+  %v7 = getelementptr [3 x i32], ptr @spl.global.data, i32 0, i32 0
+  -->  @spl.global.data U: [4,-15) S: [-9223372036854775808,9223372036854775805)
+  %merge13 = phi i32 [ 0, %entry ], [ %v28, %if.end.3 ]
+  -->  %merge13 U: full-set S: full-set		Exits: <<Unknown>>		LoopDispositions: { %while.body.0: Variant }
+  %v8 = load i32, ptr %v2, align 4
+  -->  %v8 U: full-set S: full-set		Exits: <<Unknown>>		LoopDispositions: { %while.body.0: Variant }
+  %v9 = add i32 %v8, 3
+  -->  (3 + %v8) U: full-set S: full-set		Exits: <<Unknown>>		LoopDispositions: { %while.body.0: Variant }
+  %v14 = lshr i32 %v8, 31
+  -->  (%v8 /u -2147483648) U: [0,2) S: [0,2)		Exits: <<Unknown>>		LoopDispositions: { %while.body.0: Variant }
+  %v15 = add i32 %v8, %v14
+  -->  ((%v8 /u -2147483648) + %v8) U: full-set S: full-set		Exits: <<Unknown>>		LoopDispositions: { %while.body.0: Variant }
+  %v16 = and i32 %v15, -2
+  -->  (2 * (((%v8 /u -2147483648) + %v8) /u 2))<nuw> U: [0,-1) S: [-2147483648,2147483647)		Exits: <<Unknown>>		LoopDispositions: { %while.body.0: Variant }
+  %v17 = sub i32 %v8, %v16
+  -->  ((-2 * (((%v8 /u -2147483648) + %v8) /u 2)) + %v8) U: full-set S: full-set		Exits: <<Unknown>>		LoopDispositions: { %while.body.0: Variant }
+  %v19 = getelementptr [3 x i32], ptr @spl.global.data, i32 0, i32 1
+  -->  (4 + @spl.global.data)<nuw> U: [8,-11) S: [-9223372036854775808,9223372036854775805)		Exits: (4 + @spl.global.data)<nuw>		LoopDispositions: { %while.body.0: Invariant }
+  %v21 = getelementptr [3 x i32], ptr @spl.global.data, i32 0, i32 2
+  -->  (8 + @spl.global.data)<nuw> U: [12,-7) S: [-9223372036854775808,9223372036854775805)		Exits: (8 + @spl.global.data)<nuw>		LoopDispositions: { %while.body.0: Invariant }
+  %v25 = add i32 %merge13, %v9
+  -->  (3 + %v8 + %merge13) U: full-set S: full-set		Exits: <<Unknown>>		LoopDispositions: { %while.body.0: Variant }
+  %v28 = add i32 %v25, %v9
+  -->  (6 + (2 * %v8) + %merge13) U: full-set S: full-set		Exits: <<Unknown>>		LoopDispositions: { %while.body.0: Variant }
+  %v30 = add i32 %v8, 1
+  -->  (1 + %v8) U: full-set S: full-set		Exits: <<Unknown>>		LoopDispositions: { %while.body.0: Variant }
+  %merge7 = phi i32 [ 0, %entry ], [ %v28, %if.end.3 ]
+  -->  %merge7 U: full-set S: full-set
+  %v35 = call i32 @write(i32 %merge7)
+  -->  %v35 U: full-set S: full-set
+  %v37 = call i32 @write(i32 9)
+  -->  %v37 U: full-set S: full-set
+  %v39 = call i32 @write(i32 3)
+  -->  %v39 U: full-set S: full-set
+Determining loop execution counts for: @main0
+Loop %while.body.0: Unpredictable backedge-taken count.
+Loop %while.body.0: Unpredictable constant max backedge-taken count. 
+Loop %while.body.0: Unpredictable symbolic max backedge-taken count. 
+Printing analysis 'Scalar Evolution Analysis' for function 'spl.fn.choose.const.0':
+Classifying expressions for: @spl.fn.choose.const.0
+  %v1 = getelementptr [3 x i32], ptr @spl.global.data, i32 0, i32 0
+  -->  @spl.global.data U: [4,-15) S: [-9223372036854775808,9223372036854775805)
+Determining loop execution counts for: @spl.fn.choose.const.0
+Printing analysis 'Scalar Evolution Analysis' for function 'spl.fn.choose.const.1':
+Classifying expressions for: @spl.fn.choose.const.1
+  %v1 = getelementptr [3 x i32], ptr @spl.global.data, i32 0, i32 0
+  -->  @spl.global.data U: [4,-15) S: [-9223372036854775808,9223372036854775805)
+Determining loop execution counts for: @spl.fn.choose.const.1

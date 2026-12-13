@@ -1,0 +1,58 @@
+Printing analysis 'Scalar Evolution Analysis' for function 'main0':
+Classifying expressions for: @main0
+  %v1 = call i32 @read()
+  -->  %v1 U: full-set S: full-set
+  %v48 = phi i32 [ 0, %entry ], [ %v55, %block.inner.46 ]
+  -->  %v48 U: full-set S: full-set		Exits: <<Unknown>>		LoopDispositions: { %while.body.0: Variant, %block.inner.46: Invariant }
+  %v49 = phi i32 [ 0, %entry ], [ %v50, %block.inner.46 ]
+  -->  %v49 U: full-set S: full-set		Exits: <<Unknown>>		LoopDispositions: { %while.body.0: Variant, %block.inner.46: Invariant }
+  %v53 = add i32 %v48, 4
+  -->  (4 + %v48) U: full-set S: full-set		Exits: <<Unknown>>		LoopDispositions: { %while.body.0: Variant, %block.inner.46: Invariant }
+  %v55 = select i1 %v54, i32 %v53, i32 %v1
+  -->  ((4 + %v48) smin %v1) U: full-set S: full-set		Exits: <<Unknown>>		LoopDispositions: { %while.body.0: Variant, %block.inner.46: Invariant }
+  %merge3 = phi i32 [ 0, %entry ], [ %v49, %while.body.0 ]
+  -->  %merge3 U: full-set S: full-set
+  %v39 = call i32 @write(i32 %merge3)
+  -->  %v39 U: full-set S: full-set
+  %v40 = getelementptr [2 x i32], ptr @spl.global.data, i32 0, i32 0
+  -->  @spl.global.data U: [4,-11) S: [-9223372036854775808,9223372036854775805)
+  %v41 = load i32, ptr %v40, align 4
+  -->  %v41 U: full-set S: full-set
+  %v42 = call i32 @write(i32 %v41)
+  -->  %v42 U: full-set S: full-set
+  %v43 = getelementptr [2 x i32], ptr @spl.global.data, i32 0, i32 1
+  -->  (4 + @spl.global.data)<nuw> U: [8,-7) S: [-9223372036854775808,9223372036854775805)
+  %v44 = load i32, ptr %v43, align 4
+  -->  %v44 U: full-set S: full-set
+  %v45 = call i32 @write(i32 %v44)
+  -->  %v45 U: full-set S: full-set
+  %v51 = phi i32 [ %v48, %while.body.0 ], [ %v72, %block.body.47 ]
+  -->  {%v48,+,1}<%block.inner.46> U: full-set S: full-set		Exits: (((4 + %v48) smin %v1) smax %v48)		LoopDispositions: { %block.inner.46: Computable, %while.body.0: Variant }
+  %v50 = phi i32 [ %v49, %while.body.0 ], [ %v71, %block.body.47 ]
+  -->  {%v49,+,(20 + (2 * %v48)),+,2}<%block.inner.46> U: full-set S: full-set		Exits: ((2 * (trunc i33 (((zext i32 ((-1 * %v48) + (((4 + %v48) smin %v1) smax %v48)) to i33) * (zext i32 (-1 + (-1 * %v48) + (((4 + %v48) smin %v1) smax %v48)) to i33)) /u 2) to i32)) + ((20 + (2 * %v48)) * ((-1 * %v48) + (((4 + %v48) smin %v1) smax %v48))) + %v49)		LoopDispositions: { %block.inner.46: Computable, %while.body.0: Variant }
+  %v59 = lshr i32 %v51, 31
+  -->  ({%v48,+,1}<%block.inner.46> /u -2147483648) U: [0,2) S: [0,2)		Exits: ((((4 + %v48) smin %v1) smax %v48) /u -2147483648)		LoopDispositions: { %block.inner.46: Computable, %while.body.0: Variant }
+  %v60 = add i32 %v51, %v59
+  -->  (({%v48,+,1}<%block.inner.46> /u -2147483648) + {%v48,+,1}<%block.inner.46>) U: full-set S: full-set		Exits: (((((4 + %v48) smin %v1) smax %v48) /u -2147483648) + (((4 + %v48) smin %v1) smax %v48))		LoopDispositions: { %block.inner.46: Computable, %while.body.0: Variant }
+  %v61 = and i32 %v60, -2
+  -->  (2 * ((({%v48,+,1}<%block.inner.46> /u -2147483648) + {%v48,+,1}<%block.inner.46>) /u 2))<nuw> U: [0,-1) S: [-2147483648,2147483647)		Exits: (2 * ((((((4 + %v48) smin %v1) smax %v48) /u -2147483648) + (((4 + %v48) smin %v1) smax %v48)) /u 2))<nuw>		LoopDispositions: { %block.inner.46: Computable, %while.body.0: Variant }
+  %v62 = sub i32 %v51, %v61
+  -->  ((-2 * ((({%v48,+,1}<%block.inner.46> /u -2147483648) + {%v48,+,1}<%block.inner.46>) /u 2)) + {%v48,+,1}<%block.inner.46>) U: full-set S: full-set		Exits: ((-2 * ((((((4 + %v48) smin %v1) smax %v48) /u -2147483648) + (((4 + %v48) smin %v1) smax %v48)) /u 2)) + (((4 + %v48) smin %v1) smax %v48))		LoopDispositions: { %block.inner.46: Computable, %while.body.0: Variant }
+  %v63 = getelementptr [2 x i32], ptr @spl.global.data, i32 0, i32 %v62
+  -->  ((4 * (sext i32 ((-2 * ((({%v48,+,1}<%block.inner.46> /u -2147483648) + {%v48,+,1}<%block.inner.46>) /u 2)) + {%v48,+,1}<%block.inner.46>) to i64))<nsw> + @spl.global.data) U: [0,-3) S: [-9223372036854775808,9223372036854775805)		Exits: ((4 * (sext i32 ((-2 * ((((((4 + %v48) smin %v1) smax %v48) /u -2147483648) + (((4 + %v48) smin %v1) smax %v48)) /u 2)) + (((4 + %v48) smin %v1) smax %v48)) to i64))<nsw> + @spl.global.data)		LoopDispositions: { %block.inner.46: Computable, %while.body.0: Variant }
+  %v65 = add i32 %v51, 10
+  -->  {(10 + %v48),+,1}<%block.inner.46> U: full-set S: full-set		Exits: (10 + (((4 + %v48) smin %v1) smax %v48))		LoopDispositions: { %block.inner.46: Computable, %while.body.0: Variant }
+  %v70 = add i32 %v50, %v65
+  -->  {(10 + %v49 + %v48),+,(21 + (2 * %v48)),+,2}<%block.inner.46> U: full-set S: full-set		Exits: (10 + (2 * (trunc i33 (((zext i32 ((-1 * %v48) + (((4 + %v48) smin %v1) smax %v48)) to i33) * (zext i32 (-1 + (-1 * %v48) + (((4 + %v48) smin %v1) smax %v48)) to i33)) /u 2) to i32)) + ((21 + (2 * %v48)) * ((-1 * %v48) + (((4 + %v48) smin %v1) smax %v48))) + %v49 + %v48)		LoopDispositions: { %block.inner.46: Computable, %while.body.0: Variant }
+  %v71 = add i32 %v70, %v65
+  -->  {(20 + (2 * %v48) + %v49),+,(22 + (2 * %v48)),+,2}<%block.inner.46> U: full-set S: full-set		Exits: (20 + (2 * (trunc i33 (((zext i32 ((-1 * %v48) + (((4 + %v48) smin %v1) smax %v48)) to i33) * (zext i32 (-1 + (-1 * %v48) + (((4 + %v48) smin %v1) smax %v48)) to i33)) /u 2) to i32)) + (2 * %v48) + ((22 + (2 * %v48)) * ((-1 * %v48) + (((4 + %v48) smin %v1) smax %v48))) + %v49)		LoopDispositions: { %block.inner.46: Computable, %while.body.0: Variant }
+  %v72 = add i32 %v51, 1
+  -->  {(1 + %v48),+,1}<%block.inner.46> U: full-set S: full-set		Exits: (1 + (((4 + %v48) smin %v1) smax %v48))		LoopDispositions: { %block.inner.46: Computable, %while.body.0: Variant }
+Determining loop execution counts for: @main0
+Loop %block.inner.46: backedge-taken count is ((-1 * %v48) + (((4 + %v48) smin %v1) smax %v48))
+Loop %block.inner.46: constant max backedge-taken count is i32 -1
+Loop %block.inner.46: symbolic max backedge-taken count is ((-1 * %v48) + (((4 + %v48) smin %v1) smax %v48))
+Loop %block.inner.46: Trip multiple is 1
+Loop %while.body.0: Unpredictable backedge-taken count.
+Loop %while.body.0: Unpredictable constant max backedge-taken count. 
+Loop %while.body.0: Unpredictable symbolic max backedge-taken count. 

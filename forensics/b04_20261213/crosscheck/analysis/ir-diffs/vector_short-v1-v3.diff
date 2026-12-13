@@ -1,0 +1,84 @@
+--- /tmp/b04-ir-asm-forensics-20261213/artifacts/ir/final/vector_short/v1.ll	2026-12-13 13:55:33.057359581 +0800
++++ /tmp/b04-ir-asm-forensics-20261213/artifacts/ir/final/vector_short/v3.ll	2026-12-13 13:55:23.564613641 +0800
+@@ -12,37 +12,28 @@
+ entry:
+   %v1 = call i32 @read()
+   %v3 = call i32 @read()
+-  %v43 = getelementptr [4096 x i32], ptr @spl.global.source, i32 0, i32 0
+-  %v46 = getelementptr i32, ptr %v43, i32 4096
++  %v70 = getelementptr [4096 x i32], ptr @spl.global.source, i32 0, i32 0
++  %v73 = getelementptr i32, ptr %v70, i32 4096
+   br label %while.body.0
+ while.body.0:
+   %merge0 = phi i32 [ 0, %entry ], [ %v11, %while.body.0 ]
+-  %v44 = phi ptr [ %v43, %entry ], [ %v45, %while.body.0 ]
+-  store i32 %merge0, ptr %v44
++  %v71 = phi ptr [ %v70, %entry ], [ %v72, %while.body.0 ]
++  store i32 %merge0, ptr %v71
+   %v11 = add i32 %merge0, 1
+-  %v45 = getelementptr i32, ptr %v44, i32 1
+-  %v47 = icmp ne ptr %v45, %v46
+-  br i1 %v47, label %while.body.0, label %while.end.1
++  %v72 = getelementptr i32, ptr %v71, i64 1
++  %v74 = icmp ne ptr %v72, %v73
++  br i1 %v74, label %while.body.0, label %while.end.1
+ while.end.1:
+   %v17 = icmp slt i32 0, %v1
+   %v20 = icmp slt i32 0, %v3
+-  %v48 = getelementptr [4096 x i32], ptr @spl.global.target, i32 0, i32 0
+-  %v54 = getelementptr i32, ptr %v48, i32 %v3
++  %v66 = getelementptr i32, ptr @spl.global.target, i32 %v3
+   br i1 %v17, label %while.body.2, label %while.end.3
+ while.body.2:
+   %merge14 = phi i32 [ 0, %while.end.1 ], [ %v34, %while.end.5 ]
+   br i1 %v20, label %while.body.4, label %while.end.5
+ while.body.4:
+-  %v49 = phi ptr [ %v48, %while.body.2 ], [ %v50, %while.body.4 ]
+-  %v52 = phi ptr [ %v43, %while.body.2 ], [ %v53, %while.body.4 ]
+-  %v25 = load i32, ptr %v52
+-  %v26 = mul i32 %v25, 3
+-  %v27 = add i32 %v26, 1
+-  store i32 %v27, ptr %v49
+-  %v50 = getelementptr i32, ptr %v49, i32 1
+-  %v53 = getelementptr i32, ptr %v52, i32 1
+-  %v55 = icmp ne ptr %v50, %v54
+-  br i1 %v55, label %while.body.4, label %while.end.5
++  %v48 = icmp sge i32 %v3, 8
++  br i1 %v48, label %partial.43, label %partial.45
+ while.end.5:
+   %v34 = add i32 %merge14, 1
+   %v37 = icmp slt i32 %v34, %v1
+@@ -53,5 +44,33 @@
+   %v41 = load i32, ptr %v40
+   %v42 = call i32 @write(i32 %v41)
+   ret i32 0
++partial.43:
++  %v46 = phi i32 [ 0, %while.body.4 ], [ %v47, %partial.43 ]
++  %v49 = getelementptr [4096 x i32], ptr @spl.global.target, i32 0, i32 %v46
++  %v50 = getelementptr [4096 x i32], ptr @spl.global.source, i32 0, i32 %v46
++  %v51 = load <8 x i32>, ptr %v50, align 4
++  %v52 = mul <8 x i32> %v51, <i32 3, i32 3, i32 3, i32 3, i32 3, i32 3, i32 3, i32 3>
++  %v53 = add <8 x i32> %v52, <i32 1, i32 1, i32 1, i32 1, i32 1, i32 1, i32 1, i32 1>
++  store <8 x i32> %v53, ptr %v49, align 4
++  %v47 = add i32 %v46, 8
++  %v54 = sub i32 %v3, %v47
++  %v55 = icmp sge i32 %v54, 8
++  br i1 %v55, label %partial.43, label %partial.44
++partial.44:
++  %v56 = icmp slt i32 %v47, %v3
++  %v64 = getelementptr i32, ptr @spl.global.target, i32 %v47
++  %v68 = getelementptr i32, ptr @spl.global.source, i32 %v47
++  br i1 %v56, label %partial.45, label %while.end.5
++partial.45:
++  %v59 = phi ptr [ @spl.global.source, %while.body.4 ], [ %v68, %partial.44 ], [ %v69, %partial.45 ]
++  %v58 = phi ptr [ @spl.global.target, %while.body.4 ], [ %v64, %partial.44 ], [ %v65, %partial.45 ]
++  %v60 = load i32, ptr %v59
++  %v61 = mul i32 %v60, 3
++  %v62 = add i32 %v61, 1
++  store i32 %v62, ptr %v58
++  %v65 = getelementptr i32, ptr %v58, i32 1
++  %v67 = icmp ne ptr %v65, %v66
++  %v69 = getelementptr i32, ptr %v59, i32 1
++  br i1 %v67, label %partial.45, label %while.end.5
+ 
+ }

@@ -1,0 +1,57 @@
+--- ir/final/v1-cross_block_load.spl.ll
++++ ir/final/v2-cross_block_load.spl.ll
+@@ -45,30 +45,42 @@
+   br i1 %v18, label %if.then.2, label %if.else.4
+ if.then.2:
+   %v19 = getelementptr [3 x i32], ptr @spl.global.data, i32 0, i32 1
+-  %v20 = load i32, ptr %v2
+-  store i32 %v20, ptr %v19
++  store i32 %v8, ptr %v19
+   br label %if.end.3
+ if.else.4:
+   %v21 = getelementptr [3 x i32], ptr @spl.global.data, i32 0, i32 2
+-  %v22 = load i32, ptr %v2
+-  store i32 %v22, ptr %v21
++  store i32 %v8, ptr %v21
+   br label %if.end.3
+ if.end.3:
+   %v25 = add i32 %merge13, %v9
+-  %v27 = load i32, ptr %v7
+-  %v28 = add i32 %v25, %v27
+-  %v29 = load i32, ptr %v2
+-  %v30 = add i32 %v29, 1
++  %v28 = add i32 %v25, %v9
++  %v30 = add i32 %v8, 1
+   store i32 %v30, ptr %v2
+   %v33 = icmp slt i32 %v30, %v1
+   br i1 %v33, label %while.body.0, label %while.end.1
+ while.end.1:
+   %merge7 = phi i32 [ 0, %entry ], [ %v28, %if.end.3 ]
+   %v35 = call i32 @write(i32 %merge7)
+-  %v36 = call i32 @spl.fn.choose(i32 1)
+-  %v37 = call i32 @write(i32 %v36)
+-  %v38 = call i32 @spl.fn.choose(i32 0)
+-  %v39 = call i32 @write(i32 %v38)
++  store i32 9, ptr %v7
++  %v37 = call i32 @write(i32 9)
++  store i32 3, ptr %v7
++  %v39 = call i32 @write(i32 3)
+   ret i32 0
+ 
+ }
++
++define i32 @spl.fn.choose.const.0(i32 %arg0) {
++entry:
++  %v1 = getelementptr [3 x i32], ptr @spl.global.data, i32 0, i32 0
++  store i32 9, ptr %v1
++  ret i32 9
++
++}
++
++define i32 @spl.fn.choose.const.1(i32 %arg0) {
++entry:
++  %v1 = getelementptr [3 x i32], ptr @spl.global.data, i32 0, i32 0
++  store i32 3, ptr %v1
++  ret i32 3
++
++}

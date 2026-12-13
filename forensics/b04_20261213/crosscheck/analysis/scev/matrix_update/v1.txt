@@ -1,0 +1,157 @@
+Printing analysis 'Scalar Evolution Analysis' for function 'main0':
+Classifying expressions for: @main0
+  %v1 = call i32 @read()
+  -->  %v1 U: full-set S: full-set
+  %v115 = getelementptr [1024 x [1024 x i32]], ptr @spl.global.left, i32 0, i32 0
+  -->  @spl.global.left U: [16,-4194319) S: [-9223372036854775808,9223372036854775793)
+  %v118 = getelementptr [1024 x i32], ptr %v115, i32 %v1
+  -->  ((4096 * (sext i32 %v1 to i64))<nsw> + @spl.global.left) U: [0,-15) S: [-9223372036854775808,9223372036854775793)
+  %merge21 = phi i32 [ 0, %entry ], [ %v24, %while.end.3 ]
+  -->  {0,+,1}<nuw><nsw><%while.body.0> U: [0,2147483647) S: [0,2147483647)		Exits: (trunc i64 ((-4096 + (4096 * (sext i32 %v1 to i64))<nsw>)<nsw> /u 4096) to i32)		LoopDispositions: { %while.body.0: Computable, %while.body.2: Invariant }
+  %v116 = phi ptr [ %v115, %entry ], [ %v117, %while.end.3 ]
+  -->  {@spl.global.left,+,4096}<nw><%while.body.0> U: [0,-15) S: [-9223372036854775808,9223372036854775793)		Exits: ((4096 * ((-4096 + (4096 * (sext i32 %v1 to i64))<nsw>)<nsw> /u 4096))<nuw> + @spl.global.left)		LoopDispositions: { %while.body.0: Computable, %while.body.2: Invariant }
+  %v15 = mul i32 %merge21, 3
+  -->  {0,+,3}<%while.body.0> U: full-set S: full-set		Exits: (3 * (trunc i64 ((-4096 + (4096 * (sext i32 %v1 to i64))<nsw>)<nsw> /u 4096) to i32))		LoopDispositions: { %while.body.0: Computable, %while.body.2: Invariant }
+  %v110 = getelementptr [1024 x i32], ptr %v116, i32 0, i32 0
+  -->  {@spl.global.left,+,4096}<nw><%while.body.0> U: [0,-15) S: [-9223372036854775808,9223372036854775793)		Exits: ((4096 * ((-4096 + (4096 * (sext i32 %v1 to i64))<nsw>)<nsw> /u 4096))<nuw> + @spl.global.left)		LoopDispositions: { %while.body.0: Computable, %while.body.2: Invariant }
+  %v113 = getelementptr i32, ptr %v110, i32 %v1
+  -->  {((4 * (sext i32 %v1 to i64))<nsw> + @spl.global.left),+,4096}<nw><%while.body.0> U: [0,-3) S: [-9223372036854775808,9223372036854775805)		Exits: ((4 * (sext i32 %v1 to i64))<nsw> + (4096 * ((-4096 + (4096 * (sext i32 %v1 to i64))<nsw>)<nsw> /u 4096))<nuw> + @spl.global.left)		LoopDispositions: { %while.body.0: Computable, %while.body.2: Invariant }
+  %merge2 = phi i32 [ 0, %while.body.0 ], [ %v19, %while.body.2 ]
+  -->  {0,+,1}<nuw><nsw><%while.body.2> U: [0,2147483647) S: [0,2147483647)		Exits: (trunc i64 ((-4 + (4 * (sext i32 %v1 to i64))<nsw>)<nsw> /u 4) to i32)		LoopDispositions: { %while.body.2: Computable, %while.body.0: Variant }
+  %v111 = phi ptr [ %v110, %while.body.0 ], [ %v112, %while.body.2 ]
+  -->  {{@spl.global.left,+,4096}<nw><%while.body.0>,+,4}<nw><%while.body.2> U: [0,-3) S: [-9223372036854775808,9223372036854775805)		Exits: {((4 * ((-4 + (4 * (sext i32 %v1 to i64))<nsw>)<nsw> /u 4))<nuw> + @spl.global.left),+,4096}<nw><%while.body.0>		LoopDispositions: { %while.body.2: Computable, %while.body.0: Variant }
+  %v17 = add i32 %v15, %merge2
+  -->  {{0,+,3}<%while.body.0>,+,1}<nw><%while.body.2> U: full-set S: full-set		Exits: {(trunc i64 ((-4 + (4 * (sext i32 %v1 to i64))<nsw>)<nsw> /u 4) to i32),+,3}<%while.body.0>		LoopDispositions: { %while.body.2: Computable, %while.body.0: Variant }
+  %v19 = add i32 %merge2, 1
+  -->  {1,+,1}<nuw><nsw><%while.body.2> U: [1,-2147483648) S: [1,-2147483648)		Exits: (1 + (trunc i64 ((-4 + (4 * (sext i32 %v1 to i64))<nsw>)<nsw> /u 4) to i32))		LoopDispositions: { %while.body.2: Computable, %while.body.0: Variant }
+  %v112 = getelementptr i32, ptr %v111, i32 1
+  -->  {{(4 + @spl.global.left)<nuw><nsw>,+,4096}<nw><%while.body.0>,+,4}<nw><%while.body.2> U: [0,-3) S: [-9223372036854775808,9223372036854775805)		Exits: {(4 + (4 * ((-4 + (4 * (sext i32 %v1 to i64))<nsw>)<nsw> /u 4))<nuw> + @spl.global.left),+,4096}<nw><%while.body.0>		LoopDispositions: { %while.body.2: Computable, %while.body.0: Variant }
+  %v24 = add i32 %merge21, 1
+  -->  {1,+,1}<nuw><nsw><%while.body.0> U: [1,-2147483648) S: [1,-2147483648)		Exits: (1 + (trunc i64 ((-4096 + (4096 * (sext i32 %v1 to i64))<nsw>)<nsw> /u 4096) to i32))		LoopDispositions: { %while.body.0: Computable, %while.body.2: Invariant }
+  %v117 = getelementptr [1024 x i32], ptr %v116, i32 1
+  -->  {(4096 + @spl.global.left)<nuw>,+,4096}<nw><%while.body.0> U: [0,-15) S: [-9223372036854775808,9223372036854775793)		Exits: (4096 + (4096 * ((-4096 + (4096 * (sext i32 %v1 to i64))<nsw>)<nsw> /u 4096))<nuw> + @spl.global.left)		LoopDispositions: { %while.body.0: Computable, %while.body.2: Invariant }
+  %v125 = getelementptr [1024 x [1024 x i32]], ptr @spl.global.right, i32 0, i32 0
+  -->  @spl.global.right U: [16,-4194319) S: [-9223372036854775808,9223372036854775793)
+  %v128 = getelementptr [1024 x i32], ptr %v125, i32 %v1
+  -->  ((4096 * (sext i32 %v1 to i64))<nsw> + @spl.global.right) U: [0,-15) S: [-9223372036854775808,9223372036854775793)
+  %merge22 = phi i32 [ 0, %while.end.1 ], [ %v49, %while.end.7 ]
+  -->  {0,+,1}<nuw><nsw><%while.body.4> U: [0,2147483647) S: [0,2147483647)		Exits: (trunc i64 ((-4096 + (4096 * (sext i32 %v1 to i64))<nsw>)<nsw> /u 4096) to i32)		LoopDispositions: { %while.body.4: Computable, %while.body.6: Invariant }
+  %v126 = phi ptr [ %v125, %while.end.1 ], [ %v127, %while.end.7 ]
+  -->  {@spl.global.right,+,4096}<nw><%while.body.4> U: [0,-15) S: [-9223372036854775808,9223372036854775793)		Exits: ((4096 * ((-4096 + (4096 * (sext i32 %v1 to i64))<nsw>)<nsw> /u 4096))<nuw> + @spl.global.right)		LoopDispositions: { %while.body.4: Computable, %while.body.6: Invariant }
+  %v120 = getelementptr [1024 x i32], ptr %v126, i32 0, i32 0
+  -->  {@spl.global.right,+,4096}<nw><%while.body.4> U: [0,-15) S: [-9223372036854775808,9223372036854775793)		Exits: ((4096 * ((-4096 + (4096 * (sext i32 %v1 to i64))<nsw>)<nsw> /u 4096))<nuw> + @spl.global.right)		LoopDispositions: { %while.body.4: Computable, %while.body.6: Invariant }
+  %v123 = getelementptr i32, ptr %v120, i32 %v1
+  -->  {((4 * (sext i32 %v1 to i64))<nsw> + @spl.global.right),+,4096}<nw><%while.body.4> U: [0,-3) S: [-9223372036854775808,9223372036854775805)		Exits: ((4 * (sext i32 %v1 to i64))<nsw> + (4096 * ((-4096 + (4096 * (sext i32 %v1 to i64))<nsw>)<nsw> /u 4096))<nuw> + @spl.global.right)		LoopDispositions: { %while.body.4: Computable, %while.body.6: Invariant }
+  %merge9 = phi i32 [ 0, %while.body.4 ], [ %v44, %while.body.6 ]
+  -->  {0,+,1}<nuw><nsw><%while.body.6> U: [0,2147483647) S: [0,2147483647)		Exits: (trunc i64 ((-4 + (4 * (sext i32 %v1 to i64))<nsw>)<nsw> /u 4) to i32)		LoopDispositions: { %while.body.6: Computable, %while.body.4: Variant }
+  %v121 = phi ptr [ %v120, %while.body.4 ], [ %v122, %while.body.6 ]
+  -->  {{@spl.global.right,+,4096}<nw><%while.body.4>,+,4}<nw><%while.body.6> U: [0,-3) S: [-9223372036854775808,9223372036854775805)		Exits: {((4 * ((-4 + (4 * (sext i32 %v1 to i64))<nsw>)<nsw> /u 4))<nuw> + @spl.global.right),+,4096}<nw><%while.body.4>		LoopDispositions: { %while.body.6: Computable, %while.body.4: Variant }
+  %v41 = mul i32 %merge9, 2
+  -->  {0,+,2}<nuw><%while.body.6> U: [0,-3) S: [-2147483648,2147483647)		Exits: (2 * (trunc i64 ((-4 + (4 * (sext i32 %v1 to i64))<nsw>)<nsw> /u 4) to i32))		LoopDispositions: { %while.body.6: Computable, %while.body.4: Variant }
+  %v42 = sub i32 %merge22, %v41
+  -->  {{0,+,1}<nuw><nsw><%while.body.4>,+,-2}<nw><%while.body.6> U: full-set S: full-set		Exits: {(-2 * (trunc i64 ((-4 + (4 * (sext i32 %v1 to i64))<nsw>)<nsw> /u 4) to i32)),+,1}<nw><%while.body.4>		LoopDispositions: { %while.body.6: Computable, %while.body.4: Variant }
+  %v44 = add i32 %merge9, 1
+  -->  {1,+,1}<nuw><nsw><%while.body.6> U: [1,-2147483648) S: [1,-2147483648)		Exits: (1 + (trunc i64 ((-4 + (4 * (sext i32 %v1 to i64))<nsw>)<nsw> /u 4) to i32))		LoopDispositions: { %while.body.6: Computable, %while.body.4: Variant }
+  %v122 = getelementptr i32, ptr %v121, i32 1
+  -->  {{(4 + @spl.global.right)<nuw><nsw>,+,4096}<nw><%while.body.4>,+,4}<nw><%while.body.6> U: [0,-3) S: [-9223372036854775808,9223372036854775805)		Exits: {(4 + (4 * ((-4 + (4 * (sext i32 %v1 to i64))<nsw>)<nsw> /u 4))<nuw> + @spl.global.right),+,4096}<nw><%while.body.4>		LoopDispositions: { %while.body.6: Computable, %while.body.4: Variant }
+  %v49 = add i32 %merge22, 1
+  -->  {1,+,1}<nuw><nsw><%while.body.4> U: [1,-2147483648) S: [1,-2147483648)		Exits: (1 + (trunc i64 ((-4096 + (4096 * (sext i32 %v1 to i64))<nsw>)<nsw> /u 4096) to i32))		LoopDispositions: { %while.body.4: Computable, %while.body.6: Invariant }
+  %v127 = getelementptr [1024 x i32], ptr %v126, i32 1
+  -->  {(4096 + @spl.global.right)<nuw>,+,4096}<nw><%while.body.4> U: [0,-15) S: [-9223372036854775808,9223372036854775793)		Exits: (4096 + (4096 * ((-4096 + (4096 * (sext i32 %v1 to i64))<nsw>)<nsw> /u 4096))<nuw> + @spl.global.right)		LoopDispositions: { %while.body.4: Computable, %while.body.6: Invariant }
+  %v141 = getelementptr [1024 x [1024 x i32]], ptr @spl.global.result, i32 0, i32 0
+  -->  @spl.global.result U: [16,-4194319) S: [-9223372036854775808,9223372036854775793)
+  %v150 = getelementptr [1024 x i32], ptr %v141, i32 %v1
+  -->  ((4096 * (sext i32 %v1 to i64))<nsw> + @spl.global.result) U: [0,-15) S: [-9223372036854775808,9223372036854775793)
+  %v142 = phi ptr [ %v141, %while.end.5 ], [ %v143, %while.end.11 ]
+  -->  {@spl.global.result,+,4096}<nw><%while.body.8> U: [0,-15) S: [-9223372036854775808,9223372036854775793)		Exits: ((4096 * ((-4096 + (4096 * (sext i32 %v1 to i64))<nsw>)<nsw> /u 4096))<nuw> + @spl.global.result)		LoopDispositions: { %while.body.8: Computable, %while.body.10: Invariant }
+  %v145 = phi ptr [ %v115, %while.end.5 ], [ %v146, %while.end.11 ]
+  -->  {@spl.global.left,+,4096}<nw><%while.body.8> U: [0,-15) S: [-9223372036854775808,9223372036854775793)		Exits: ((4096 * ((-4096 + (4096 * (sext i32 %v1 to i64))<nsw>)<nsw> /u 4096))<nuw> + @spl.global.left)		LoopDispositions: { %while.body.8: Computable, %while.body.10: Invariant }
+  %v148 = phi ptr [ %v125, %while.end.5 ], [ %v149, %while.end.11 ]
+  -->  {@spl.global.right,+,4096}<nw><%while.body.8> U: [0,-15) S: [-9223372036854775808,9223372036854775793)		Exits: ((4096 * ((-4096 + (4096 * (sext i32 %v1 to i64))<nsw>)<nsw> /u 4096))<nuw> + @spl.global.right)		LoopDispositions: { %while.body.8: Computable, %while.body.10: Invariant }
+  %v130 = getelementptr [1024 x i32], ptr %v142, i32 0, i32 0
+  -->  {@spl.global.result,+,4096}<nw><%while.body.8> U: [0,-15) S: [-9223372036854775808,9223372036854775793)		Exits: ((4096 * ((-4096 + (4096 * (sext i32 %v1 to i64))<nsw>)<nsw> /u 4096))<nuw> + @spl.global.result)		LoopDispositions: { %while.body.8: Computable, %while.body.10: Invariant }
+  %v133 = getelementptr [1024 x i32], ptr %v145, i32 0, i32 0
+  -->  {@spl.global.left,+,4096}<nw><%while.body.8> U: [0,-15) S: [-9223372036854775808,9223372036854775793)		Exits: ((4096 * ((-4096 + (4096 * (sext i32 %v1 to i64))<nsw>)<nsw> /u 4096))<nuw> + @spl.global.left)		LoopDispositions: { %while.body.8: Computable, %while.body.10: Invariant }
+  %v136 = getelementptr [1024 x i32], ptr %v148, i32 0, i32 0
+  -->  {@spl.global.right,+,4096}<nw><%while.body.8> U: [0,-15) S: [-9223372036854775808,9223372036854775793)		Exits: ((4096 * ((-4096 + (4096 * (sext i32 %v1 to i64))<nsw>)<nsw> /u 4096))<nuw> + @spl.global.right)		LoopDispositions: { %while.body.8: Computable, %while.body.10: Invariant }
+  %v139 = getelementptr i32, ptr %v130, i32 %v1
+  -->  {((4 * (sext i32 %v1 to i64))<nsw> + @spl.global.result),+,4096}<nw><%while.body.8> U: [0,-3) S: [-9223372036854775808,9223372036854775805)		Exits: ((4 * (sext i32 %v1 to i64))<nsw> + (4096 * ((-4096 + (4096 * (sext i32 %v1 to i64))<nsw>)<nsw> /u 4096))<nuw> + @spl.global.result)		LoopDispositions: { %while.body.8: Computable, %while.body.10: Invariant }
+  %v131 = phi ptr [ %v130, %while.body.8 ], [ %v132, %while.body.10 ]
+  -->  {{@spl.global.result,+,4096}<nw><%while.body.8>,+,4}<nw><%while.body.10> U: [0,-3) S: [-9223372036854775808,9223372036854775805)		Exits: {((4 * ((-4 + (4 * (sext i32 %v1 to i64))<nsw>)<nsw> /u 4))<nuw> + @spl.global.result),+,4096}<nw><%while.body.8>		LoopDispositions: { %while.body.10: Computable, %while.body.8: Variant }
+  %v134 = phi ptr [ %v133, %while.body.8 ], [ %v135, %while.body.10 ]
+  -->  {{@spl.global.left,+,4096}<nw><%while.body.8>,+,4}<nw><%while.body.10> U: [0,-3) S: [-9223372036854775808,9223372036854775805)		Exits: {((4 * ((-4 + (4 * (sext i32 %v1 to i64))<nsw>)<nsw> /u 4))<nuw> + @spl.global.left),+,4096}<nw><%while.body.8>		LoopDispositions: { %while.body.10: Computable, %while.body.8: Variant }
+  %v137 = phi ptr [ %v136, %while.body.8 ], [ %v138, %while.body.10 ]
+  -->  {{@spl.global.right,+,4096}<nw><%while.body.8>,+,4}<nw><%while.body.10> U: [0,-3) S: [-9223372036854775808,9223372036854775805)		Exits: {((4 * ((-4 + (4 * (sext i32 %v1 to i64))<nsw>)<nsw> /u 4))<nuw> + @spl.global.right),+,4096}<nw><%while.body.8>		LoopDispositions: { %while.body.10: Computable, %while.body.8: Variant }
+  %v68 = load i32, ptr %v134, align 4
+  -->  %v68 U: full-set S: full-set		Exits: <<Unknown>>		LoopDispositions: { %while.body.10: Variant, %while.body.8: Variant }
+  %v69 = mul i32 %v68, 3
+  -->  (3 * %v68) U: full-set S: full-set		Exits: <<Unknown>>		LoopDispositions: { %while.body.10: Variant, %while.body.8: Variant }
+  %v74 = load i32, ptr %v137, align 4
+  -->  %v74 U: full-set S: full-set		Exits: <<Unknown>>		LoopDispositions: { %while.body.10: Variant, %while.body.8: Variant }
+  %v75 = add i32 %v69, %v74
+  -->  ((3 * %v68) + %v74) U: full-set S: full-set		Exits: <<Unknown>>		LoopDispositions: { %while.body.10: Variant, %while.body.8: Variant }
+  %v132 = getelementptr i32, ptr %v131, i32 1
+  -->  {{(4 + @spl.global.result)<nuw><nsw>,+,4096}<nw><%while.body.8>,+,4}<nw><%while.body.10> U: [0,-3) S: [-9223372036854775808,9223372036854775805)		Exits: {(4 + (4 * ((-4 + (4 * (sext i32 %v1 to i64))<nsw>)<nsw> /u 4))<nuw> + @spl.global.result),+,4096}<nw><%while.body.8>		LoopDispositions: { %while.body.10: Computable, %while.body.8: Variant }
+  %v135 = getelementptr i32, ptr %v134, i32 1
+  -->  {{(4 + @spl.global.left)<nuw><nsw>,+,4096}<nw><%while.body.8>,+,4}<nw><%while.body.10> U: [0,-3) S: [-9223372036854775808,9223372036854775805)		Exits: {(4 + (4 * ((-4 + (4 * (sext i32 %v1 to i64))<nsw>)<nsw> /u 4))<nuw> + @spl.global.left),+,4096}<nw><%while.body.8>		LoopDispositions: { %while.body.10: Computable, %while.body.8: Variant }
+  %v138 = getelementptr i32, ptr %v137, i32 1
+  -->  {{(4 + @spl.global.right)<nuw><nsw>,+,4096}<nw><%while.body.8>,+,4}<nw><%while.body.10> U: [0,-3) S: [-9223372036854775808,9223372036854775805)		Exits: {(4 + (4 * ((-4 + (4 * (sext i32 %v1 to i64))<nsw>)<nsw> /u 4))<nuw> + @spl.global.right),+,4096}<nw><%while.body.8>		LoopDispositions: { %while.body.10: Computable, %while.body.8: Variant }
+  %v143 = getelementptr [1024 x i32], ptr %v142, i32 1
+  -->  {(4096 + @spl.global.result)<nuw>,+,4096}<nw><%while.body.8> U: [0,-15) S: [-9223372036854775808,9223372036854775793)		Exits: (4096 + (4096 * ((-4096 + (4096 * (sext i32 %v1 to i64))<nsw>)<nsw> /u 4096))<nuw> + @spl.global.result)		LoopDispositions: { %while.body.8: Computable, %while.body.10: Invariant }
+  %v146 = getelementptr [1024 x i32], ptr %v145, i32 1
+  -->  {(4096 + @spl.global.left)<nuw>,+,4096}<nw><%while.body.8> U: [0,-15) S: [-9223372036854775808,9223372036854775793)		Exits: (4096 + (4096 * ((-4096 + (4096 * (sext i32 %v1 to i64))<nsw>)<nsw> /u 4096))<nuw> + @spl.global.left)		LoopDispositions: { %while.body.8: Computable, %while.body.10: Invariant }
+  %v149 = getelementptr [1024 x i32], ptr %v148, i32 1
+  -->  {(4096 + @spl.global.right)<nuw>,+,4096}<nw><%while.body.8> U: [0,-15) S: [-9223372036854775808,9223372036854775793)		Exits: (4096 + (4096 * ((-4096 + (4096 * (sext i32 %v1 to i64))<nsw>)<nsw> /u 4096))<nuw> + @spl.global.right)		LoopDispositions: { %while.body.8: Computable, %while.body.10: Invariant }
+  %v87 = getelementptr [1024 x i32], ptr %v141, i32 0, i32 0
+  -->  @spl.global.result U: [16,-4194319) S: [-9223372036854775808,9223372036854775793)
+  %v88 = load i32, ptr %v87, align 4
+  -->  %v88 U: full-set S: full-set
+  %v89 = call i32 @write(i32 %v88)
+  -->  %v89 U: full-set S: full-set
+  %v92 = sub i32 %v1, 1
+  -->  (-1 + %v1) U: full-set S: full-set
+  %v93 = getelementptr [1024 x i32], ptr %v141, i32 0, i32 %v92
+  -->  ((4 * (sext i32 (-1 + %v1) to i64))<nsw> + @spl.global.result) U: [0,-3) S: [-9223372036854775808,9223372036854775805)
+  %v94 = load i32, ptr %v93, align 4
+  -->  %v94 U: full-set S: full-set
+  %v95 = call i32 @write(i32 %v94)
+  -->  %v95 U: full-set S: full-set
+  %v98 = getelementptr [1024 x [1024 x i32]], ptr @spl.global.result, i32 0, i32 %v92
+  -->  ((4096 * (sext i32 (-1 + %v1) to i64))<nsw> + @spl.global.result) U: [0,-15) S: [-9223372036854775808,9223372036854775793)
+  %v99 = getelementptr [1024 x i32], ptr %v98, i32 0, i32 0
+  -->  ((4096 * (sext i32 (-1 + %v1) to i64))<nsw> + @spl.global.result) U: [0,-15) S: [-9223372036854775808,9223372036854775793)
+  %v100 = load i32, ptr %v99, align 4
+  -->  %v100 U: full-set S: full-set
+  %v101 = call i32 @write(i32 %v100)
+  -->  %v101 U: full-set S: full-set
+  %v107 = getelementptr [1024 x i32], ptr %v98, i32 0, i32 %v92
+  -->  ((4100 * (sext i32 (-1 + %v1) to i64))<nsw> + @spl.global.result) U: [0,-3) S: [-9223372036854775808,9223372036854775805)
+  %v108 = load i32, ptr %v107, align 4
+  -->  %v108 U: full-set S: full-set
+  %v109 = call i32 @write(i32 %v108)
+  -->  %v109 U: full-set S: full-set
+Determining loop execution counts for: @main0
+Loop %while.body.10: backedge-taken count is ((-4 + (4 * (sext i32 %v1 to i64))<nsw>)<nsw> /u 4)
+Loop %while.body.10: constant max backedge-taken count is i64 2147483646
+Loop %while.body.10: symbolic max backedge-taken count is ((-4 + (4 * (sext i32 %v1 to i64))<nsw>)<nsw> /u 4)
+Loop %while.body.10: Trip multiple is 1
+Loop %while.body.8: backedge-taken count is ((-4096 + (4096 * (sext i32 %v1 to i64))<nsw>)<nsw> /u 4096)
+Loop %while.body.8: constant max backedge-taken count is i64 2147483646
+Loop %while.body.8: symbolic max backedge-taken count is ((-4096 + (4096 * (sext i32 %v1 to i64))<nsw>)<nsw> /u 4096)
+Loop %while.body.8: Trip multiple is 1
+Loop %while.body.6: backedge-taken count is ((-4 + (4 * (sext i32 %v1 to i64))<nsw>)<nsw> /u 4)
+Loop %while.body.6: constant max backedge-taken count is i64 2147483646
+Loop %while.body.6: symbolic max backedge-taken count is ((-4 + (4 * (sext i32 %v1 to i64))<nsw>)<nsw> /u 4)
+Loop %while.body.6: Trip multiple is 1
+Loop %while.body.4: backedge-taken count is ((-4096 + (4096 * (sext i32 %v1 to i64))<nsw>)<nsw> /u 4096)
+Loop %while.body.4: constant max backedge-taken count is i64 2147483646
+Loop %while.body.4: symbolic max backedge-taken count is ((-4096 + (4096 * (sext i32 %v1 to i64))<nsw>)<nsw> /u 4096)
+Loop %while.body.4: Trip multiple is 1
+Loop %while.body.2: backedge-taken count is ((-4 + (4 * (sext i32 %v1 to i64))<nsw>)<nsw> /u 4)
+Loop %while.body.2: constant max backedge-taken count is i64 2147483646
+Loop %while.body.2: symbolic max backedge-taken count is ((-4 + (4 * (sext i32 %v1 to i64))<nsw>)<nsw> /u 4)
+Loop %while.body.2: Trip multiple is 1
+Loop %while.body.0: backedge-taken count is ((-4096 + (4096 * (sext i32 %v1 to i64))<nsw>)<nsw> /u 4096)
+Loop %while.body.0: constant max backedge-taken count is i64 2147483646
+Loop %while.body.0: symbolic max backedge-taken count is ((-4096 + (4096 * (sext i32 %v1 to i64))<nsw>)<nsw> /u 4096)
+Loop %while.body.0: Trip multiple is 1

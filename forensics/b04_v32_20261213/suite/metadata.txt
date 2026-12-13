@@ -1,0 +1,6 @@
+cpu=2
+rounds=21
+programs=35
+inputs=57
+jar_sha256=7ce7c24cac6f9b387ad1e50a65ed3bfa78d0a546ab0a7e3b1ab99b5a8575e429
+runtime_sha256=39ee87faf4d5716528d272d7fd2fa1c971bb30ab458314a4b85655fe877002fd

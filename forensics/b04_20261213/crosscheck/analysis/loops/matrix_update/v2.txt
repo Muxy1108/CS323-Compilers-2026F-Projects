@@ -1,0 +1,8 @@
+Loop info for function 'main0':
+Loop at depth 1 containing: %while.body.8<header>,%while.body.10,%partial.111,%while.end.11<latch><exiting>,%partial.112,%partial.110
+    Loop at depth 2 containing: %while.body.10<header><exiting>,%partial.110<latch>
+    Loop at depth 2 containing: %partial.111<header><exiting>,%partial.112<latch>
+Loop at depth 1 containing: %while.body.4<header>,%while.body.6,%partial.175,%partial.176,%while.end.7<latch><exiting>,%partial.174
+    Loop at depth 2 containing: %while.body.6<header><exiting>,%partial.174<latch>
+Loop at depth 1 containing: %while.body.0<header>,%while.body.2,%partial.154,%partial.155,%while.end.3<latch><exiting>,%partial.153
+    Loop at depth 2 containing: %while.body.2<header><exiting>,%partial.153<latch>

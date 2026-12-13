@@ -1,0 +1,520 @@
+clang-19 -O1 -fwrapv -x c - -o /tmp/b04-ir-asm-forensics-20261213/artifacts/reference/alias_distinct
+/tmp/b04-ir-asm-forensics-20261213/artifacts/reference/alias_distinct
+java -XX:ActiveProcessorCount=1 -cp /tmp/b04-ir-asm-forensics-20261213/artifacts/bin/v1.jar:/tmp/antlr.jar Main --emit-ir /tmp/b04-ir-asm-forensics-20261213/artifacts/cases/alias_distinct.spl
+opt-19 -passes=verify -disable-output /tmp/b04-ir-asm-forensics-20261213/artifacts/ir/final/alias_distinct/v1.ll
+java -XX:ActiveProcessorCount=1 -Dp6.trace.dir=/tmp/b04-ir-asm-forensics-20261213/artifacts/trace/alias_distinct/v1 -Dp6.trace.name=alias_distinct-v1 -cp /tmp/b04-ir-asm-forensics-20261213/artifacts/instrumented-jars/v1-trace.jar:/tmp/antlr.jar Main --emit-ir /tmp/b04-ir-asm-forensics-20261213/artifacts/cases/alias_distinct.spl
+clang-19 -Wno-override-module -O0 -S /tmp/b04-ir-asm-forensics-20261213/artifacts/ir/final/alias_distinct/v1.ll -o /tmp/b04-ir-asm-forensics-20261213/artifacts/asm/alias_distinct/v1.s
+clang-19 -Wno-override-module -O0 /tmp/b04-ir-asm-forensics-20261213/artifacts/ir/final/alias_distinct/v1.ll /home/muxy/code/CS323-Compilers-2026F-Projects/runtime/runtime.c -o /tmp/b04-ir-asm-forensics-20261213/artifacts/executables/alias_distinct/v1
+/tmp/b04-ir-asm-forensics-20261213/artifacts/executables/alias_distinct/v1
+java -XX:ActiveProcessorCount=1 -cp /tmp/b04-ir-asm-forensics-20261213/artifacts/bin/v2.jar:/tmp/antlr.jar Main --emit-ir /tmp/b04-ir-asm-forensics-20261213/artifacts/cases/alias_distinct.spl
+opt-19 -passes=verify -disable-output /tmp/b04-ir-asm-forensics-20261213/artifacts/ir/final/alias_distinct/v2.ll
+java -XX:ActiveProcessorCount=1 -Dp6.trace.dir=/tmp/b04-ir-asm-forensics-20261213/artifacts/trace/alias_distinct/v2 -Dp6.trace.name=alias_distinct-v2 -cp /tmp/b04-ir-asm-forensics-20261213/artifacts/instrumented-jars/v2-trace.jar:/tmp/antlr.jar Main --emit-ir /tmp/b04-ir-asm-forensics-20261213/artifacts/cases/alias_distinct.spl
+clang-19 -Wno-override-module -O0 -S /tmp/b04-ir-asm-forensics-20261213/artifacts/ir/final/alias_distinct/v2.ll -o /tmp/b04-ir-asm-forensics-20261213/artifacts/asm/alias_distinct/v2.s
+clang-19 -Wno-override-module -O0 /tmp/b04-ir-asm-forensics-20261213/artifacts/ir/final/alias_distinct/v2.ll /home/muxy/code/CS323-Compilers-2026F-Projects/runtime/runtime.c -o /tmp/b04-ir-asm-forensics-20261213/artifacts/executables/alias_distinct/v2
+/tmp/b04-ir-asm-forensics-20261213/artifacts/executables/alias_distinct/v2
+java -XX:ActiveProcessorCount=1 -cp /tmp/b04-ir-asm-forensics-20261213/artifacts/bin/v3.jar:/tmp/antlr.jar Main --emit-ir /tmp/b04-ir-asm-forensics-20261213/artifacts/cases/alias_distinct.spl
+opt-19 -passes=verify -disable-output /tmp/b04-ir-asm-forensics-20261213/artifacts/ir/final/alias_distinct/v3.ll
+java -XX:ActiveProcessorCount=1 -Dp6.trace.dir=/tmp/b04-ir-asm-forensics-20261213/artifacts/trace/alias_distinct/v3 -Dp6.trace.name=alias_distinct-v3 -cp /tmp/b04-ir-asm-forensics-20261213/artifacts/instrumented-jars/v3-trace.jar:/tmp/antlr.jar Main --emit-ir /tmp/b04-ir-asm-forensics-20261213/artifacts/cases/alias_distinct.spl
+clang-19 -Wno-override-module -O0 -S /tmp/b04-ir-asm-forensics-20261213/artifacts/ir/final/alias_distinct/v3.ll -o /tmp/b04-ir-asm-forensics-20261213/artifacts/asm/alias_distinct/v3.s
+clang-19 -Wno-override-module -O0 /tmp/b04-ir-asm-forensics-20261213/artifacts/ir/final/alias_distinct/v3.ll /home/muxy/code/CS323-Compilers-2026F-Projects/runtime/runtime.c -o /tmp/b04-ir-asm-forensics-20261213/artifacts/executables/alias_distinct/v3
+/tmp/b04-ir-asm-forensics-20261213/artifacts/executables/alias_distinct/v3
+clang-19 -O1 -fwrapv -x c - -o /tmp/b04-ir-asm-forensics-20261213/artifacts/reference/alias_same
+/tmp/b04-ir-asm-forensics-20261213/artifacts/reference/alias_same
+java -XX:ActiveProcessorCount=1 -cp /tmp/b04-ir-asm-forensics-20261213/artifacts/bin/v1.jar:/tmp/antlr.jar Main --emit-ir /tmp/b04-ir-asm-forensics-20261213/artifacts/cases/alias_same.spl
+opt-19 -passes=verify -disable-output /tmp/b04-ir-asm-forensics-20261213/artifacts/ir/final/alias_same/v1.ll
+java -XX:ActiveProcessorCount=1 -Dp6.trace.dir=/tmp/b04-ir-asm-forensics-20261213/artifacts/trace/alias_same/v1 -Dp6.trace.name=alias_same-v1 -cp /tmp/b04-ir-asm-forensics-20261213/artifacts/instrumented-jars/v1-trace.jar:/tmp/antlr.jar Main --emit-ir /tmp/b04-ir-asm-forensics-20261213/artifacts/cases/alias_same.spl
+clang-19 -Wno-override-module -O0 -S /tmp/b04-ir-asm-forensics-20261213/artifacts/ir/final/alias_same/v1.ll -o /tmp/b04-ir-asm-forensics-20261213/artifacts/asm/alias_same/v1.s
+clang-19 -Wno-override-module -O0 /tmp/b04-ir-asm-forensics-20261213/artifacts/ir/final/alias_same/v1.ll /home/muxy/code/CS323-Compilers-2026F-Projects/runtime/runtime.c -o /tmp/b04-ir-asm-forensics-20261213/artifacts/executables/alias_same/v1
+/tmp/b04-ir-asm-forensics-20261213/artifacts/executables/alias_same/v1
+java -XX:ActiveProcessorCount=1 -cp /tmp/b04-ir-asm-forensics-20261213/artifacts/bin/v2.jar:/tmp/antlr.jar Main --emit-ir /tmp/b04-ir-asm-forensics-20261213/artifacts/cases/alias_same.spl
+opt-19 -passes=verify -disable-output /tmp/b04-ir-asm-forensics-20261213/artifacts/ir/final/alias_same/v2.ll
+java -XX:ActiveProcessorCount=1 -Dp6.trace.dir=/tmp/b04-ir-asm-forensics-20261213/artifacts/trace/alias_same/v2 -Dp6.trace.name=alias_same-v2 -cp /tmp/b04-ir-asm-forensics-20261213/artifacts/instrumented-jars/v2-trace.jar:/tmp/antlr.jar Main --emit-ir /tmp/b04-ir-asm-forensics-20261213/artifacts/cases/alias_same.spl
+clang-19 -Wno-override-module -O0 -S /tmp/b04-ir-asm-forensics-20261213/artifacts/ir/final/alias_same/v2.ll -o /tmp/b04-ir-asm-forensics-20261213/artifacts/asm/alias_same/v2.s
+clang-19 -Wno-override-module -O0 /tmp/b04-ir-asm-forensics-20261213/artifacts/ir/final/alias_same/v2.ll /home/muxy/code/CS323-Compilers-2026F-Projects/runtime/runtime.c -o /tmp/b04-ir-asm-forensics-20261213/artifacts/executables/alias_same/v2
+/tmp/b04-ir-asm-forensics-20261213/artifacts/executables/alias_same/v2
+java -XX:ActiveProcessorCount=1 -cp /tmp/b04-ir-asm-forensics-20261213/artifacts/bin/v3.jar:/tmp/antlr.jar Main --emit-ir /tmp/b04-ir-asm-forensics-20261213/artifacts/cases/alias_same.spl
+opt-19 -passes=verify -disable-output /tmp/b04-ir-asm-forensics-20261213/artifacts/ir/final/alias_same/v3.ll
+java -XX:ActiveProcessorCount=1 -Dp6.trace.dir=/tmp/b04-ir-asm-forensics-20261213/artifacts/trace/alias_same/v3 -Dp6.trace.name=alias_same-v3 -cp /tmp/b04-ir-asm-forensics-20261213/artifacts/instrumented-jars/v3-trace.jar:/tmp/antlr.jar Main --emit-ir /tmp/b04-ir-asm-forensics-20261213/artifacts/cases/alias_same.spl
+clang-19 -Wno-override-module -O0 -S /tmp/b04-ir-asm-forensics-20261213/artifacts/ir/final/alias_same/v3.ll -o /tmp/b04-ir-asm-forensics-20261213/artifacts/asm/alias_same/v3.s
+clang-19 -Wno-override-module -O0 /tmp/b04-ir-asm-forensics-20261213/artifacts/ir/final/alias_same/v3.ll /home/muxy/code/CS323-Compilers-2026F-Projects/runtime/runtime.c -o /tmp/b04-ir-asm-forensics-20261213/artifacts/executables/alias_same/v3
+/tmp/b04-ir-asm-forensics-20261213/artifacts/executables/alias_same/v3
+clang-19 -O1 -fwrapv -x c - -o /tmp/b04-ir-asm-forensics-20261213/artifacts/reference/array_alias_version
+/tmp/b04-ir-asm-forensics-20261213/artifacts/reference/array_alias_version
+java -XX:ActiveProcessorCount=1 -cp /tmp/b04-ir-asm-forensics-20261213/artifacts/bin/v1.jar:/tmp/antlr.jar Main --emit-ir /tmp/b04-ir-asm-forensics-20261213/artifacts/cases/array_alias_version.spl
+opt-19 -passes=verify -disable-output /tmp/b04-ir-asm-forensics-20261213/artifacts/ir/final/array_alias_version/v1.ll
+java -XX:ActiveProcessorCount=1 -Dp6.trace.dir=/tmp/b04-ir-asm-forensics-20261213/artifacts/trace/array_alias_version/v1 -Dp6.trace.name=array_alias_version-v1 -cp /tmp/b04-ir-asm-forensics-20261213/artifacts/instrumented-jars/v1-trace.jar:/tmp/antlr.jar Main --emit-ir /tmp/b04-ir-asm-forensics-20261213/artifacts/cases/array_alias_version.spl
+clang-19 -Wno-override-module -O0 -S /tmp/b04-ir-asm-forensics-20261213/artifacts/ir/final/array_alias_version/v1.ll -o /tmp/b04-ir-asm-forensics-20261213/artifacts/asm/array_alias_version/v1.s
+clang-19 -Wno-override-module -O0 /tmp/b04-ir-asm-forensics-20261213/artifacts/ir/final/array_alias_version/v1.ll /home/muxy/code/CS323-Compilers-2026F-Projects/runtime/runtime.c -o /tmp/b04-ir-asm-forensics-20261213/artifacts/executables/array_alias_version/v1
+/tmp/b04-ir-asm-forensics-20261213/artifacts/executables/array_alias_version/v1
+java -XX:ActiveProcessorCount=1 -cp /tmp/b04-ir-asm-forensics-20261213/artifacts/bin/v2.jar:/tmp/antlr.jar Main --emit-ir /tmp/b04-ir-asm-forensics-20261213/artifacts/cases/array_alias_version.spl
+opt-19 -passes=verify -disable-output /tmp/b04-ir-asm-forensics-20261213/artifacts/ir/final/array_alias_version/v2.ll
+java -XX:ActiveProcessorCount=1 -Dp6.trace.dir=/tmp/b04-ir-asm-forensics-20261213/artifacts/trace/array_alias_version/v2 -Dp6.trace.name=array_alias_version-v2 -cp /tmp/b04-ir-asm-forensics-20261213/artifacts/instrumented-jars/v2-trace.jar:/tmp/antlr.jar Main --emit-ir /tmp/b04-ir-asm-forensics-20261213/artifacts/cases/array_alias_version.spl
+clang-19 -Wno-override-module -O0 -S /tmp/b04-ir-asm-forensics-20261213/artifacts/ir/final/array_alias_version/v2.ll -o /tmp/b04-ir-asm-forensics-20261213/artifacts/asm/array_alias_version/v2.s
+clang-19 -Wno-override-module -O0 /tmp/b04-ir-asm-forensics-20261213/artifacts/ir/final/array_alias_version/v2.ll /home/muxy/code/CS323-Compilers-2026F-Projects/runtime/runtime.c -o /tmp/b04-ir-asm-forensics-20261213/artifacts/executables/array_alias_version/v2
+/tmp/b04-ir-asm-forensics-20261213/artifacts/executables/array_alias_version/v2
+java -XX:ActiveProcessorCount=1 -cp /tmp/b04-ir-asm-forensics-20261213/artifacts/bin/v3.jar:/tmp/antlr.jar Main --emit-ir /tmp/b04-ir-asm-forensics-20261213/artifacts/cases/array_alias_version.spl
+opt-19 -passes=verify -disable-output /tmp/b04-ir-asm-forensics-20261213/artifacts/ir/final/array_alias_version/v3.ll
+java -XX:ActiveProcessorCount=1 -Dp6.trace.dir=/tmp/b04-ir-asm-forensics-20261213/artifacts/trace/array_alias_version/v3 -Dp6.trace.name=array_alias_version-v3 -cp /tmp/b04-ir-asm-forensics-20261213/artifacts/instrumented-jars/v3-trace.jar:/tmp/antlr.jar Main --emit-ir /tmp/b04-ir-asm-forensics-20261213/artifacts/cases/array_alias_version.spl
+clang-19 -Wno-override-module -O0 -S /tmp/b04-ir-asm-forensics-20261213/artifacts/ir/final/array_alias_version/v3.ll -o /tmp/b04-ir-asm-forensics-20261213/artifacts/asm/array_alias_version/v3.s
+clang-19 -Wno-override-module -O0 /tmp/b04-ir-asm-forensics-20261213/artifacts/ir/final/array_alias_version/v3.ll /home/muxy/code/CS323-Compilers-2026F-Projects/runtime/runtime.c -o /tmp/b04-ir-asm-forensics-20261213/artifacts/executables/array_alias_version/v3
+/tmp/b04-ir-asm-forensics-20261213/artifacts/executables/array_alias_version/v3
+clang-19 -O1 -fwrapv -x c - -o /tmp/b04-ir-asm-forensics-20261213/artifacts/reference/cache_blocking
+/tmp/b04-ir-asm-forensics-20261213/artifacts/reference/cache_blocking
+java -XX:ActiveProcessorCount=1 -cp /tmp/b04-ir-asm-forensics-20261213/artifacts/bin/v1.jar:/tmp/antlr.jar Main --emit-ir /tmp/b04-ir-asm-forensics-20261213/artifacts/cases/cache_blocking.spl
+opt-19 -passes=verify -disable-output /tmp/b04-ir-asm-forensics-20261213/artifacts/ir/final/cache_blocking/v1.ll
+java -XX:ActiveProcessorCount=1 -Dp6.trace.dir=/tmp/b04-ir-asm-forensics-20261213/artifacts/trace/cache_blocking/v1 -Dp6.trace.name=cache_blocking-v1 -cp /tmp/b04-ir-asm-forensics-20261213/artifacts/instrumented-jars/v1-trace.jar:/tmp/antlr.jar Main --emit-ir /tmp/b04-ir-asm-forensics-20261213/artifacts/cases/cache_blocking.spl
+clang-19 -Wno-override-module -O0 -S /tmp/b04-ir-asm-forensics-20261213/artifacts/ir/final/cache_blocking/v1.ll -o /tmp/b04-ir-asm-forensics-20261213/artifacts/asm/cache_blocking/v1.s
+clang-19 -Wno-override-module -O0 /tmp/b04-ir-asm-forensics-20261213/artifacts/ir/final/cache_blocking/v1.ll /home/muxy/code/CS323-Compilers-2026F-Projects/runtime/runtime.c -o /tmp/b04-ir-asm-forensics-20261213/artifacts/executables/cache_blocking/v1
+/tmp/b04-ir-asm-forensics-20261213/artifacts/executables/cache_blocking/v1
+java -XX:ActiveProcessorCount=1 -cp /tmp/b04-ir-asm-forensics-20261213/artifacts/bin/v2.jar:/tmp/antlr.jar Main --emit-ir /tmp/b04-ir-asm-forensics-20261213/artifacts/cases/cache_blocking.spl
+opt-19 -passes=verify -disable-output /tmp/b04-ir-asm-forensics-20261213/artifacts/ir/final/cache_blocking/v2.ll
+java -XX:ActiveProcessorCount=1 -Dp6.trace.dir=/tmp/b04-ir-asm-forensics-20261213/artifacts/trace/cache_blocking/v2 -Dp6.trace.name=cache_blocking-v2 -cp /tmp/b04-ir-asm-forensics-20261213/artifacts/instrumented-jars/v2-trace.jar:/tmp/antlr.jar Main --emit-ir /tmp/b04-ir-asm-forensics-20261213/artifacts/cases/cache_blocking.spl
+clang-19 -Wno-override-module -O0 -S /tmp/b04-ir-asm-forensics-20261213/artifacts/ir/final/cache_blocking/v2.ll -o /tmp/b04-ir-asm-forensics-20261213/artifacts/asm/cache_blocking/v2.s
+clang-19 -Wno-override-module -O0 /tmp/b04-ir-asm-forensics-20261213/artifacts/ir/final/cache_blocking/v2.ll /home/muxy/code/CS323-Compilers-2026F-Projects/runtime/runtime.c -o /tmp/b04-ir-asm-forensics-20261213/artifacts/executables/cache_blocking/v2
+/tmp/b04-ir-asm-forensics-20261213/artifacts/executables/cache_blocking/v2
+java -XX:ActiveProcessorCount=1 -cp /tmp/b04-ir-asm-forensics-20261213/artifacts/bin/v3.jar:/tmp/antlr.jar Main --emit-ir /tmp/b04-ir-asm-forensics-20261213/artifacts/cases/cache_blocking.spl
+opt-19 -passes=verify -disable-output /tmp/b04-ir-asm-forensics-20261213/artifacts/ir/final/cache_blocking/v3.ll
+java -XX:ActiveProcessorCount=1 -Dp6.trace.dir=/tmp/b04-ir-asm-forensics-20261213/artifacts/trace/cache_blocking/v3 -Dp6.trace.name=cache_blocking-v3 -cp /tmp/b04-ir-asm-forensics-20261213/artifacts/instrumented-jars/v3-trace.jar:/tmp/antlr.jar Main --emit-ir /tmp/b04-ir-asm-forensics-20261213/artifacts/cases/cache_blocking.spl
+clang-19 -Wno-override-module -O0 -S /tmp/b04-ir-asm-forensics-20261213/artifacts/ir/final/cache_blocking/v3.ll -o /tmp/b04-ir-asm-forensics-20261213/artifacts/asm/cache_blocking/v3.s
+clang-19 -Wno-override-module -O0 /tmp/b04-ir-asm-forensics-20261213/artifacts/ir/final/cache_blocking/v3.ll /home/muxy/code/CS323-Compilers-2026F-Projects/runtime/runtime.c -o /tmp/b04-ir-asm-forensics-20261213/artifacts/executables/cache_blocking/v3
+/tmp/b04-ir-asm-forensics-20261213/artifacts/executables/cache_blocking/v3
+clang-19 -O1 -fwrapv -x c - -o /tmp/b04-ir-asm-forensics-20261213/artifacts/reference/counted_alias
+/tmp/b04-ir-asm-forensics-20261213/artifacts/reference/counted_alias
+java -XX:ActiveProcessorCount=1 -cp /tmp/b04-ir-asm-forensics-20261213/artifacts/bin/v1.jar:/tmp/antlr.jar Main --emit-ir /tmp/b04-ir-asm-forensics-20261213/artifacts/cases/counted_alias.spl
+opt-19 -passes=verify -disable-output /tmp/b04-ir-asm-forensics-20261213/artifacts/ir/final/counted_alias/v1.ll
+java -XX:ActiveProcessorCount=1 -Dp6.trace.dir=/tmp/b04-ir-asm-forensics-20261213/artifacts/trace/counted_alias/v1 -Dp6.trace.name=counted_alias-v1 -cp /tmp/b04-ir-asm-forensics-20261213/artifacts/instrumented-jars/v1-trace.jar:/tmp/antlr.jar Main --emit-ir /tmp/b04-ir-asm-forensics-20261213/artifacts/cases/counted_alias.spl
+clang-19 -Wno-override-module -O0 -S /tmp/b04-ir-asm-forensics-20261213/artifacts/ir/final/counted_alias/v1.ll -o /tmp/b04-ir-asm-forensics-20261213/artifacts/asm/counted_alias/v1.s
+clang-19 -Wno-override-module -O0 /tmp/b04-ir-asm-forensics-20261213/artifacts/ir/final/counted_alias/v1.ll /home/muxy/code/CS323-Compilers-2026F-Projects/runtime/runtime.c -o /tmp/b04-ir-asm-forensics-20261213/artifacts/executables/counted_alias/v1
+/tmp/b04-ir-asm-forensics-20261213/artifacts/executables/counted_alias/v1
+java -XX:ActiveProcessorCount=1 -cp /tmp/b04-ir-asm-forensics-20261213/artifacts/bin/v2.jar:/tmp/antlr.jar Main --emit-ir /tmp/b04-ir-asm-forensics-20261213/artifacts/cases/counted_alias.spl
+opt-19 -passes=verify -disable-output /tmp/b04-ir-asm-forensics-20261213/artifacts/ir/final/counted_alias/v2.ll
+java -XX:ActiveProcessorCount=1 -Dp6.trace.dir=/tmp/b04-ir-asm-forensics-20261213/artifacts/trace/counted_alias/v2 -Dp6.trace.name=counted_alias-v2 -cp /tmp/b04-ir-asm-forensics-20261213/artifacts/instrumented-jars/v2-trace.jar:/tmp/antlr.jar Main --emit-ir /tmp/b04-ir-asm-forensics-20261213/artifacts/cases/counted_alias.spl
+clang-19 -Wno-override-module -O0 -S /tmp/b04-ir-asm-forensics-20261213/artifacts/ir/final/counted_alias/v2.ll -o /tmp/b04-ir-asm-forensics-20261213/artifacts/asm/counted_alias/v2.s
+clang-19 -Wno-override-module -O0 /tmp/b04-ir-asm-forensics-20261213/artifacts/ir/final/counted_alias/v2.ll /home/muxy/code/CS323-Compilers-2026F-Projects/runtime/runtime.c -o /tmp/b04-ir-asm-forensics-20261213/artifacts/executables/counted_alias/v2
+/tmp/b04-ir-asm-forensics-20261213/artifacts/executables/counted_alias/v2
+java -XX:ActiveProcessorCount=1 -cp /tmp/b04-ir-asm-forensics-20261213/artifacts/bin/v3.jar:/tmp/antlr.jar Main --emit-ir /tmp/b04-ir-asm-forensics-20261213/artifacts/cases/counted_alias.spl
+opt-19 -passes=verify -disable-output /tmp/b04-ir-asm-forensics-20261213/artifacts/ir/final/counted_alias/v3.ll
+java -XX:ActiveProcessorCount=1 -Dp6.trace.dir=/tmp/b04-ir-asm-forensics-20261213/artifacts/trace/counted_alias/v3 -Dp6.trace.name=counted_alias-v3 -cp /tmp/b04-ir-asm-forensics-20261213/artifacts/instrumented-jars/v3-trace.jar:/tmp/antlr.jar Main --emit-ir /tmp/b04-ir-asm-forensics-20261213/artifacts/cases/counted_alias.spl
+clang-19 -Wno-override-module -O0 -S /tmp/b04-ir-asm-forensics-20261213/artifacts/ir/final/counted_alias/v3.ll -o /tmp/b04-ir-asm-forensics-20261213/artifacts/asm/counted_alias/v3.s
+clang-19 -Wno-override-module -O0 /tmp/b04-ir-asm-forensics-20261213/artifacts/ir/final/counted_alias/v3.ll /home/muxy/code/CS323-Compilers-2026F-Projects/runtime/runtime.c -o /tmp/b04-ir-asm-forensics-20261213/artifacts/executables/counted_alias/v3
+/tmp/b04-ir-asm-forensics-20261213/artifacts/executables/counted_alias/v3
+clang-19 -O1 -fwrapv -x c - -o /tmp/b04-ir-asm-forensics-20261213/artifacts/reference/cross_block_load
+/tmp/b04-ir-asm-forensics-20261213/artifacts/reference/cross_block_load
+java -XX:ActiveProcessorCount=1 -cp /tmp/b04-ir-asm-forensics-20261213/artifacts/bin/v1.jar:/tmp/antlr.jar Main --emit-ir /tmp/b04-ir-asm-forensics-20261213/artifacts/cases/cross_block_load.spl
+opt-19 -passes=verify -disable-output /tmp/b04-ir-asm-forensics-20261213/artifacts/ir/final/cross_block_load/v1.ll
+java -XX:ActiveProcessorCount=1 -Dp6.trace.dir=/tmp/b04-ir-asm-forensics-20261213/artifacts/trace/cross_block_load/v1 -Dp6.trace.name=cross_block_load-v1 -cp /tmp/b04-ir-asm-forensics-20261213/artifacts/instrumented-jars/v1-trace.jar:/tmp/antlr.jar Main --emit-ir /tmp/b04-ir-asm-forensics-20261213/artifacts/cases/cross_block_load.spl
+clang-19 -Wno-override-module -O0 -S /tmp/b04-ir-asm-forensics-20261213/artifacts/ir/final/cross_block_load/v1.ll -o /tmp/b04-ir-asm-forensics-20261213/artifacts/asm/cross_block_load/v1.s
+clang-19 -Wno-override-module -O0 /tmp/b04-ir-asm-forensics-20261213/artifacts/ir/final/cross_block_load/v1.ll /home/muxy/code/CS323-Compilers-2026F-Projects/runtime/runtime.c -o /tmp/b04-ir-asm-forensics-20261213/artifacts/executables/cross_block_load/v1
+/tmp/b04-ir-asm-forensics-20261213/artifacts/executables/cross_block_load/v1
+java -XX:ActiveProcessorCount=1 -cp /tmp/b04-ir-asm-forensics-20261213/artifacts/bin/v2.jar:/tmp/antlr.jar Main --emit-ir /tmp/b04-ir-asm-forensics-20261213/artifacts/cases/cross_block_load.spl
+opt-19 -passes=verify -disable-output /tmp/b04-ir-asm-forensics-20261213/artifacts/ir/final/cross_block_load/v2.ll
+java -XX:ActiveProcessorCount=1 -Dp6.trace.dir=/tmp/b04-ir-asm-forensics-20261213/artifacts/trace/cross_block_load/v2 -Dp6.trace.name=cross_block_load-v2 -cp /tmp/b04-ir-asm-forensics-20261213/artifacts/instrumented-jars/v2-trace.jar:/tmp/antlr.jar Main --emit-ir /tmp/b04-ir-asm-forensics-20261213/artifacts/cases/cross_block_load.spl
+clang-19 -Wno-override-module -O0 -S /tmp/b04-ir-asm-forensics-20261213/artifacts/ir/final/cross_block_load/v2.ll -o /tmp/b04-ir-asm-forensics-20261213/artifacts/asm/cross_block_load/v2.s
+clang-19 -Wno-override-module -O0 /tmp/b04-ir-asm-forensics-20261213/artifacts/ir/final/cross_block_load/v2.ll /home/muxy/code/CS323-Compilers-2026F-Projects/runtime/runtime.c -o /tmp/b04-ir-asm-forensics-20261213/artifacts/executables/cross_block_load/v2
+/tmp/b04-ir-asm-forensics-20261213/artifacts/executables/cross_block_load/v2
+java -XX:ActiveProcessorCount=1 -cp /tmp/b04-ir-asm-forensics-20261213/artifacts/bin/v3.jar:/tmp/antlr.jar Main --emit-ir /tmp/b04-ir-asm-forensics-20261213/artifacts/cases/cross_block_load.spl
+opt-19 -passes=verify -disable-output /tmp/b04-ir-asm-forensics-20261213/artifacts/ir/final/cross_block_load/v3.ll
+java -XX:ActiveProcessorCount=1 -Dp6.trace.dir=/tmp/b04-ir-asm-forensics-20261213/artifacts/trace/cross_block_load/v3 -Dp6.trace.name=cross_block_load-v3 -cp /tmp/b04-ir-asm-forensics-20261213/artifacts/instrumented-jars/v3-trace.jar:/tmp/antlr.jar Main --emit-ir /tmp/b04-ir-asm-forensics-20261213/artifacts/cases/cross_block_load.spl
+clang-19 -Wno-override-module -O0 -S /tmp/b04-ir-asm-forensics-20261213/artifacts/ir/final/cross_block_load/v3.ll -o /tmp/b04-ir-asm-forensics-20261213/artifacts/asm/cross_block_load/v3.s
+clang-19 -Wno-override-module -O0 /tmp/b04-ir-asm-forensics-20261213/artifacts/ir/final/cross_block_load/v3.ll /home/muxy/code/CS323-Compilers-2026F-Projects/runtime/runtime.c -o /tmp/b04-ir-asm-forensics-20261213/artifacts/executables/cross_block_load/v3
+/tmp/b04-ir-asm-forensics-20261213/artifacts/executables/cross_block_load/v3
+clang-19 -O1 -fwrapv -x c - -o /tmp/b04-ir-asm-forensics-20261213/artifacts/reference/dot_long
+/tmp/b04-ir-asm-forensics-20261213/artifacts/reference/dot_long
+java -XX:ActiveProcessorCount=1 -cp /tmp/b04-ir-asm-forensics-20261213/artifacts/bin/v1.jar:/tmp/antlr.jar Main --emit-ir /tmp/b04-ir-asm-forensics-20261213/artifacts/cases/dot_long.spl
+opt-19 -passes=verify -disable-output /tmp/b04-ir-asm-forensics-20261213/artifacts/ir/final/dot_long/v1.ll
+java -XX:ActiveProcessorCount=1 -Dp6.trace.dir=/tmp/b04-ir-asm-forensics-20261213/artifacts/trace/dot_long/v1 -Dp6.trace.name=dot_long-v1 -cp /tmp/b04-ir-asm-forensics-20261213/artifacts/instrumented-jars/v1-trace.jar:/tmp/antlr.jar Main --emit-ir /tmp/b04-ir-asm-forensics-20261213/artifacts/cases/dot_long.spl
+clang-19 -Wno-override-module -O0 -S /tmp/b04-ir-asm-forensics-20261213/artifacts/ir/final/dot_long/v1.ll -o /tmp/b04-ir-asm-forensics-20261213/artifacts/asm/dot_long/v1.s
+clang-19 -Wno-override-module -O0 /tmp/b04-ir-asm-forensics-20261213/artifacts/ir/final/dot_long/v1.ll /home/muxy/code/CS323-Compilers-2026F-Projects/runtime/runtime.c -o /tmp/b04-ir-asm-forensics-20261213/artifacts/executables/dot_long/v1
+/tmp/b04-ir-asm-forensics-20261213/artifacts/executables/dot_long/v1
+java -XX:ActiveProcessorCount=1 -cp /tmp/b04-ir-asm-forensics-20261213/artifacts/bin/v2.jar:/tmp/antlr.jar Main --emit-ir /tmp/b04-ir-asm-forensics-20261213/artifacts/cases/dot_long.spl
+opt-19 -passes=verify -disable-output /tmp/b04-ir-asm-forensics-20261213/artifacts/ir/final/dot_long/v2.ll
+java -XX:ActiveProcessorCount=1 -Dp6.trace.dir=/tmp/b04-ir-asm-forensics-20261213/artifacts/trace/dot_long/v2 -Dp6.trace.name=dot_long-v2 -cp /tmp/b04-ir-asm-forensics-20261213/artifacts/instrumented-jars/v2-trace.jar:/tmp/antlr.jar Main --emit-ir /tmp/b04-ir-asm-forensics-20261213/artifacts/cases/dot_long.spl
+clang-19 -Wno-override-module -O0 -S /tmp/b04-ir-asm-forensics-20261213/artifacts/ir/final/dot_long/v2.ll -o /tmp/b04-ir-asm-forensics-20261213/artifacts/asm/dot_long/v2.s
+clang-19 -Wno-override-module -O0 /tmp/b04-ir-asm-forensics-20261213/artifacts/ir/final/dot_long/v2.ll /home/muxy/code/CS323-Compilers-2026F-Projects/runtime/runtime.c -o /tmp/b04-ir-asm-forensics-20261213/artifacts/executables/dot_long/v2
+/tmp/b04-ir-asm-forensics-20261213/artifacts/executables/dot_long/v2
+java -XX:ActiveProcessorCount=1 -cp /tmp/b04-ir-asm-forensics-20261213/artifacts/bin/v3.jar:/tmp/antlr.jar Main --emit-ir /tmp/b04-ir-asm-forensics-20261213/artifacts/cases/dot_long.spl
+opt-19 -passes=verify -disable-output /tmp/b04-ir-asm-forensics-20261213/artifacts/ir/final/dot_long/v3.ll
+java -XX:ActiveProcessorCount=1 -Dp6.trace.dir=/tmp/b04-ir-asm-forensics-20261213/artifacts/trace/dot_long/v3 -Dp6.trace.name=dot_long-v3 -cp /tmp/b04-ir-asm-forensics-20261213/artifacts/instrumented-jars/v3-trace.jar:/tmp/antlr.jar Main --emit-ir /tmp/b04-ir-asm-forensics-20261213/artifacts/cases/dot_long.spl
+clang-19 -Wno-override-module -O0 -S /tmp/b04-ir-asm-forensics-20261213/artifacts/ir/final/dot_long/v3.ll -o /tmp/b04-ir-asm-forensics-20261213/artifacts/asm/dot_long/v3.s
+clang-19 -Wno-override-module -O0 /tmp/b04-ir-asm-forensics-20261213/artifacts/ir/final/dot_long/v3.ll /home/muxy/code/CS323-Compilers-2026F-Projects/runtime/runtime.c -o /tmp/b04-ir-asm-forensics-20261213/artifacts/executables/dot_long/v3
+/tmp/b04-ir-asm-forensics-20261213/artifacts/executables/dot_long/v3
+clang-19 -O1 -fwrapv -x c - -o /tmp/b04-ir-asm-forensics-20261213/artifacts/reference/dot_short
+/tmp/b04-ir-asm-forensics-20261213/artifacts/reference/dot_short
+java -XX:ActiveProcessorCount=1 -cp /tmp/b04-ir-asm-forensics-20261213/artifacts/bin/v1.jar:/tmp/antlr.jar Main --emit-ir /tmp/b04-ir-asm-forensics-20261213/artifacts/cases/dot_short.spl
+opt-19 -passes=verify -disable-output /tmp/b04-ir-asm-forensics-20261213/artifacts/ir/final/dot_short/v1.ll
+java -XX:ActiveProcessorCount=1 -Dp6.trace.dir=/tmp/b04-ir-asm-forensics-20261213/artifacts/trace/dot_short/v1 -Dp6.trace.name=dot_short-v1 -cp /tmp/b04-ir-asm-forensics-20261213/artifacts/instrumented-jars/v1-trace.jar:/tmp/antlr.jar Main --emit-ir /tmp/b04-ir-asm-forensics-20261213/artifacts/cases/dot_short.spl
+clang-19 -Wno-override-module -O0 -S /tmp/b04-ir-asm-forensics-20261213/artifacts/ir/final/dot_short/v1.ll -o /tmp/b04-ir-asm-forensics-20261213/artifacts/asm/dot_short/v1.s
+clang-19 -Wno-override-module -O0 /tmp/b04-ir-asm-forensics-20261213/artifacts/ir/final/dot_short/v1.ll /home/muxy/code/CS323-Compilers-2026F-Projects/runtime/runtime.c -o /tmp/b04-ir-asm-forensics-20261213/artifacts/executables/dot_short/v1
+/tmp/b04-ir-asm-forensics-20261213/artifacts/executables/dot_short/v1
+java -XX:ActiveProcessorCount=1 -cp /tmp/b04-ir-asm-forensics-20261213/artifacts/bin/v2.jar:/tmp/antlr.jar Main --emit-ir /tmp/b04-ir-asm-forensics-20261213/artifacts/cases/dot_short.spl
+opt-19 -passes=verify -disable-output /tmp/b04-ir-asm-forensics-20261213/artifacts/ir/final/dot_short/v2.ll
+java -XX:ActiveProcessorCount=1 -Dp6.trace.dir=/tmp/b04-ir-asm-forensics-20261213/artifacts/trace/dot_short/v2 -Dp6.trace.name=dot_short-v2 -cp /tmp/b04-ir-asm-forensics-20261213/artifacts/instrumented-jars/v2-trace.jar:/tmp/antlr.jar Main --emit-ir /tmp/b04-ir-asm-forensics-20261213/artifacts/cases/dot_short.spl
+clang-19 -Wno-override-module -O0 -S /tmp/b04-ir-asm-forensics-20261213/artifacts/ir/final/dot_short/v2.ll -o /tmp/b04-ir-asm-forensics-20261213/artifacts/asm/dot_short/v2.s
+clang-19 -Wno-override-module -O0 /tmp/b04-ir-asm-forensics-20261213/artifacts/ir/final/dot_short/v2.ll /home/muxy/code/CS323-Compilers-2026F-Projects/runtime/runtime.c -o /tmp/b04-ir-asm-forensics-20261213/artifacts/executables/dot_short/v2
+/tmp/b04-ir-asm-forensics-20261213/artifacts/executables/dot_short/v2
+java -XX:ActiveProcessorCount=1 -cp /tmp/b04-ir-asm-forensics-20261213/artifacts/bin/v3.jar:/tmp/antlr.jar Main --emit-ir /tmp/b04-ir-asm-forensics-20261213/artifacts/cases/dot_short.spl
+opt-19 -passes=verify -disable-output /tmp/b04-ir-asm-forensics-20261213/artifacts/ir/final/dot_short/v3.ll
+java -XX:ActiveProcessorCount=1 -Dp6.trace.dir=/tmp/b04-ir-asm-forensics-20261213/artifacts/trace/dot_short/v3 -Dp6.trace.name=dot_short-v3 -cp /tmp/b04-ir-asm-forensics-20261213/artifacts/instrumented-jars/v3-trace.jar:/tmp/antlr.jar Main --emit-ir /tmp/b04-ir-asm-forensics-20261213/artifacts/cases/dot_short.spl
+clang-19 -Wno-override-module -O0 -S /tmp/b04-ir-asm-forensics-20261213/artifacts/ir/final/dot_short/v3.ll -o /tmp/b04-ir-asm-forensics-20261213/artifacts/asm/dot_short/v3.s
+clang-19 -Wno-override-module -O0 /tmp/b04-ir-asm-forensics-20261213/artifacts/ir/final/dot_short/v3.ll /home/muxy/code/CS323-Compilers-2026F-Projects/runtime/runtime.c -o /tmp/b04-ir-asm-forensics-20261213/artifacts/executables/dot_short/v3
+/tmp/b04-ir-asm-forensics-20261213/artifacts/executables/dot_short/v3
+clang-19 -O1 -fwrapv -x c - -o /tmp/b04-ir-asm-forensics-20261213/artifacts/reference/dynamic_alias
+/tmp/b04-ir-asm-forensics-20261213/artifacts/reference/dynamic_alias
+java -XX:ActiveProcessorCount=1 -cp /tmp/b04-ir-asm-forensics-20261213/artifacts/bin/v1.jar:/tmp/antlr.jar Main --emit-ir /tmp/b04-ir-asm-forensics-20261213/artifacts/cases/dynamic_alias.spl
+opt-19 -passes=verify -disable-output /tmp/b04-ir-asm-forensics-20261213/artifacts/ir/final/dynamic_alias/v1.ll
+java -XX:ActiveProcessorCount=1 -Dp6.trace.dir=/tmp/b04-ir-asm-forensics-20261213/artifacts/trace/dynamic_alias/v1 -Dp6.trace.name=dynamic_alias-v1 -cp /tmp/b04-ir-asm-forensics-20261213/artifacts/instrumented-jars/v1-trace.jar:/tmp/antlr.jar Main --emit-ir /tmp/b04-ir-asm-forensics-20261213/artifacts/cases/dynamic_alias.spl
+clang-19 -Wno-override-module -O0 -S /tmp/b04-ir-asm-forensics-20261213/artifacts/ir/final/dynamic_alias/v1.ll -o /tmp/b04-ir-asm-forensics-20261213/artifacts/asm/dynamic_alias/v1.s
+clang-19 -Wno-override-module -O0 /tmp/b04-ir-asm-forensics-20261213/artifacts/ir/final/dynamic_alias/v1.ll /home/muxy/code/CS323-Compilers-2026F-Projects/runtime/runtime.c -o /tmp/b04-ir-asm-forensics-20261213/artifacts/executables/dynamic_alias/v1
+/tmp/b04-ir-asm-forensics-20261213/artifacts/executables/dynamic_alias/v1
+java -XX:ActiveProcessorCount=1 -cp /tmp/b04-ir-asm-forensics-20261213/artifacts/bin/v2.jar:/tmp/antlr.jar Main --emit-ir /tmp/b04-ir-asm-forensics-20261213/artifacts/cases/dynamic_alias.spl
+opt-19 -passes=verify -disable-output /tmp/b04-ir-asm-forensics-20261213/artifacts/ir/final/dynamic_alias/v2.ll
+java -XX:ActiveProcessorCount=1 -Dp6.trace.dir=/tmp/b04-ir-asm-forensics-20261213/artifacts/trace/dynamic_alias/v2 -Dp6.trace.name=dynamic_alias-v2 -cp /tmp/b04-ir-asm-forensics-20261213/artifacts/instrumented-jars/v2-trace.jar:/tmp/antlr.jar Main --emit-ir /tmp/b04-ir-asm-forensics-20261213/artifacts/cases/dynamic_alias.spl
+clang-19 -Wno-override-module -O0 -S /tmp/b04-ir-asm-forensics-20261213/artifacts/ir/final/dynamic_alias/v2.ll -o /tmp/b04-ir-asm-forensics-20261213/artifacts/asm/dynamic_alias/v2.s
+clang-19 -Wno-override-module -O0 /tmp/b04-ir-asm-forensics-20261213/artifacts/ir/final/dynamic_alias/v2.ll /home/muxy/code/CS323-Compilers-2026F-Projects/runtime/runtime.c -o /tmp/b04-ir-asm-forensics-20261213/artifacts/executables/dynamic_alias/v2
+/tmp/b04-ir-asm-forensics-20261213/artifacts/executables/dynamic_alias/v2
+java -XX:ActiveProcessorCount=1 -cp /tmp/b04-ir-asm-forensics-20261213/artifacts/bin/v3.jar:/tmp/antlr.jar Main --emit-ir /tmp/b04-ir-asm-forensics-20261213/artifacts/cases/dynamic_alias.spl
+opt-19 -passes=verify -disable-output /tmp/b04-ir-asm-forensics-20261213/artifacts/ir/final/dynamic_alias/v3.ll
+java -XX:ActiveProcessorCount=1 -Dp6.trace.dir=/tmp/b04-ir-asm-forensics-20261213/artifacts/trace/dynamic_alias/v3 -Dp6.trace.name=dynamic_alias-v3 -cp /tmp/b04-ir-asm-forensics-20261213/artifacts/instrumented-jars/v3-trace.jar:/tmp/antlr.jar Main --emit-ir /tmp/b04-ir-asm-forensics-20261213/artifacts/cases/dynamic_alias.spl
+clang-19 -Wno-override-module -O0 -S /tmp/b04-ir-asm-forensics-20261213/artifacts/ir/final/dynamic_alias/v3.ll -o /tmp/b04-ir-asm-forensics-20261213/artifacts/asm/dynamic_alias/v3.s
+clang-19 -Wno-override-module -O0 /tmp/b04-ir-asm-forensics-20261213/artifacts/ir/final/dynamic_alias/v3.ll /home/muxy/code/CS323-Compilers-2026F-Projects/runtime/runtime.c -o /tmp/b04-ir-asm-forensics-20261213/artifacts/executables/dynamic_alias/v3
+/tmp/b04-ir-asm-forensics-20261213/artifacts/executables/dynamic_alias/v3
+clang-19 -O1 -fwrapv -x c - -o /tmp/b04-ir-asm-forensics-20261213/artifacts/reference/loop_address
+/tmp/b04-ir-asm-forensics-20261213/artifacts/reference/loop_address
+java -XX:ActiveProcessorCount=1 -cp /tmp/b04-ir-asm-forensics-20261213/artifacts/bin/v1.jar:/tmp/antlr.jar Main --emit-ir /tmp/b04-ir-asm-forensics-20261213/artifacts/cases/loop_address.spl
+opt-19 -passes=verify -disable-output /tmp/b04-ir-asm-forensics-20261213/artifacts/ir/final/loop_address/v1.ll
+java -XX:ActiveProcessorCount=1 -Dp6.trace.dir=/tmp/b04-ir-asm-forensics-20261213/artifacts/trace/loop_address/v1 -Dp6.trace.name=loop_address-v1 -cp /tmp/b04-ir-asm-forensics-20261213/artifacts/instrumented-jars/v1-trace.jar:/tmp/antlr.jar Main --emit-ir /tmp/b04-ir-asm-forensics-20261213/artifacts/cases/loop_address.spl
+clang-19 -Wno-override-module -O0 -S /tmp/b04-ir-asm-forensics-20261213/artifacts/ir/final/loop_address/v1.ll -o /tmp/b04-ir-asm-forensics-20261213/artifacts/asm/loop_address/v1.s
+clang-19 -Wno-override-module -O0 /tmp/b04-ir-asm-forensics-20261213/artifacts/ir/final/loop_address/v1.ll /home/muxy/code/CS323-Compilers-2026F-Projects/runtime/runtime.c -o /tmp/b04-ir-asm-forensics-20261213/artifacts/executables/loop_address/v1
+/tmp/b04-ir-asm-forensics-20261213/artifacts/executables/loop_address/v1
+java -XX:ActiveProcessorCount=1 -cp /tmp/b04-ir-asm-forensics-20261213/artifacts/bin/v2.jar:/tmp/antlr.jar Main --emit-ir /tmp/b04-ir-asm-forensics-20261213/artifacts/cases/loop_address.spl
+opt-19 -passes=verify -disable-output /tmp/b04-ir-asm-forensics-20261213/artifacts/ir/final/loop_address/v2.ll
+java -XX:ActiveProcessorCount=1 -Dp6.trace.dir=/tmp/b04-ir-asm-forensics-20261213/artifacts/trace/loop_address/v2 -Dp6.trace.name=loop_address-v2 -cp /tmp/b04-ir-asm-forensics-20261213/artifacts/instrumented-jars/v2-trace.jar:/tmp/antlr.jar Main --emit-ir /tmp/b04-ir-asm-forensics-20261213/artifacts/cases/loop_address.spl
+clang-19 -Wno-override-module -O0 -S /tmp/b04-ir-asm-forensics-20261213/artifacts/ir/final/loop_address/v2.ll -o /tmp/b04-ir-asm-forensics-20261213/artifacts/asm/loop_address/v2.s
+clang-19 -Wno-override-module -O0 /tmp/b04-ir-asm-forensics-20261213/artifacts/ir/final/loop_address/v2.ll /home/muxy/code/CS323-Compilers-2026F-Projects/runtime/runtime.c -o /tmp/b04-ir-asm-forensics-20261213/artifacts/executables/loop_address/v2
+/tmp/b04-ir-asm-forensics-20261213/artifacts/executables/loop_address/v2
+java -XX:ActiveProcessorCount=1 -cp /tmp/b04-ir-asm-forensics-20261213/artifacts/bin/v3.jar:/tmp/antlr.jar Main --emit-ir /tmp/b04-ir-asm-forensics-20261213/artifacts/cases/loop_address.spl
+opt-19 -passes=verify -disable-output /tmp/b04-ir-asm-forensics-20261213/artifacts/ir/final/loop_address/v3.ll
+java -XX:ActiveProcessorCount=1 -Dp6.trace.dir=/tmp/b04-ir-asm-forensics-20261213/artifacts/trace/loop_address/v3 -Dp6.trace.name=loop_address-v3 -cp /tmp/b04-ir-asm-forensics-20261213/artifacts/instrumented-jars/v3-trace.jar:/tmp/antlr.jar Main --emit-ir /tmp/b04-ir-asm-forensics-20261213/artifacts/cases/loop_address.spl
+clang-19 -Wno-override-module -O0 -S /tmp/b04-ir-asm-forensics-20261213/artifacts/ir/final/loop_address/v3.ll -o /tmp/b04-ir-asm-forensics-20261213/artifacts/asm/loop_address/v3.s
+clang-19 -Wno-override-module -O0 /tmp/b04-ir-asm-forensics-20261213/artifacts/ir/final/loop_address/v3.ll /home/muxy/code/CS323-Compilers-2026F-Projects/runtime/runtime.c -o /tmp/b04-ir-asm-forensics-20261213/artifacts/executables/loop_address/v3
+/tmp/b04-ir-asm-forensics-20261213/artifacts/executables/loop_address/v3
+clang-19 -O1 -fwrapv -x c - -o /tmp/b04-ir-asm-forensics-20261213/artifacts/reference/loop_fusion
+/tmp/b04-ir-asm-forensics-20261213/artifacts/reference/loop_fusion
+java -XX:ActiveProcessorCount=1 -cp /tmp/b04-ir-asm-forensics-20261213/artifacts/bin/v1.jar:/tmp/antlr.jar Main --emit-ir /tmp/b04-ir-asm-forensics-20261213/artifacts/cases/loop_fusion.spl
+opt-19 -passes=verify -disable-output /tmp/b04-ir-asm-forensics-20261213/artifacts/ir/final/loop_fusion/v1.ll
+java -XX:ActiveProcessorCount=1 -Dp6.trace.dir=/tmp/b04-ir-asm-forensics-20261213/artifacts/trace/loop_fusion/v1 -Dp6.trace.name=loop_fusion-v1 -cp /tmp/b04-ir-asm-forensics-20261213/artifacts/instrumented-jars/v1-trace.jar:/tmp/antlr.jar Main --emit-ir /tmp/b04-ir-asm-forensics-20261213/artifacts/cases/loop_fusion.spl
+clang-19 -Wno-override-module -O0 -S /tmp/b04-ir-asm-forensics-20261213/artifacts/ir/final/loop_fusion/v1.ll -o /tmp/b04-ir-asm-forensics-20261213/artifacts/asm/loop_fusion/v1.s
+clang-19 -Wno-override-module -O0 /tmp/b04-ir-asm-forensics-20261213/artifacts/ir/final/loop_fusion/v1.ll /home/muxy/code/CS323-Compilers-2026F-Projects/runtime/runtime.c -o /tmp/b04-ir-asm-forensics-20261213/artifacts/executables/loop_fusion/v1
+/tmp/b04-ir-asm-forensics-20261213/artifacts/executables/loop_fusion/v1
+java -XX:ActiveProcessorCount=1 -cp /tmp/b04-ir-asm-forensics-20261213/artifacts/bin/v2.jar:/tmp/antlr.jar Main --emit-ir /tmp/b04-ir-asm-forensics-20261213/artifacts/cases/loop_fusion.spl
+opt-19 -passes=verify -disable-output /tmp/b04-ir-asm-forensics-20261213/artifacts/ir/final/loop_fusion/v2.ll
+java -XX:ActiveProcessorCount=1 -Dp6.trace.dir=/tmp/b04-ir-asm-forensics-20261213/artifacts/trace/loop_fusion/v2 -Dp6.trace.name=loop_fusion-v2 -cp /tmp/b04-ir-asm-forensics-20261213/artifacts/instrumented-jars/v2-trace.jar:/tmp/antlr.jar Main --emit-ir /tmp/b04-ir-asm-forensics-20261213/artifacts/cases/loop_fusion.spl
+clang-19 -Wno-override-module -O0 -S /tmp/b04-ir-asm-forensics-20261213/artifacts/ir/final/loop_fusion/v2.ll -o /tmp/b04-ir-asm-forensics-20261213/artifacts/asm/loop_fusion/v2.s
+clang-19 -Wno-override-module -O0 /tmp/b04-ir-asm-forensics-20261213/artifacts/ir/final/loop_fusion/v2.ll /home/muxy/code/CS323-Compilers-2026F-Projects/runtime/runtime.c -o /tmp/b04-ir-asm-forensics-20261213/artifacts/executables/loop_fusion/v2
+/tmp/b04-ir-asm-forensics-20261213/artifacts/executables/loop_fusion/v2
+java -XX:ActiveProcessorCount=1 -cp /tmp/b04-ir-asm-forensics-20261213/artifacts/bin/v3.jar:/tmp/antlr.jar Main --emit-ir /tmp/b04-ir-asm-forensics-20261213/artifacts/cases/loop_fusion.spl
+opt-19 -passes=verify -disable-output /tmp/b04-ir-asm-forensics-20261213/artifacts/ir/final/loop_fusion/v3.ll
+java -XX:ActiveProcessorCount=1 -Dp6.trace.dir=/tmp/b04-ir-asm-forensics-20261213/artifacts/trace/loop_fusion/v3 -Dp6.trace.name=loop_fusion-v3 -cp /tmp/b04-ir-asm-forensics-20261213/artifacts/instrumented-jars/v3-trace.jar:/tmp/antlr.jar Main --emit-ir /tmp/b04-ir-asm-forensics-20261213/artifacts/cases/loop_fusion.spl
+clang-19 -Wno-override-module -O0 -S /tmp/b04-ir-asm-forensics-20261213/artifacts/ir/final/loop_fusion/v3.ll -o /tmp/b04-ir-asm-forensics-20261213/artifacts/asm/loop_fusion/v3.s
+clang-19 -Wno-override-module -O0 /tmp/b04-ir-asm-forensics-20261213/artifacts/ir/final/loop_fusion/v3.ll /home/muxy/code/CS323-Compilers-2026F-Projects/runtime/runtime.c -o /tmp/b04-ir-asm-forensics-20261213/artifacts/executables/loop_fusion/v3
+/tmp/b04-ir-asm-forensics-20261213/artifacts/executables/loop_fusion/v3
+clang-19 -O1 -fwrapv -x c - -o /tmp/b04-ir-asm-forensics-20261213/artifacts/reference/matrix187
+/tmp/b04-ir-asm-forensics-20261213/artifacts/reference/matrix187
+java -XX:ActiveProcessorCount=1 -cp /tmp/b04-ir-asm-forensics-20261213/artifacts/bin/v1.jar:/tmp/antlr.jar Main --emit-ir /tmp/b04-ir-asm-forensics-20261213/artifacts/cases/matrix187.spl
+opt-19 -passes=verify -disable-output /tmp/b04-ir-asm-forensics-20261213/artifacts/ir/final/matrix187/v1.ll
+java -XX:ActiveProcessorCount=1 -Dp6.trace.dir=/tmp/b04-ir-asm-forensics-20261213/artifacts/trace/matrix187/v1 -Dp6.trace.name=matrix187-v1 -cp /tmp/b04-ir-asm-forensics-20261213/artifacts/instrumented-jars/v1-trace.jar:/tmp/antlr.jar Main --emit-ir /tmp/b04-ir-asm-forensics-20261213/artifacts/cases/matrix187.spl
+clang-19 -Wno-override-module -O0 -S /tmp/b04-ir-asm-forensics-20261213/artifacts/ir/final/matrix187/v1.ll -o /tmp/b04-ir-asm-forensics-20261213/artifacts/asm/matrix187/v1.s
+clang-19 -Wno-override-module -O0 /tmp/b04-ir-asm-forensics-20261213/artifacts/ir/final/matrix187/v1.ll /home/muxy/code/CS323-Compilers-2026F-Projects/runtime/runtime.c -o /tmp/b04-ir-asm-forensics-20261213/artifacts/executables/matrix187/v1
+/tmp/b04-ir-asm-forensics-20261213/artifacts/executables/matrix187/v1
+java -XX:ActiveProcessorCount=1 -cp /tmp/b04-ir-asm-forensics-20261213/artifacts/bin/v2.jar:/tmp/antlr.jar Main --emit-ir /tmp/b04-ir-asm-forensics-20261213/artifacts/cases/matrix187.spl
+opt-19 -passes=verify -disable-output /tmp/b04-ir-asm-forensics-20261213/artifacts/ir/final/matrix187/v2.ll
+java -XX:ActiveProcessorCount=1 -Dp6.trace.dir=/tmp/b04-ir-asm-forensics-20261213/artifacts/trace/matrix187/v2 -Dp6.trace.name=matrix187-v2 -cp /tmp/b04-ir-asm-forensics-20261213/artifacts/instrumented-jars/v2-trace.jar:/tmp/antlr.jar Main --emit-ir /tmp/b04-ir-asm-forensics-20261213/artifacts/cases/matrix187.spl
+clang-19 -Wno-override-module -O0 -S /tmp/b04-ir-asm-forensics-20261213/artifacts/ir/final/matrix187/v2.ll -o /tmp/b04-ir-asm-forensics-20261213/artifacts/asm/matrix187/v2.s
+clang-19 -Wno-override-module -O0 /tmp/b04-ir-asm-forensics-20261213/artifacts/ir/final/matrix187/v2.ll /home/muxy/code/CS323-Compilers-2026F-Projects/runtime/runtime.c -o /tmp/b04-ir-asm-forensics-20261213/artifacts/executables/matrix187/v2
+/tmp/b04-ir-asm-forensics-20261213/artifacts/executables/matrix187/v2
+java -XX:ActiveProcessorCount=1 -cp /tmp/b04-ir-asm-forensics-20261213/artifacts/bin/v3.jar:/tmp/antlr.jar Main --emit-ir /tmp/b04-ir-asm-forensics-20261213/artifacts/cases/matrix187.spl
+opt-19 -passes=verify -disable-output /tmp/b04-ir-asm-forensics-20261213/artifacts/ir/final/matrix187/v3.ll
+java -XX:ActiveProcessorCount=1 -Dp6.trace.dir=/tmp/b04-ir-asm-forensics-20261213/artifacts/trace/matrix187/v3 -Dp6.trace.name=matrix187-v3 -cp /tmp/b04-ir-asm-forensics-20261213/artifacts/instrumented-jars/v3-trace.jar:/tmp/antlr.jar Main --emit-ir /tmp/b04-ir-asm-forensics-20261213/artifacts/cases/matrix187.spl
+clang-19 -Wno-override-module -O0 -S /tmp/b04-ir-asm-forensics-20261213/artifacts/ir/final/matrix187/v3.ll -o /tmp/b04-ir-asm-forensics-20261213/artifacts/asm/matrix187/v3.s
+clang-19 -Wno-override-module -O0 /tmp/b04-ir-asm-forensics-20261213/artifacts/ir/final/matrix187/v3.ll /home/muxy/code/CS323-Compilers-2026F-Projects/runtime/runtime.c -o /tmp/b04-ir-asm-forensics-20261213/artifacts/executables/matrix187/v3
+/tmp/b04-ir-asm-forensics-20261213/artifacts/executables/matrix187/v3
+clang-19 -O1 -fwrapv -x c - -o /tmp/b04-ir-asm-forensics-20261213/artifacts/reference/matrix192
+/tmp/b04-ir-asm-forensics-20261213/artifacts/reference/matrix192
+java -XX:ActiveProcessorCount=1 -cp /tmp/b04-ir-asm-forensics-20261213/artifacts/bin/v1.jar:/tmp/antlr.jar Main --emit-ir /tmp/b04-ir-asm-forensics-20261213/artifacts/cases/matrix192.spl
+opt-19 -passes=verify -disable-output /tmp/b04-ir-asm-forensics-20261213/artifacts/ir/final/matrix192/v1.ll
+java -XX:ActiveProcessorCount=1 -Dp6.trace.dir=/tmp/b04-ir-asm-forensics-20261213/artifacts/trace/matrix192/v1 -Dp6.trace.name=matrix192-v1 -cp /tmp/b04-ir-asm-forensics-20261213/artifacts/instrumented-jars/v1-trace.jar:/tmp/antlr.jar Main --emit-ir /tmp/b04-ir-asm-forensics-20261213/artifacts/cases/matrix192.spl
+clang-19 -Wno-override-module -O0 -S /tmp/b04-ir-asm-forensics-20261213/artifacts/ir/final/matrix192/v1.ll -o /tmp/b04-ir-asm-forensics-20261213/artifacts/asm/matrix192/v1.s
+clang-19 -Wno-override-module -O0 /tmp/b04-ir-asm-forensics-20261213/artifacts/ir/final/matrix192/v1.ll /home/muxy/code/CS323-Compilers-2026F-Projects/runtime/runtime.c -o /tmp/b04-ir-asm-forensics-20261213/artifacts/executables/matrix192/v1
+/tmp/b04-ir-asm-forensics-20261213/artifacts/executables/matrix192/v1
+java -XX:ActiveProcessorCount=1 -cp /tmp/b04-ir-asm-forensics-20261213/artifacts/bin/v2.jar:/tmp/antlr.jar Main --emit-ir /tmp/b04-ir-asm-forensics-20261213/artifacts/cases/matrix192.spl
+opt-19 -passes=verify -disable-output /tmp/b04-ir-asm-forensics-20261213/artifacts/ir/final/matrix192/v2.ll
+java -XX:ActiveProcessorCount=1 -Dp6.trace.dir=/tmp/b04-ir-asm-forensics-20261213/artifacts/trace/matrix192/v2 -Dp6.trace.name=matrix192-v2 -cp /tmp/b04-ir-asm-forensics-20261213/artifacts/instrumented-jars/v2-trace.jar:/tmp/antlr.jar Main --emit-ir /tmp/b04-ir-asm-forensics-20261213/artifacts/cases/matrix192.spl
+clang-19 -Wno-override-module -O0 -S /tmp/b04-ir-asm-forensics-20261213/artifacts/ir/final/matrix192/v2.ll -o /tmp/b04-ir-asm-forensics-20261213/artifacts/asm/matrix192/v2.s
+clang-19 -Wno-override-module -O0 /tmp/b04-ir-asm-forensics-20261213/artifacts/ir/final/matrix192/v2.ll /home/muxy/code/CS323-Compilers-2026F-Projects/runtime/runtime.c -o /tmp/b04-ir-asm-forensics-20261213/artifacts/executables/matrix192/v2
+/tmp/b04-ir-asm-forensics-20261213/artifacts/executables/matrix192/v2
+java -XX:ActiveProcessorCount=1 -cp /tmp/b04-ir-asm-forensics-20261213/artifacts/bin/v3.jar:/tmp/antlr.jar Main --emit-ir /tmp/b04-ir-asm-forensics-20261213/artifacts/cases/matrix192.spl
+opt-19 -passes=verify -disable-output /tmp/b04-ir-asm-forensics-20261213/artifacts/ir/final/matrix192/v3.ll
+java -XX:ActiveProcessorCount=1 -Dp6.trace.dir=/tmp/b04-ir-asm-forensics-20261213/artifacts/trace/matrix192/v3 -Dp6.trace.name=matrix192-v3 -cp /tmp/b04-ir-asm-forensics-20261213/artifacts/instrumented-jars/v3-trace.jar:/tmp/antlr.jar Main --emit-ir /tmp/b04-ir-asm-forensics-20261213/artifacts/cases/matrix192.spl
+clang-19 -Wno-override-module -O0 -S /tmp/b04-ir-asm-forensics-20261213/artifacts/ir/final/matrix192/v3.ll -o /tmp/b04-ir-asm-forensics-20261213/artifacts/asm/matrix192/v3.s
+clang-19 -Wno-override-module -O0 /tmp/b04-ir-asm-forensics-20261213/artifacts/ir/final/matrix192/v3.ll /home/muxy/code/CS323-Compilers-2026F-Projects/runtime/runtime.c -o /tmp/b04-ir-asm-forensics-20261213/artifacts/executables/matrix192/v3
+/tmp/b04-ir-asm-forensics-20261213/artifacts/executables/matrix192/v3
+clang-19 -O1 -fwrapv -x c - -o /tmp/b04-ir-asm-forensics-20261213/artifacts/reference/matrix_update
+/tmp/b04-ir-asm-forensics-20261213/artifacts/reference/matrix_update
+java -XX:ActiveProcessorCount=1 -cp /tmp/b04-ir-asm-forensics-20261213/artifacts/bin/v1.jar:/tmp/antlr.jar Main --emit-ir /tmp/b04-ir-asm-forensics-20261213/artifacts/cases/matrix_update.spl
+opt-19 -passes=verify -disable-output /tmp/b04-ir-asm-forensics-20261213/artifacts/ir/final/matrix_update/v1.ll
+java -XX:ActiveProcessorCount=1 -Dp6.trace.dir=/tmp/b04-ir-asm-forensics-20261213/artifacts/trace/matrix_update/v1 -Dp6.trace.name=matrix_update-v1 -cp /tmp/b04-ir-asm-forensics-20261213/artifacts/instrumented-jars/v1-trace.jar:/tmp/antlr.jar Main --emit-ir /tmp/b04-ir-asm-forensics-20261213/artifacts/cases/matrix_update.spl
+clang-19 -Wno-override-module -O0 -S /tmp/b04-ir-asm-forensics-20261213/artifacts/ir/final/matrix_update/v1.ll -o /tmp/b04-ir-asm-forensics-20261213/artifacts/asm/matrix_update/v1.s
+clang-19 -Wno-override-module -O0 /tmp/b04-ir-asm-forensics-20261213/artifacts/ir/final/matrix_update/v1.ll /home/muxy/code/CS323-Compilers-2026F-Projects/runtime/runtime.c -o /tmp/b04-ir-asm-forensics-20261213/artifacts/executables/matrix_update/v1
+/tmp/b04-ir-asm-forensics-20261213/artifacts/executables/matrix_update/v1
+java -XX:ActiveProcessorCount=1 -cp /tmp/b04-ir-asm-forensics-20261213/artifacts/bin/v2.jar:/tmp/antlr.jar Main --emit-ir /tmp/b04-ir-asm-forensics-20261213/artifacts/cases/matrix_update.spl
+opt-19 -passes=verify -disable-output /tmp/b04-ir-asm-forensics-20261213/artifacts/ir/final/matrix_update/v2.ll
+java -XX:ActiveProcessorCount=1 -Dp6.trace.dir=/tmp/b04-ir-asm-forensics-20261213/artifacts/trace/matrix_update/v2 -Dp6.trace.name=matrix_update-v2 -cp /tmp/b04-ir-asm-forensics-20261213/artifacts/instrumented-jars/v2-trace.jar:/tmp/antlr.jar Main --emit-ir /tmp/b04-ir-asm-forensics-20261213/artifacts/cases/matrix_update.spl
+clang-19 -Wno-override-module -O0 -S /tmp/b04-ir-asm-forensics-20261213/artifacts/ir/final/matrix_update/v2.ll -o /tmp/b04-ir-asm-forensics-20261213/artifacts/asm/matrix_update/v2.s
+clang-19 -Wno-override-module -O0 /tmp/b04-ir-asm-forensics-20261213/artifacts/ir/final/matrix_update/v2.ll /home/muxy/code/CS323-Compilers-2026F-Projects/runtime/runtime.c -o /tmp/b04-ir-asm-forensics-20261213/artifacts/executables/matrix_update/v2
+/tmp/b04-ir-asm-forensics-20261213/artifacts/executables/matrix_update/v2
+java -XX:ActiveProcessorCount=1 -cp /tmp/b04-ir-asm-forensics-20261213/artifacts/bin/v3.jar:/tmp/antlr.jar Main --emit-ir /tmp/b04-ir-asm-forensics-20261213/artifacts/cases/matrix_update.spl
+opt-19 -passes=verify -disable-output /tmp/b04-ir-asm-forensics-20261213/artifacts/ir/final/matrix_update/v3.ll
+java -XX:ActiveProcessorCount=1 -Dp6.trace.dir=/tmp/b04-ir-asm-forensics-20261213/artifacts/trace/matrix_update/v3 -Dp6.trace.name=matrix_update-v3 -cp /tmp/b04-ir-asm-forensics-20261213/artifacts/instrumented-jars/v3-trace.jar:/tmp/antlr.jar Main --emit-ir /tmp/b04-ir-asm-forensics-20261213/artifacts/cases/matrix_update.spl
+clang-19 -Wno-override-module -O0 -S /tmp/b04-ir-asm-forensics-20261213/artifacts/ir/final/matrix_update/v3.ll -o /tmp/b04-ir-asm-forensics-20261213/artifacts/asm/matrix_update/v3.s
+clang-19 -Wno-override-module -O0 /tmp/b04-ir-asm-forensics-20261213/artifacts/ir/final/matrix_update/v3.ll /home/muxy/code/CS323-Compilers-2026F-Projects/runtime/runtime.c -o /tmp/b04-ir-asm-forensics-20261213/artifacts/executables/matrix_update/v3
+/tmp/b04-ir-asm-forensics-20261213/artifacts/executables/matrix_update/v3
+clang-19 -O1 -fwrapv -x c - -o /tmp/b04-ir-asm-forensics-20261213/artifacts/reference/nested
+/tmp/b04-ir-asm-forensics-20261213/artifacts/reference/nested
+java -XX:ActiveProcessorCount=1 -cp /tmp/b04-ir-asm-forensics-20261213/artifacts/bin/v1.jar:/tmp/antlr.jar Main --emit-ir /tmp/b04-ir-asm-forensics-20261213/artifacts/cases/nested.spl
+opt-19 -passes=verify -disable-output /tmp/b04-ir-asm-forensics-20261213/artifacts/ir/final/nested/v1.ll
+java -XX:ActiveProcessorCount=1 -Dp6.trace.dir=/tmp/b04-ir-asm-forensics-20261213/artifacts/trace/nested/v1 -Dp6.trace.name=nested-v1 -cp /tmp/b04-ir-asm-forensics-20261213/artifacts/instrumented-jars/v1-trace.jar:/tmp/antlr.jar Main --emit-ir /tmp/b04-ir-asm-forensics-20261213/artifacts/cases/nested.spl
+clang-19 -Wno-override-module -O0 -S /tmp/b04-ir-asm-forensics-20261213/artifacts/ir/final/nested/v1.ll -o /tmp/b04-ir-asm-forensics-20261213/artifacts/asm/nested/v1.s
+clang-19 -Wno-override-module -O0 /tmp/b04-ir-asm-forensics-20261213/artifacts/ir/final/nested/v1.ll /home/muxy/code/CS323-Compilers-2026F-Projects/runtime/runtime.c -o /tmp/b04-ir-asm-forensics-20261213/artifacts/executables/nested/v1
+/tmp/b04-ir-asm-forensics-20261213/artifacts/executables/nested/v1
+java -XX:ActiveProcessorCount=1 -cp /tmp/b04-ir-asm-forensics-20261213/artifacts/bin/v2.jar:/tmp/antlr.jar Main --emit-ir /tmp/b04-ir-asm-forensics-20261213/artifacts/cases/nested.spl
+opt-19 -passes=verify -disable-output /tmp/b04-ir-asm-forensics-20261213/artifacts/ir/final/nested/v2.ll
+java -XX:ActiveProcessorCount=1 -Dp6.trace.dir=/tmp/b04-ir-asm-forensics-20261213/artifacts/trace/nested/v2 -Dp6.trace.name=nested-v2 -cp /tmp/b04-ir-asm-forensics-20261213/artifacts/instrumented-jars/v2-trace.jar:/tmp/antlr.jar Main --emit-ir /tmp/b04-ir-asm-forensics-20261213/artifacts/cases/nested.spl
+clang-19 -Wno-override-module -O0 -S /tmp/b04-ir-asm-forensics-20261213/artifacts/ir/final/nested/v2.ll -o /tmp/b04-ir-asm-forensics-20261213/artifacts/asm/nested/v2.s
+clang-19 -Wno-override-module -O0 /tmp/b04-ir-asm-forensics-20261213/artifacts/ir/final/nested/v2.ll /home/muxy/code/CS323-Compilers-2026F-Projects/runtime/runtime.c -o /tmp/b04-ir-asm-forensics-20261213/artifacts/executables/nested/v2
+/tmp/b04-ir-asm-forensics-20261213/artifacts/executables/nested/v2
+java -XX:ActiveProcessorCount=1 -cp /tmp/b04-ir-asm-forensics-20261213/artifacts/bin/v3.jar:/tmp/antlr.jar Main --emit-ir /tmp/b04-ir-asm-forensics-20261213/artifacts/cases/nested.spl
+opt-19 -passes=verify -disable-output /tmp/b04-ir-asm-forensics-20261213/artifacts/ir/final/nested/v3.ll
+java -XX:ActiveProcessorCount=1 -Dp6.trace.dir=/tmp/b04-ir-asm-forensics-20261213/artifacts/trace/nested/v3 -Dp6.trace.name=nested-v3 -cp /tmp/b04-ir-asm-forensics-20261213/artifacts/instrumented-jars/v3-trace.jar:/tmp/antlr.jar Main --emit-ir /tmp/b04-ir-asm-forensics-20261213/artifacts/cases/nested.spl
+clang-19 -Wno-override-module -O0 -S /tmp/b04-ir-asm-forensics-20261213/artifacts/ir/final/nested/v3.ll -o /tmp/b04-ir-asm-forensics-20261213/artifacts/asm/nested/v3.s
+clang-19 -Wno-override-module -O0 /tmp/b04-ir-asm-forensics-20261213/artifacts/ir/final/nested/v3.ll /home/muxy/code/CS323-Compilers-2026F-Projects/runtime/runtime.c -o /tmp/b04-ir-asm-forensics-20261213/artifacts/executables/nested/v3
+/tmp/b04-ir-asm-forensics-20261213/artifacts/executables/nested/v3
+clang-19 -O1 -fwrapv -x c - -o /tmp/b04-ir-asm-forensics-20261213/artifacts/reference/offset_long
+/tmp/b04-ir-asm-forensics-20261213/artifacts/reference/offset_long
+java -XX:ActiveProcessorCount=1 -cp /tmp/b04-ir-asm-forensics-20261213/artifacts/bin/v1.jar:/tmp/antlr.jar Main --emit-ir /tmp/b04-ir-asm-forensics-20261213/artifacts/cases/offset_long.spl
+opt-19 -passes=verify -disable-output /tmp/b04-ir-asm-forensics-20261213/artifacts/ir/final/offset_long/v1.ll
+java -XX:ActiveProcessorCount=1 -Dp6.trace.dir=/tmp/b04-ir-asm-forensics-20261213/artifacts/trace/offset_long/v1 -Dp6.trace.name=offset_long-v1 -cp /tmp/b04-ir-asm-forensics-20261213/artifacts/instrumented-jars/v1-trace.jar:/tmp/antlr.jar Main --emit-ir /tmp/b04-ir-asm-forensics-20261213/artifacts/cases/offset_long.spl
+clang-19 -Wno-override-module -O0 -S /tmp/b04-ir-asm-forensics-20261213/artifacts/ir/final/offset_long/v1.ll -o /tmp/b04-ir-asm-forensics-20261213/artifacts/asm/offset_long/v1.s
+clang-19 -Wno-override-module -O0 /tmp/b04-ir-asm-forensics-20261213/artifacts/ir/final/offset_long/v1.ll /home/muxy/code/CS323-Compilers-2026F-Projects/runtime/runtime.c -o /tmp/b04-ir-asm-forensics-20261213/artifacts/executables/offset_long/v1
+/tmp/b04-ir-asm-forensics-20261213/artifacts/executables/offset_long/v1
+java -XX:ActiveProcessorCount=1 -cp /tmp/b04-ir-asm-forensics-20261213/artifacts/bin/v2.jar:/tmp/antlr.jar Main --emit-ir /tmp/b04-ir-asm-forensics-20261213/artifacts/cases/offset_long.spl
+opt-19 -passes=verify -disable-output /tmp/b04-ir-asm-forensics-20261213/artifacts/ir/final/offset_long/v2.ll
+java -XX:ActiveProcessorCount=1 -Dp6.trace.dir=/tmp/b04-ir-asm-forensics-20261213/artifacts/trace/offset_long/v2 -Dp6.trace.name=offset_long-v2 -cp /tmp/b04-ir-asm-forensics-20261213/artifacts/instrumented-jars/v2-trace.jar:/tmp/antlr.jar Main --emit-ir /tmp/b04-ir-asm-forensics-20261213/artifacts/cases/offset_long.spl
+clang-19 -Wno-override-module -O0 -S /tmp/b04-ir-asm-forensics-20261213/artifacts/ir/final/offset_long/v2.ll -o /tmp/b04-ir-asm-forensics-20261213/artifacts/asm/offset_long/v2.s
+clang-19 -Wno-override-module -O0 /tmp/b04-ir-asm-forensics-20261213/artifacts/ir/final/offset_long/v2.ll /home/muxy/code/CS323-Compilers-2026F-Projects/runtime/runtime.c -o /tmp/b04-ir-asm-forensics-20261213/artifacts/executables/offset_long/v2
+/tmp/b04-ir-asm-forensics-20261213/artifacts/executables/offset_long/v2
+java -XX:ActiveProcessorCount=1 -cp /tmp/b04-ir-asm-forensics-20261213/artifacts/bin/v3.jar:/tmp/antlr.jar Main --emit-ir /tmp/b04-ir-asm-forensics-20261213/artifacts/cases/offset_long.spl
+opt-19 -passes=verify -disable-output /tmp/b04-ir-asm-forensics-20261213/artifacts/ir/final/offset_long/v3.ll
+java -XX:ActiveProcessorCount=1 -Dp6.trace.dir=/tmp/b04-ir-asm-forensics-20261213/artifacts/trace/offset_long/v3 -Dp6.trace.name=offset_long-v3 -cp /tmp/b04-ir-asm-forensics-20261213/artifacts/instrumented-jars/v3-trace.jar:/tmp/antlr.jar Main --emit-ir /tmp/b04-ir-asm-forensics-20261213/artifacts/cases/offset_long.spl
+clang-19 -Wno-override-module -O0 -S /tmp/b04-ir-asm-forensics-20261213/artifacts/ir/final/offset_long/v3.ll -o /tmp/b04-ir-asm-forensics-20261213/artifacts/asm/offset_long/v3.s
+clang-19 -Wno-override-module -O0 /tmp/b04-ir-asm-forensics-20261213/artifacts/ir/final/offset_long/v3.ll /home/muxy/code/CS323-Compilers-2026F-Projects/runtime/runtime.c -o /tmp/b04-ir-asm-forensics-20261213/artifacts/executables/offset_long/v3
+/tmp/b04-ir-asm-forensics-20261213/artifacts/executables/offset_long/v3
+clang-19 -O1 -fwrapv -x c - -o /tmp/b04-ir-asm-forensics-20261213/artifacts/reference/offset_short
+/tmp/b04-ir-asm-forensics-20261213/artifacts/reference/offset_short
+java -XX:ActiveProcessorCount=1 -cp /tmp/b04-ir-asm-forensics-20261213/artifacts/bin/v1.jar:/tmp/antlr.jar Main --emit-ir /tmp/b04-ir-asm-forensics-20261213/artifacts/cases/offset_short.spl
+opt-19 -passes=verify -disable-output /tmp/b04-ir-asm-forensics-20261213/artifacts/ir/final/offset_short/v1.ll
+java -XX:ActiveProcessorCount=1 -Dp6.trace.dir=/tmp/b04-ir-asm-forensics-20261213/artifacts/trace/offset_short/v1 -Dp6.trace.name=offset_short-v1 -cp /tmp/b04-ir-asm-forensics-20261213/artifacts/instrumented-jars/v1-trace.jar:/tmp/antlr.jar Main --emit-ir /tmp/b04-ir-asm-forensics-20261213/artifacts/cases/offset_short.spl
+clang-19 -Wno-override-module -O0 -S /tmp/b04-ir-asm-forensics-20261213/artifacts/ir/final/offset_short/v1.ll -o /tmp/b04-ir-asm-forensics-20261213/artifacts/asm/offset_short/v1.s
+clang-19 -Wno-override-module -O0 /tmp/b04-ir-asm-forensics-20261213/artifacts/ir/final/offset_short/v1.ll /home/muxy/code/CS323-Compilers-2026F-Projects/runtime/runtime.c -o /tmp/b04-ir-asm-forensics-20261213/artifacts/executables/offset_short/v1
+/tmp/b04-ir-asm-forensics-20261213/artifacts/executables/offset_short/v1
+java -XX:ActiveProcessorCount=1 -cp /tmp/b04-ir-asm-forensics-20261213/artifacts/bin/v2.jar:/tmp/antlr.jar Main --emit-ir /tmp/b04-ir-asm-forensics-20261213/artifacts/cases/offset_short.spl
+opt-19 -passes=verify -disable-output /tmp/b04-ir-asm-forensics-20261213/artifacts/ir/final/offset_short/v2.ll
+java -XX:ActiveProcessorCount=1 -Dp6.trace.dir=/tmp/b04-ir-asm-forensics-20261213/artifacts/trace/offset_short/v2 -Dp6.trace.name=offset_short-v2 -cp /tmp/b04-ir-asm-forensics-20261213/artifacts/instrumented-jars/v2-trace.jar:/tmp/antlr.jar Main --emit-ir /tmp/b04-ir-asm-forensics-20261213/artifacts/cases/offset_short.spl
+clang-19 -Wno-override-module -O0 -S /tmp/b04-ir-asm-forensics-20261213/artifacts/ir/final/offset_short/v2.ll -o /tmp/b04-ir-asm-forensics-20261213/artifacts/asm/offset_short/v2.s
+clang-19 -Wno-override-module -O0 /tmp/b04-ir-asm-forensics-20261213/artifacts/ir/final/offset_short/v2.ll /home/muxy/code/CS323-Compilers-2026F-Projects/runtime/runtime.c -o /tmp/b04-ir-asm-forensics-20261213/artifacts/executables/offset_short/v2
+/tmp/b04-ir-asm-forensics-20261213/artifacts/executables/offset_short/v2
+java -XX:ActiveProcessorCount=1 -cp /tmp/b04-ir-asm-forensics-20261213/artifacts/bin/v3.jar:/tmp/antlr.jar Main --emit-ir /tmp/b04-ir-asm-forensics-20261213/artifacts/cases/offset_short.spl
+opt-19 -passes=verify -disable-output /tmp/b04-ir-asm-forensics-20261213/artifacts/ir/final/offset_short/v3.ll
+java -XX:ActiveProcessorCount=1 -Dp6.trace.dir=/tmp/b04-ir-asm-forensics-20261213/artifacts/trace/offset_short/v3 -Dp6.trace.name=offset_short-v3 -cp /tmp/b04-ir-asm-forensics-20261213/artifacts/instrumented-jars/v3-trace.jar:/tmp/antlr.jar Main --emit-ir /tmp/b04-ir-asm-forensics-20261213/artifacts/cases/offset_short.spl
+clang-19 -Wno-override-module -O0 -S /tmp/b04-ir-asm-forensics-20261213/artifacts/ir/final/offset_short/v3.ll -o /tmp/b04-ir-asm-forensics-20261213/artifacts/asm/offset_short/v3.s
+clang-19 -Wno-override-module -O0 /tmp/b04-ir-asm-forensics-20261213/artifacts/ir/final/offset_short/v3.ll /home/muxy/code/CS323-Compilers-2026F-Projects/runtime/runtime.c -o /tmp/b04-ir-asm-forensics-20261213/artifacts/executables/offset_short/v3
+/tmp/b04-ir-asm-forensics-20261213/artifacts/executables/offset_short/v3
+clang-19 -O1 -fwrapv -x c - -o /tmp/b04-ir-asm-forensics-20261213/artifacts/reference/overlap_long
+/tmp/b04-ir-asm-forensics-20261213/artifacts/reference/overlap_long
+java -XX:ActiveProcessorCount=1 -cp /tmp/b04-ir-asm-forensics-20261213/artifacts/bin/v1.jar:/tmp/antlr.jar Main --emit-ir /tmp/b04-ir-asm-forensics-20261213/artifacts/cases/overlap_long.spl
+opt-19 -passes=verify -disable-output /tmp/b04-ir-asm-forensics-20261213/artifacts/ir/final/overlap_long/v1.ll
+java -XX:ActiveProcessorCount=1 -Dp6.trace.dir=/tmp/b04-ir-asm-forensics-20261213/artifacts/trace/overlap_long/v1 -Dp6.trace.name=overlap_long-v1 -cp /tmp/b04-ir-asm-forensics-20261213/artifacts/instrumented-jars/v1-trace.jar:/tmp/antlr.jar Main --emit-ir /tmp/b04-ir-asm-forensics-20261213/artifacts/cases/overlap_long.spl
+clang-19 -Wno-override-module -O0 -S /tmp/b04-ir-asm-forensics-20261213/artifacts/ir/final/overlap_long/v1.ll -o /tmp/b04-ir-asm-forensics-20261213/artifacts/asm/overlap_long/v1.s
+clang-19 -Wno-override-module -O0 /tmp/b04-ir-asm-forensics-20261213/artifacts/ir/final/overlap_long/v1.ll /home/muxy/code/CS323-Compilers-2026F-Projects/runtime/runtime.c -o /tmp/b04-ir-asm-forensics-20261213/artifacts/executables/overlap_long/v1
+/tmp/b04-ir-asm-forensics-20261213/artifacts/executables/overlap_long/v1
+java -XX:ActiveProcessorCount=1 -cp /tmp/b04-ir-asm-forensics-20261213/artifacts/bin/v2.jar:/tmp/antlr.jar Main --emit-ir /tmp/b04-ir-asm-forensics-20261213/artifacts/cases/overlap_long.spl
+opt-19 -passes=verify -disable-output /tmp/b04-ir-asm-forensics-20261213/artifacts/ir/final/overlap_long/v2.ll
+java -XX:ActiveProcessorCount=1 -Dp6.trace.dir=/tmp/b04-ir-asm-forensics-20261213/artifacts/trace/overlap_long/v2 -Dp6.trace.name=overlap_long-v2 -cp /tmp/b04-ir-asm-forensics-20261213/artifacts/instrumented-jars/v2-trace.jar:/tmp/antlr.jar Main --emit-ir /tmp/b04-ir-asm-forensics-20261213/artifacts/cases/overlap_long.spl
+clang-19 -Wno-override-module -O0 -S /tmp/b04-ir-asm-forensics-20261213/artifacts/ir/final/overlap_long/v2.ll -o /tmp/b04-ir-asm-forensics-20261213/artifacts/asm/overlap_long/v2.s
+clang-19 -Wno-override-module -O0 /tmp/b04-ir-asm-forensics-20261213/artifacts/ir/final/overlap_long/v2.ll /home/muxy/code/CS323-Compilers-2026F-Projects/runtime/runtime.c -o /tmp/b04-ir-asm-forensics-20261213/artifacts/executables/overlap_long/v2
+/tmp/b04-ir-asm-forensics-20261213/artifacts/executables/overlap_long/v2
+java -XX:ActiveProcessorCount=1 -cp /tmp/b04-ir-asm-forensics-20261213/artifacts/bin/v3.jar:/tmp/antlr.jar Main --emit-ir /tmp/b04-ir-asm-forensics-20261213/artifacts/cases/overlap_long.spl
+opt-19 -passes=verify -disable-output /tmp/b04-ir-asm-forensics-20261213/artifacts/ir/final/overlap_long/v3.ll
+java -XX:ActiveProcessorCount=1 -Dp6.trace.dir=/tmp/b04-ir-asm-forensics-20261213/artifacts/trace/overlap_long/v3 -Dp6.trace.name=overlap_long-v3 -cp /tmp/b04-ir-asm-forensics-20261213/artifacts/instrumented-jars/v3-trace.jar:/tmp/antlr.jar Main --emit-ir /tmp/b04-ir-asm-forensics-20261213/artifacts/cases/overlap_long.spl
+clang-19 -Wno-override-module -O0 -S /tmp/b04-ir-asm-forensics-20261213/artifacts/ir/final/overlap_long/v3.ll -o /tmp/b04-ir-asm-forensics-20261213/artifacts/asm/overlap_long/v3.s
+clang-19 -Wno-override-module -O0 /tmp/b04-ir-asm-forensics-20261213/artifacts/ir/final/overlap_long/v3.ll /home/muxy/code/CS323-Compilers-2026F-Projects/runtime/runtime.c -o /tmp/b04-ir-asm-forensics-20261213/artifacts/executables/overlap_long/v3
+/tmp/b04-ir-asm-forensics-20261213/artifacts/executables/overlap_long/v3
+clang-19 -O1 -fwrapv -x c - -o /tmp/b04-ir-asm-forensics-20261213/artifacts/reference/overlap_short
+/tmp/b04-ir-asm-forensics-20261213/artifacts/reference/overlap_short
+java -XX:ActiveProcessorCount=1 -cp /tmp/b04-ir-asm-forensics-20261213/artifacts/bin/v1.jar:/tmp/antlr.jar Main --emit-ir /tmp/b04-ir-asm-forensics-20261213/artifacts/cases/overlap_short.spl
+opt-19 -passes=verify -disable-output /tmp/b04-ir-asm-forensics-20261213/artifacts/ir/final/overlap_short/v1.ll
+java -XX:ActiveProcessorCount=1 -Dp6.trace.dir=/tmp/b04-ir-asm-forensics-20261213/artifacts/trace/overlap_short/v1 -Dp6.trace.name=overlap_short-v1 -cp /tmp/b04-ir-asm-forensics-20261213/artifacts/instrumented-jars/v1-trace.jar:/tmp/antlr.jar Main --emit-ir /tmp/b04-ir-asm-forensics-20261213/artifacts/cases/overlap_short.spl
+clang-19 -Wno-override-module -O0 -S /tmp/b04-ir-asm-forensics-20261213/artifacts/ir/final/overlap_short/v1.ll -o /tmp/b04-ir-asm-forensics-20261213/artifacts/asm/overlap_short/v1.s
+clang-19 -Wno-override-module -O0 /tmp/b04-ir-asm-forensics-20261213/artifacts/ir/final/overlap_short/v1.ll /home/muxy/code/CS323-Compilers-2026F-Projects/runtime/runtime.c -o /tmp/b04-ir-asm-forensics-20261213/artifacts/executables/overlap_short/v1
+/tmp/b04-ir-asm-forensics-20261213/artifacts/executables/overlap_short/v1
+java -XX:ActiveProcessorCount=1 -cp /tmp/b04-ir-asm-forensics-20261213/artifacts/bin/v2.jar:/tmp/antlr.jar Main --emit-ir /tmp/b04-ir-asm-forensics-20261213/artifacts/cases/overlap_short.spl
+opt-19 -passes=verify -disable-output /tmp/b04-ir-asm-forensics-20261213/artifacts/ir/final/overlap_short/v2.ll
+java -XX:ActiveProcessorCount=1 -Dp6.trace.dir=/tmp/b04-ir-asm-forensics-20261213/artifacts/trace/overlap_short/v2 -Dp6.trace.name=overlap_short-v2 -cp /tmp/b04-ir-asm-forensics-20261213/artifacts/instrumented-jars/v2-trace.jar:/tmp/antlr.jar Main --emit-ir /tmp/b04-ir-asm-forensics-20261213/artifacts/cases/overlap_short.spl
+clang-19 -Wno-override-module -O0 -S /tmp/b04-ir-asm-forensics-20261213/artifacts/ir/final/overlap_short/v2.ll -o /tmp/b04-ir-asm-forensics-20261213/artifacts/asm/overlap_short/v2.s
+clang-19 -Wno-override-module -O0 /tmp/b04-ir-asm-forensics-20261213/artifacts/ir/final/overlap_short/v2.ll /home/muxy/code/CS323-Compilers-2026F-Projects/runtime/runtime.c -o /tmp/b04-ir-asm-forensics-20261213/artifacts/executables/overlap_short/v2
+/tmp/b04-ir-asm-forensics-20261213/artifacts/executables/overlap_short/v2
+java -XX:ActiveProcessorCount=1 -cp /tmp/b04-ir-asm-forensics-20261213/artifacts/bin/v3.jar:/tmp/antlr.jar Main --emit-ir /tmp/b04-ir-asm-forensics-20261213/artifacts/cases/overlap_short.spl
+opt-19 -passes=verify -disable-output /tmp/b04-ir-asm-forensics-20261213/artifacts/ir/final/overlap_short/v3.ll
+java -XX:ActiveProcessorCount=1 -Dp6.trace.dir=/tmp/b04-ir-asm-forensics-20261213/artifacts/trace/overlap_short/v3 -Dp6.trace.name=overlap_short-v3 -cp /tmp/b04-ir-asm-forensics-20261213/artifacts/instrumented-jars/v3-trace.jar:/tmp/antlr.jar Main --emit-ir /tmp/b04-ir-asm-forensics-20261213/artifacts/cases/overlap_short.spl
+clang-19 -Wno-override-module -O0 -S /tmp/b04-ir-asm-forensics-20261213/artifacts/ir/final/overlap_short/v3.ll -o /tmp/b04-ir-asm-forensics-20261213/artifacts/asm/overlap_short/v3.s
+clang-19 -Wno-override-module -O0 /tmp/b04-ir-asm-forensics-20261213/artifacts/ir/final/overlap_short/v3.ll /home/muxy/code/CS323-Compilers-2026F-Projects/runtime/runtime.c -o /tmp/b04-ir-asm-forensics-20261213/artifacts/executables/overlap_short/v3
+/tmp/b04-ir-asm-forensics-20261213/artifacts/executables/overlap_short/v3
+clang-19 -O1 -fwrapv -x c - -o /tmp/b04-ir-asm-forensics-20261213/artifacts/reference/raw_long
+/tmp/b04-ir-asm-forensics-20261213/artifacts/reference/raw_long
+java -XX:ActiveProcessorCount=1 -cp /tmp/b04-ir-asm-forensics-20261213/artifacts/bin/v1.jar:/tmp/antlr.jar Main --emit-ir /tmp/b04-ir-asm-forensics-20261213/artifacts/cases/raw_long.spl
+opt-19 -passes=verify -disable-output /tmp/b04-ir-asm-forensics-20261213/artifacts/ir/final/raw_long/v1.ll
+java -XX:ActiveProcessorCount=1 -Dp6.trace.dir=/tmp/b04-ir-asm-forensics-20261213/artifacts/trace/raw_long/v1 -Dp6.trace.name=raw_long-v1 -cp /tmp/b04-ir-asm-forensics-20261213/artifacts/instrumented-jars/v1-trace.jar:/tmp/antlr.jar Main --emit-ir /tmp/b04-ir-asm-forensics-20261213/artifacts/cases/raw_long.spl
+clang-19 -Wno-override-module -O0 -S /tmp/b04-ir-asm-forensics-20261213/artifacts/ir/final/raw_long/v1.ll -o /tmp/b04-ir-asm-forensics-20261213/artifacts/asm/raw_long/v1.s
+clang-19 -Wno-override-module -O0 /tmp/b04-ir-asm-forensics-20261213/artifacts/ir/final/raw_long/v1.ll /home/muxy/code/CS323-Compilers-2026F-Projects/runtime/runtime.c -o /tmp/b04-ir-asm-forensics-20261213/artifacts/executables/raw_long/v1
+/tmp/b04-ir-asm-forensics-20261213/artifacts/executables/raw_long/v1
+java -XX:ActiveProcessorCount=1 -cp /tmp/b04-ir-asm-forensics-20261213/artifacts/bin/v2.jar:/tmp/antlr.jar Main --emit-ir /tmp/b04-ir-asm-forensics-20261213/artifacts/cases/raw_long.spl
+opt-19 -passes=verify -disable-output /tmp/b04-ir-asm-forensics-20261213/artifacts/ir/final/raw_long/v2.ll
+java -XX:ActiveProcessorCount=1 -Dp6.trace.dir=/tmp/b04-ir-asm-forensics-20261213/artifacts/trace/raw_long/v2 -Dp6.trace.name=raw_long-v2 -cp /tmp/b04-ir-asm-forensics-20261213/artifacts/instrumented-jars/v2-trace.jar:/tmp/antlr.jar Main --emit-ir /tmp/b04-ir-asm-forensics-20261213/artifacts/cases/raw_long.spl
+clang-19 -Wno-override-module -O0 -S /tmp/b04-ir-asm-forensics-20261213/artifacts/ir/final/raw_long/v2.ll -o /tmp/b04-ir-asm-forensics-20261213/artifacts/asm/raw_long/v2.s
+clang-19 -Wno-override-module -O0 /tmp/b04-ir-asm-forensics-20261213/artifacts/ir/final/raw_long/v2.ll /home/muxy/code/CS323-Compilers-2026F-Projects/runtime/runtime.c -o /tmp/b04-ir-asm-forensics-20261213/artifacts/executables/raw_long/v2
+/tmp/b04-ir-asm-forensics-20261213/artifacts/executables/raw_long/v2
+java -XX:ActiveProcessorCount=1 -cp /tmp/b04-ir-asm-forensics-20261213/artifacts/bin/v3.jar:/tmp/antlr.jar Main --emit-ir /tmp/b04-ir-asm-forensics-20261213/artifacts/cases/raw_long.spl
+opt-19 -passes=verify -disable-output /tmp/b04-ir-asm-forensics-20261213/artifacts/ir/final/raw_long/v3.ll
+java -XX:ActiveProcessorCount=1 -Dp6.trace.dir=/tmp/b04-ir-asm-forensics-20261213/artifacts/trace/raw_long/v3 -Dp6.trace.name=raw_long-v3 -cp /tmp/b04-ir-asm-forensics-20261213/artifacts/instrumented-jars/v3-trace.jar:/tmp/antlr.jar Main --emit-ir /tmp/b04-ir-asm-forensics-20261213/artifacts/cases/raw_long.spl
+clang-19 -Wno-override-module -O0 -S /tmp/b04-ir-asm-forensics-20261213/artifacts/ir/final/raw_long/v3.ll -o /tmp/b04-ir-asm-forensics-20261213/artifacts/asm/raw_long/v3.s
+clang-19 -Wno-override-module -O0 /tmp/b04-ir-asm-forensics-20261213/artifacts/ir/final/raw_long/v3.ll /home/muxy/code/CS323-Compilers-2026F-Projects/runtime/runtime.c -o /tmp/b04-ir-asm-forensics-20261213/artifacts/executables/raw_long/v3
+/tmp/b04-ir-asm-forensics-20261213/artifacts/executables/raw_long/v3
+clang-19 -O1 -fwrapv -x c - -o /tmp/b04-ir-asm-forensics-20261213/artifacts/reference/raw_short
+/tmp/b04-ir-asm-forensics-20261213/artifacts/reference/raw_short
+java -XX:ActiveProcessorCount=1 -cp /tmp/b04-ir-asm-forensics-20261213/artifacts/bin/v1.jar:/tmp/antlr.jar Main --emit-ir /tmp/b04-ir-asm-forensics-20261213/artifacts/cases/raw_short.spl
+opt-19 -passes=verify -disable-output /tmp/b04-ir-asm-forensics-20261213/artifacts/ir/final/raw_short/v1.ll
+java -XX:ActiveProcessorCount=1 -Dp6.trace.dir=/tmp/b04-ir-asm-forensics-20261213/artifacts/trace/raw_short/v1 -Dp6.trace.name=raw_short-v1 -cp /tmp/b04-ir-asm-forensics-20261213/artifacts/instrumented-jars/v1-trace.jar:/tmp/antlr.jar Main --emit-ir /tmp/b04-ir-asm-forensics-20261213/artifacts/cases/raw_short.spl
+clang-19 -Wno-override-module -O0 -S /tmp/b04-ir-asm-forensics-20261213/artifacts/ir/final/raw_short/v1.ll -o /tmp/b04-ir-asm-forensics-20261213/artifacts/asm/raw_short/v1.s
+clang-19 -Wno-override-module -O0 /tmp/b04-ir-asm-forensics-20261213/artifacts/ir/final/raw_short/v1.ll /home/muxy/code/CS323-Compilers-2026F-Projects/runtime/runtime.c -o /tmp/b04-ir-asm-forensics-20261213/artifacts/executables/raw_short/v1
+/tmp/b04-ir-asm-forensics-20261213/artifacts/executables/raw_short/v1
+java -XX:ActiveProcessorCount=1 -cp /tmp/b04-ir-asm-forensics-20261213/artifacts/bin/v2.jar:/tmp/antlr.jar Main --emit-ir /tmp/b04-ir-asm-forensics-20261213/artifacts/cases/raw_short.spl
+opt-19 -passes=verify -disable-output /tmp/b04-ir-asm-forensics-20261213/artifacts/ir/final/raw_short/v2.ll
+java -XX:ActiveProcessorCount=1 -Dp6.trace.dir=/tmp/b04-ir-asm-forensics-20261213/artifacts/trace/raw_short/v2 -Dp6.trace.name=raw_short-v2 -cp /tmp/b04-ir-asm-forensics-20261213/artifacts/instrumented-jars/v2-trace.jar:/tmp/antlr.jar Main --emit-ir /tmp/b04-ir-asm-forensics-20261213/artifacts/cases/raw_short.spl
+clang-19 -Wno-override-module -O0 -S /tmp/b04-ir-asm-forensics-20261213/artifacts/ir/final/raw_short/v2.ll -o /tmp/b04-ir-asm-forensics-20261213/artifacts/asm/raw_short/v2.s
+clang-19 -Wno-override-module -O0 /tmp/b04-ir-asm-forensics-20261213/artifacts/ir/final/raw_short/v2.ll /home/muxy/code/CS323-Compilers-2026F-Projects/runtime/runtime.c -o /tmp/b04-ir-asm-forensics-20261213/artifacts/executables/raw_short/v2
+/tmp/b04-ir-asm-forensics-20261213/artifacts/executables/raw_short/v2
+java -XX:ActiveProcessorCount=1 -cp /tmp/b04-ir-asm-forensics-20261213/artifacts/bin/v3.jar:/tmp/antlr.jar Main --emit-ir /tmp/b04-ir-asm-forensics-20261213/artifacts/cases/raw_short.spl
+opt-19 -passes=verify -disable-output /tmp/b04-ir-asm-forensics-20261213/artifacts/ir/final/raw_short/v3.ll
+java -XX:ActiveProcessorCount=1 -Dp6.trace.dir=/tmp/b04-ir-asm-forensics-20261213/artifacts/trace/raw_short/v3 -Dp6.trace.name=raw_short-v3 -cp /tmp/b04-ir-asm-forensics-20261213/artifacts/instrumented-jars/v3-trace.jar:/tmp/antlr.jar Main --emit-ir /tmp/b04-ir-asm-forensics-20261213/artifacts/cases/raw_short.spl
+clang-19 -Wno-override-module -O0 -S /tmp/b04-ir-asm-forensics-20261213/artifacts/ir/final/raw_short/v3.ll -o /tmp/b04-ir-asm-forensics-20261213/artifacts/asm/raw_short/v3.s
+clang-19 -Wno-override-module -O0 /tmp/b04-ir-asm-forensics-20261213/artifacts/ir/final/raw_short/v3.ll /home/muxy/code/CS323-Compilers-2026F-Projects/runtime/runtime.c -o /tmp/b04-ir-asm-forensics-20261213/artifacts/executables/raw_short/v3
+/tmp/b04-ir-asm-forensics-20261213/artifacts/executables/raw_short/v3
+clang-19 -O1 -fwrapv -x c - -o /tmp/b04-ir-asm-forensics-20261213/artifacts/reference/stride_dynamic
+/tmp/b04-ir-asm-forensics-20261213/artifacts/reference/stride_dynamic
+java -XX:ActiveProcessorCount=1 -cp /tmp/b04-ir-asm-forensics-20261213/artifacts/bin/v1.jar:/tmp/antlr.jar Main --emit-ir /tmp/b04-ir-asm-forensics-20261213/artifacts/cases/stride_dynamic.spl
+opt-19 -passes=verify -disable-output /tmp/b04-ir-asm-forensics-20261213/artifacts/ir/final/stride_dynamic/v1.ll
+java -XX:ActiveProcessorCount=1 -Dp6.trace.dir=/tmp/b04-ir-asm-forensics-20261213/artifacts/trace/stride_dynamic/v1 -Dp6.trace.name=stride_dynamic-v1 -cp /tmp/b04-ir-asm-forensics-20261213/artifacts/instrumented-jars/v1-trace.jar:/tmp/antlr.jar Main --emit-ir /tmp/b04-ir-asm-forensics-20261213/artifacts/cases/stride_dynamic.spl
+clang-19 -Wno-override-module -O0 -S /tmp/b04-ir-asm-forensics-20261213/artifacts/ir/final/stride_dynamic/v1.ll -o /tmp/b04-ir-asm-forensics-20261213/artifacts/asm/stride_dynamic/v1.s
+clang-19 -Wno-override-module -O0 /tmp/b04-ir-asm-forensics-20261213/artifacts/ir/final/stride_dynamic/v1.ll /home/muxy/code/CS323-Compilers-2026F-Projects/runtime/runtime.c -o /tmp/b04-ir-asm-forensics-20261213/artifacts/executables/stride_dynamic/v1
+/tmp/b04-ir-asm-forensics-20261213/artifacts/executables/stride_dynamic/v1
+java -XX:ActiveProcessorCount=1 -cp /tmp/b04-ir-asm-forensics-20261213/artifacts/bin/v2.jar:/tmp/antlr.jar Main --emit-ir /tmp/b04-ir-asm-forensics-20261213/artifacts/cases/stride_dynamic.spl
+opt-19 -passes=verify -disable-output /tmp/b04-ir-asm-forensics-20261213/artifacts/ir/final/stride_dynamic/v2.ll
+java -XX:ActiveProcessorCount=1 -Dp6.trace.dir=/tmp/b04-ir-asm-forensics-20261213/artifacts/trace/stride_dynamic/v2 -Dp6.trace.name=stride_dynamic-v2 -cp /tmp/b04-ir-asm-forensics-20261213/artifacts/instrumented-jars/v2-trace.jar:/tmp/antlr.jar Main --emit-ir /tmp/b04-ir-asm-forensics-20261213/artifacts/cases/stride_dynamic.spl
+clang-19 -Wno-override-module -O0 -S /tmp/b04-ir-asm-forensics-20261213/artifacts/ir/final/stride_dynamic/v2.ll -o /tmp/b04-ir-asm-forensics-20261213/artifacts/asm/stride_dynamic/v2.s
+clang-19 -Wno-override-module -O0 /tmp/b04-ir-asm-forensics-20261213/artifacts/ir/final/stride_dynamic/v2.ll /home/muxy/code/CS323-Compilers-2026F-Projects/runtime/runtime.c -o /tmp/b04-ir-asm-forensics-20261213/artifacts/executables/stride_dynamic/v2
+/tmp/b04-ir-asm-forensics-20261213/artifacts/executables/stride_dynamic/v2
+java -XX:ActiveProcessorCount=1 -cp /tmp/b04-ir-asm-forensics-20261213/artifacts/bin/v3.jar:/tmp/antlr.jar Main --emit-ir /tmp/b04-ir-asm-forensics-20261213/artifacts/cases/stride_dynamic.spl
+opt-19 -passes=verify -disable-output /tmp/b04-ir-asm-forensics-20261213/artifacts/ir/final/stride_dynamic/v3.ll
+java -XX:ActiveProcessorCount=1 -Dp6.trace.dir=/tmp/b04-ir-asm-forensics-20261213/artifacts/trace/stride_dynamic/v3 -Dp6.trace.name=stride_dynamic-v3 -cp /tmp/b04-ir-asm-forensics-20261213/artifacts/instrumented-jars/v3-trace.jar:/tmp/antlr.jar Main --emit-ir /tmp/b04-ir-asm-forensics-20261213/artifacts/cases/stride_dynamic.spl
+clang-19 -Wno-override-module -O0 -S /tmp/b04-ir-asm-forensics-20261213/artifacts/ir/final/stride_dynamic/v3.ll -o /tmp/b04-ir-asm-forensics-20261213/artifacts/asm/stride_dynamic/v3.s
+clang-19 -Wno-override-module -O0 /tmp/b04-ir-asm-forensics-20261213/artifacts/ir/final/stride_dynamic/v3.ll /home/muxy/code/CS323-Compilers-2026F-Projects/runtime/runtime.c -o /tmp/b04-ir-asm-forensics-20261213/artifacts/executables/stride_dynamic/v3
+/tmp/b04-ir-asm-forensics-20261213/artifacts/executables/stride_dynamic/v3
+clang-19 -O1 -fwrapv -x c - -o /tmp/b04-ir-asm-forensics-20261213/artifacts/reference/vector_long
+/tmp/b04-ir-asm-forensics-20261213/artifacts/reference/vector_long
+java -XX:ActiveProcessorCount=1 -cp /tmp/b04-ir-asm-forensics-20261213/artifacts/bin/v1.jar:/tmp/antlr.jar Main --emit-ir /tmp/b04-ir-asm-forensics-20261213/artifacts/cases/vector_long.spl
+opt-19 -passes=verify -disable-output /tmp/b04-ir-asm-forensics-20261213/artifacts/ir/final/vector_long/v1.ll
+java -XX:ActiveProcessorCount=1 -Dp6.trace.dir=/tmp/b04-ir-asm-forensics-20261213/artifacts/trace/vector_long/v1 -Dp6.trace.name=vector_long-v1 -cp /tmp/b04-ir-asm-forensics-20261213/artifacts/instrumented-jars/v1-trace.jar:/tmp/antlr.jar Main --emit-ir /tmp/b04-ir-asm-forensics-20261213/artifacts/cases/vector_long.spl
+clang-19 -Wno-override-module -O0 -S /tmp/b04-ir-asm-forensics-20261213/artifacts/ir/final/vector_long/v1.ll -o /tmp/b04-ir-asm-forensics-20261213/artifacts/asm/vector_long/v1.s
+clang-19 -Wno-override-module -O0 /tmp/b04-ir-asm-forensics-20261213/artifacts/ir/final/vector_long/v1.ll /home/muxy/code/CS323-Compilers-2026F-Projects/runtime/runtime.c -o /tmp/b04-ir-asm-forensics-20261213/artifacts/executables/vector_long/v1
+/tmp/b04-ir-asm-forensics-20261213/artifacts/executables/vector_long/v1
+java -XX:ActiveProcessorCount=1 -cp /tmp/b04-ir-asm-forensics-20261213/artifacts/bin/v2.jar:/tmp/antlr.jar Main --emit-ir /tmp/b04-ir-asm-forensics-20261213/artifacts/cases/vector_long.spl
+opt-19 -passes=verify -disable-output /tmp/b04-ir-asm-forensics-20261213/artifacts/ir/final/vector_long/v2.ll
+java -XX:ActiveProcessorCount=1 -Dp6.trace.dir=/tmp/b04-ir-asm-forensics-20261213/artifacts/trace/vector_long/v2 -Dp6.trace.name=vector_long-v2 -cp /tmp/b04-ir-asm-forensics-20261213/artifacts/instrumented-jars/v2-trace.jar:/tmp/antlr.jar Main --emit-ir /tmp/b04-ir-asm-forensics-20261213/artifacts/cases/vector_long.spl
+clang-19 -Wno-override-module -O0 -S /tmp/b04-ir-asm-forensics-20261213/artifacts/ir/final/vector_long/v2.ll -o /tmp/b04-ir-asm-forensics-20261213/artifacts/asm/vector_long/v2.s
+clang-19 -Wno-override-module -O0 /tmp/b04-ir-asm-forensics-20261213/artifacts/ir/final/vector_long/v2.ll /home/muxy/code/CS323-Compilers-2026F-Projects/runtime/runtime.c -o /tmp/b04-ir-asm-forensics-20261213/artifacts/executables/vector_long/v2
+/tmp/b04-ir-asm-forensics-20261213/artifacts/executables/vector_long/v2
+java -XX:ActiveProcessorCount=1 -cp /tmp/b04-ir-asm-forensics-20261213/artifacts/bin/v3.jar:/tmp/antlr.jar Main --emit-ir /tmp/b04-ir-asm-forensics-20261213/artifacts/cases/vector_long.spl
+opt-19 -passes=verify -disable-output /tmp/b04-ir-asm-forensics-20261213/artifacts/ir/final/vector_long/v3.ll
+java -XX:ActiveProcessorCount=1 -Dp6.trace.dir=/tmp/b04-ir-asm-forensics-20261213/artifacts/trace/vector_long/v3 -Dp6.trace.name=vector_long-v3 -cp /tmp/b04-ir-asm-forensics-20261213/artifacts/instrumented-jars/v3-trace.jar:/tmp/antlr.jar Main --emit-ir /tmp/b04-ir-asm-forensics-20261213/artifacts/cases/vector_long.spl
+clang-19 -Wno-override-module -O0 -S /tmp/b04-ir-asm-forensics-20261213/artifacts/ir/final/vector_long/v3.ll -o /tmp/b04-ir-asm-forensics-20261213/artifacts/asm/vector_long/v3.s
+clang-19 -Wno-override-module -O0 /tmp/b04-ir-asm-forensics-20261213/artifacts/ir/final/vector_long/v3.ll /home/muxy/code/CS323-Compilers-2026F-Projects/runtime/runtime.c -o /tmp/b04-ir-asm-forensics-20261213/artifacts/executables/vector_long/v3
+/tmp/b04-ir-asm-forensics-20261213/artifacts/executables/vector_long/v3
+clang-19 -O1 -fwrapv -x c - -o /tmp/b04-ir-asm-forensics-20261213/artifacts/reference/vector_short
+/tmp/b04-ir-asm-forensics-20261213/artifacts/reference/vector_short
+java -XX:ActiveProcessorCount=1 -cp /tmp/b04-ir-asm-forensics-20261213/artifacts/bin/v1.jar:/tmp/antlr.jar Main --emit-ir /tmp/b04-ir-asm-forensics-20261213/artifacts/cases/vector_short.spl
+opt-19 -passes=verify -disable-output /tmp/b04-ir-asm-forensics-20261213/artifacts/ir/final/vector_short/v1.ll
+java -XX:ActiveProcessorCount=1 -Dp6.trace.dir=/tmp/b04-ir-asm-forensics-20261213/artifacts/trace/vector_short/v1 -Dp6.trace.name=vector_short-v1 -cp /tmp/b04-ir-asm-forensics-20261213/artifacts/instrumented-jars/v1-trace.jar:/tmp/antlr.jar Main --emit-ir /tmp/b04-ir-asm-forensics-20261213/artifacts/cases/vector_short.spl
+clang-19 -Wno-override-module -O0 -S /tmp/b04-ir-asm-forensics-20261213/artifacts/ir/final/vector_short/v1.ll -o /tmp/b04-ir-asm-forensics-20261213/artifacts/asm/vector_short/v1.s
+clang-19 -Wno-override-module -O0 /tmp/b04-ir-asm-forensics-20261213/artifacts/ir/final/vector_short/v1.ll /home/muxy/code/CS323-Compilers-2026F-Projects/runtime/runtime.c -o /tmp/b04-ir-asm-forensics-20261213/artifacts/executables/vector_short/v1
+/tmp/b04-ir-asm-forensics-20261213/artifacts/executables/vector_short/v1
+java -XX:ActiveProcessorCount=1 -cp /tmp/b04-ir-asm-forensics-20261213/artifacts/bin/v2.jar:/tmp/antlr.jar Main --emit-ir /tmp/b04-ir-asm-forensics-20261213/artifacts/cases/vector_short.spl
+opt-19 -passes=verify -disable-output /tmp/b04-ir-asm-forensics-20261213/artifacts/ir/final/vector_short/v2.ll
+java -XX:ActiveProcessorCount=1 -Dp6.trace.dir=/tmp/b04-ir-asm-forensics-20261213/artifacts/trace/vector_short/v2 -Dp6.trace.name=vector_short-v2 -cp /tmp/b04-ir-asm-forensics-20261213/artifacts/instrumented-jars/v2-trace.jar:/tmp/antlr.jar Main --emit-ir /tmp/b04-ir-asm-forensics-20261213/artifacts/cases/vector_short.spl
+clang-19 -Wno-override-module -O0 -S /tmp/b04-ir-asm-forensics-20261213/artifacts/ir/final/vector_short/v2.ll -o /tmp/b04-ir-asm-forensics-20261213/artifacts/asm/vector_short/v2.s
+clang-19 -Wno-override-module -O0 /tmp/b04-ir-asm-forensics-20261213/artifacts/ir/final/vector_short/v2.ll /home/muxy/code/CS323-Compilers-2026F-Projects/runtime/runtime.c -o /tmp/b04-ir-asm-forensics-20261213/artifacts/executables/vector_short/v2
+/tmp/b04-ir-asm-forensics-20261213/artifacts/executables/vector_short/v2
+java -XX:ActiveProcessorCount=1 -cp /tmp/b04-ir-asm-forensics-20261213/artifacts/bin/v3.jar:/tmp/antlr.jar Main --emit-ir /tmp/b04-ir-asm-forensics-20261213/artifacts/cases/vector_short.spl
+opt-19 -passes=verify -disable-output /tmp/b04-ir-asm-forensics-20261213/artifacts/ir/final/vector_short/v3.ll
+java -XX:ActiveProcessorCount=1 -Dp6.trace.dir=/tmp/b04-ir-asm-forensics-20261213/artifacts/trace/vector_short/v3 -Dp6.trace.name=vector_short-v3 -cp /tmp/b04-ir-asm-forensics-20261213/artifacts/instrumented-jars/v3-trace.jar:/tmp/antlr.jar Main --emit-ir /tmp/b04-ir-asm-forensics-20261213/artifacts/cases/vector_short.spl
+clang-19 -Wno-override-module -O0 -S /tmp/b04-ir-asm-forensics-20261213/artifacts/ir/final/vector_short/v3.ll -o /tmp/b04-ir-asm-forensics-20261213/artifacts/asm/vector_short/v3.s
+clang-19 -Wno-override-module -O0 /tmp/b04-ir-asm-forensics-20261213/artifacts/ir/final/vector_short/v3.ll /home/muxy/code/CS323-Compilers-2026F-Projects/runtime/runtime.c -o /tmp/b04-ir-asm-forensics-20261213/artifacts/executables/vector_short/v3
+/tmp/b04-ir-asm-forensics-20261213/artifacts/executables/vector_short/v3
+clang-19 -O1 -fwrapv -x c - -o /tmp/b04-ir-asm-forensics-20261213/artifacts/reference/war_short
+/tmp/b04-ir-asm-forensics-20261213/artifacts/reference/war_short
+java -XX:ActiveProcessorCount=1 -cp /tmp/b04-ir-asm-forensics-20261213/artifacts/bin/v1.jar:/tmp/antlr.jar Main --emit-ir /tmp/b04-ir-asm-forensics-20261213/artifacts/cases/war_short.spl
+opt-19 -passes=verify -disable-output /tmp/b04-ir-asm-forensics-20261213/artifacts/ir/final/war_short/v1.ll
+java -XX:ActiveProcessorCount=1 -Dp6.trace.dir=/tmp/b04-ir-asm-forensics-20261213/artifacts/trace/war_short/v1 -Dp6.trace.name=war_short-v1 -cp /tmp/b04-ir-asm-forensics-20261213/artifacts/instrumented-jars/v1-trace.jar:/tmp/antlr.jar Main --emit-ir /tmp/b04-ir-asm-forensics-20261213/artifacts/cases/war_short.spl
+clang-19 -Wno-override-module -O0 -S /tmp/b04-ir-asm-forensics-20261213/artifacts/ir/final/war_short/v1.ll -o /tmp/b04-ir-asm-forensics-20261213/artifacts/asm/war_short/v1.s
+clang-19 -Wno-override-module -O0 /tmp/b04-ir-asm-forensics-20261213/artifacts/ir/final/war_short/v1.ll /home/muxy/code/CS323-Compilers-2026F-Projects/runtime/runtime.c -o /tmp/b04-ir-asm-forensics-20261213/artifacts/executables/war_short/v1
+/tmp/b04-ir-asm-forensics-20261213/artifacts/executables/war_short/v1
+java -XX:ActiveProcessorCount=1 -cp /tmp/b04-ir-asm-forensics-20261213/artifacts/bin/v2.jar:/tmp/antlr.jar Main --emit-ir /tmp/b04-ir-asm-forensics-20261213/artifacts/cases/war_short.spl
+opt-19 -passes=verify -disable-output /tmp/b04-ir-asm-forensics-20261213/artifacts/ir/final/war_short/v2.ll
+java -XX:ActiveProcessorCount=1 -Dp6.trace.dir=/tmp/b04-ir-asm-forensics-20261213/artifacts/trace/war_short/v2 -Dp6.trace.name=war_short-v2 -cp /tmp/b04-ir-asm-forensics-20261213/artifacts/instrumented-jars/v2-trace.jar:/tmp/antlr.jar Main --emit-ir /tmp/b04-ir-asm-forensics-20261213/artifacts/cases/war_short.spl
+clang-19 -Wno-override-module -O0 -S /tmp/b04-ir-asm-forensics-20261213/artifacts/ir/final/war_short/v2.ll -o /tmp/b04-ir-asm-forensics-20261213/artifacts/asm/war_short/v2.s
+clang-19 -Wno-override-module -O0 /tmp/b04-ir-asm-forensics-20261213/artifacts/ir/final/war_short/v2.ll /home/muxy/code/CS323-Compilers-2026F-Projects/runtime/runtime.c -o /tmp/b04-ir-asm-forensics-20261213/artifacts/executables/war_short/v2
+/tmp/b04-ir-asm-forensics-20261213/artifacts/executables/war_short/v2
+java -XX:ActiveProcessorCount=1 -cp /tmp/b04-ir-asm-forensics-20261213/artifacts/bin/v3.jar:/tmp/antlr.jar Main --emit-ir /tmp/b04-ir-asm-forensics-20261213/artifacts/cases/war_short.spl
+opt-19 -passes=verify -disable-output /tmp/b04-ir-asm-forensics-20261213/artifacts/ir/final/war_short/v3.ll
+java -XX:ActiveProcessorCount=1 -Dp6.trace.dir=/tmp/b04-ir-asm-forensics-20261213/artifacts/trace/war_short/v3 -Dp6.trace.name=war_short-v3 -cp /tmp/b04-ir-asm-forensics-20261213/artifacts/instrumented-jars/v3-trace.jar:/tmp/antlr.jar Main --emit-ir /tmp/b04-ir-asm-forensics-20261213/artifacts/cases/war_short.spl
+clang-19 -Wno-override-module -O0 -S /tmp/b04-ir-asm-forensics-20261213/artifacts/ir/final/war_short/v3.ll -o /tmp/b04-ir-asm-forensics-20261213/artifacts/asm/war_short/v3.s
+clang-19 -Wno-override-module -O0 /tmp/b04-ir-asm-forensics-20261213/artifacts/ir/final/war_short/v3.ll /home/muxy/code/CS323-Compilers-2026F-Projects/runtime/runtime.c -o /tmp/b04-ir-asm-forensics-20261213/artifacts/executables/war_short/v3
+/tmp/b04-ir-asm-forensics-20261213/artifacts/executables/war_short/v3
+clang-19 -O1 -fwrapv -x c - -o /tmp/b04-ir-asm-forensics-20261213/artifacts/reference/waw_short
+/tmp/b04-ir-asm-forensics-20261213/artifacts/reference/waw_short
+java -XX:ActiveProcessorCount=1 -cp /tmp/b04-ir-asm-forensics-20261213/artifacts/bin/v1.jar:/tmp/antlr.jar Main --emit-ir /tmp/b04-ir-asm-forensics-20261213/artifacts/cases/waw_short.spl
+opt-19 -passes=verify -disable-output /tmp/b04-ir-asm-forensics-20261213/artifacts/ir/final/waw_short/v1.ll
+java -XX:ActiveProcessorCount=1 -Dp6.trace.dir=/tmp/b04-ir-asm-forensics-20261213/artifacts/trace/waw_short/v1 -Dp6.trace.name=waw_short-v1 -cp /tmp/b04-ir-asm-forensics-20261213/artifacts/instrumented-jars/v1-trace.jar:/tmp/antlr.jar Main --emit-ir /tmp/b04-ir-asm-forensics-20261213/artifacts/cases/waw_short.spl
+clang-19 -Wno-override-module -O0 -S /tmp/b04-ir-asm-forensics-20261213/artifacts/ir/final/waw_short/v1.ll -o /tmp/b04-ir-asm-forensics-20261213/artifacts/asm/waw_short/v1.s
+clang-19 -Wno-override-module -O0 /tmp/b04-ir-asm-forensics-20261213/artifacts/ir/final/waw_short/v1.ll /home/muxy/code/CS323-Compilers-2026F-Projects/runtime/runtime.c -o /tmp/b04-ir-asm-forensics-20261213/artifacts/executables/waw_short/v1
+/tmp/b04-ir-asm-forensics-20261213/artifacts/executables/waw_short/v1
+java -XX:ActiveProcessorCount=1 -cp /tmp/b04-ir-asm-forensics-20261213/artifacts/bin/v2.jar:/tmp/antlr.jar Main --emit-ir /tmp/b04-ir-asm-forensics-20261213/artifacts/cases/waw_short.spl
+opt-19 -passes=verify -disable-output /tmp/b04-ir-asm-forensics-20261213/artifacts/ir/final/waw_short/v2.ll
+java -XX:ActiveProcessorCount=1 -Dp6.trace.dir=/tmp/b04-ir-asm-forensics-20261213/artifacts/trace/waw_short/v2 -Dp6.trace.name=waw_short-v2 -cp /tmp/b04-ir-asm-forensics-20261213/artifacts/instrumented-jars/v2-trace.jar:/tmp/antlr.jar Main --emit-ir /tmp/b04-ir-asm-forensics-20261213/artifacts/cases/waw_short.spl
+clang-19 -Wno-override-module -O0 -S /tmp/b04-ir-asm-forensics-20261213/artifacts/ir/final/waw_short/v2.ll -o /tmp/b04-ir-asm-forensics-20261213/artifacts/asm/waw_short/v2.s
+clang-19 -Wno-override-module -O0 /tmp/b04-ir-asm-forensics-20261213/artifacts/ir/final/waw_short/v2.ll /home/muxy/code/CS323-Compilers-2026F-Projects/runtime/runtime.c -o /tmp/b04-ir-asm-forensics-20261213/artifacts/executables/waw_short/v2
+/tmp/b04-ir-asm-forensics-20261213/artifacts/executables/waw_short/v2
+java -XX:ActiveProcessorCount=1 -cp /tmp/b04-ir-asm-forensics-20261213/artifacts/bin/v3.jar:/tmp/antlr.jar Main --emit-ir /tmp/b04-ir-asm-forensics-20261213/artifacts/cases/waw_short.spl
+opt-19 -passes=verify -disable-output /tmp/b04-ir-asm-forensics-20261213/artifacts/ir/final/waw_short/v3.ll
+java -XX:ActiveProcessorCount=1 -Dp6.trace.dir=/tmp/b04-ir-asm-forensics-20261213/artifacts/trace/waw_short/v3 -Dp6.trace.name=waw_short-v3 -cp /tmp/b04-ir-asm-forensics-20261213/artifacts/instrumented-jars/v3-trace.jar:/tmp/antlr.jar Main --emit-ir /tmp/b04-ir-asm-forensics-20261213/artifacts/cases/waw_short.spl
+clang-19 -Wno-override-module -O0 -S /tmp/b04-ir-asm-forensics-20261213/artifacts/ir/final/waw_short/v3.ll -o /tmp/b04-ir-asm-forensics-20261213/artifacts/asm/waw_short/v3.s
+clang-19 -Wno-override-module -O0 /tmp/b04-ir-asm-forensics-20261213/artifacts/ir/final/waw_short/v3.ll /home/muxy/code/CS323-Compilers-2026F-Projects/runtime/runtime.c -o /tmp/b04-ir-asm-forensics-20261213/artifacts/executables/waw_short/v3
+/tmp/b04-ir-asm-forensics-20261213/artifacts/executables/waw_short/v3

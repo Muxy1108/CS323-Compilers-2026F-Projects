@@ -1,0 +1,3 @@
+Loop info for function 'main0':
+Loop at depth 1 containing: %while.body.0<header><exiting>,%block.inner.46<latch>,%block.body.47
+    Loop at depth 2 containing: %block.inner.46<header><exiting>,%block.body.47<latch>

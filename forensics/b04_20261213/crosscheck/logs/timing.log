@@ -1,0 +1,27 @@
+alias_distinct {'v1': 2614, 'v2': 3713, 'v3': 2744}
+alias_same {'v1': 2481, 'v2': 3716, 'v3': 2589}
+array_alias_version {'v1': 293, 'v2': 307, 'v3': 301}
+cache_blocking {'v1': 3135, 'v2': 2628, 'v3': 2599}
+counted_alias {'v1': 3172, 'v2': 2378, 'v3': 300}
+cross_block_load {'v1': 291, 'v2': 284, 'v3': 288}
+dot_long {'v1': 3519, 'v2': 2195, 'v3': 1448}
+dot_short {'v1': 3718, 'v2': 17075, 'v3': 4195}
+dynamic_alias {'v1': 281, 'v2': 288, 'v3': 278}
+loop_address {'v1': 3461, 'v2': 1372, 'v3': 1374}
+loop_fusion {'v1': 5106, 'v2': 3331, 'v3': 3337}
+matrix187 {'v1': 6678, 'v2': 1742, 'v3': 1711}
+matrix192 {'v1': 9658, 'v2': 1743, 'v3': 1767}
+matrix_update {'v1': 5692, 'v2': 4702, 'v3': 4639}
+nested {'v1': 5569, 'v2': 5065, 'v3': 5133}
+offset_long {'v1': 3156, 'v2': 3804, 'v3': 2981}
+offset_short {'v1': 2602, 'v2': 3416, 'v3': 2431}
+overlap_long {'v1': 6029, 'v2': 13118, 'v3': 6031}
+overlap_short {'v1': 2872, 'v2': 4139, 'v3': 4258}
+raw_long {'v1': 5106, 'v2': 9600, 'v3': 4102}
+raw_short {'v1': 5092, 'v2': 7233, 'v3': 4911}
+stride_dynamic {'v1': 2785, 'v2': 2740, 'v3': 2690}
+vector_long {'v1': 3248, 'v2': 1547, 'v3': 1082}
+vector_short {'v1': 2860, 'v2': 4515, 'v3': 2993}
+war_short {'v1': 4127, 'v2': 5310, 'v3': 3382}
+waw_short {'v1': 6503, 'v2': 5678, 'v3': 3435}
+wrote /tmp/b04-ir-asm-forensics-20261213/artifacts/timing.csv

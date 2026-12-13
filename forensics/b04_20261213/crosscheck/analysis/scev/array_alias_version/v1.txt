@@ -1,0 +1,82 @@
+Printing analysis 'Scalar Evolution Analysis' for function 'spl.fn.transform':
+Classifying expressions for: @spl.fn.transform
+  %v16 = getelementptr [64 x i32], ptr %arg1, i32 0, i32 0
+  -->  %arg1 U: full-set S: full-set
+  %v19 = getelementptr [64 x i32], ptr %arg0, i32 0, i32 0
+  -->  %arg0 U: full-set S: full-set
+  %v22 = getelementptr i32, ptr %v16, i32 %arg2
+  -->  ((4 * (sext i32 %arg2 to i64))<nsw> + %arg1) U: full-set S: full-set
+  %v17 = phi ptr [ %v16, %entry ], [ %v18, %while.body.0 ]
+  -->  {%arg1,+,4}<nw><%while.body.0> U: full-set S: full-set		Exits: ((4 * ((-4 + (4 * (sext i32 %arg2 to i64))<nsw>)<nsw> /u 4))<nuw> + %arg1)		LoopDispositions: { %while.body.0: Computable }
+  %v20 = phi ptr [ %v19, %entry ], [ %v21, %while.body.0 ]
+  -->  {%arg0,+,4}<nw><%while.body.0> U: full-set S: full-set		Exits: ((4 * ((-4 + (4 * (sext i32 %arg2 to i64))<nsw>)<nsw> /u 4))<nuw> + %arg0)		LoopDispositions: { %while.body.0: Computable }
+  %v9 = load i32, ptr %v20, align 4
+  -->  %v9 U: full-set S: full-set		Exits: <<Unknown>>		LoopDispositions: { %while.body.0: Variant }
+  %v10 = mul i32 %v9, 2
+  -->  (2 * %v9) U: [0,-1) S: [-2147483648,2147483647)		Exits: <<Unknown>>		LoopDispositions: { %while.body.0: Variant }
+  %v18 = getelementptr i32, ptr %v17, i32 1
+  -->  {(4 + %arg1),+,4}<nw><%while.body.0> U: full-set S: full-set		Exits: (4 + (4 * ((-4 + (4 * (sext i32 %arg2 to i64))<nsw>)<nsw> /u 4))<nuw> + %arg1)		LoopDispositions: { %while.body.0: Computable }
+  %v21 = getelementptr i32, ptr %v20, i32 1
+  -->  {(4 + %arg0),+,4}<nw><%while.body.0> U: full-set S: full-set		Exits: (4 + (4 * ((-4 + (4 * (sext i32 %arg2 to i64))<nsw>)<nsw> /u 4))<nuw> + %arg0)		LoopDispositions: { %while.body.0: Computable }
+Determining loop execution counts for: @spl.fn.transform
+Loop %while.body.0: backedge-taken count is ((-4 + (4 * (sext i32 %arg2 to i64))<nsw>)<nsw> /u 4)
+Loop %while.body.0: constant max backedge-taken count is i64 2147483646
+Loop %while.body.0: symbolic max backedge-taken count is ((-4 + (4 * (sext i32 %arg2 to i64))<nsw>)<nsw> /u 4)
+Loop %while.body.0: Trip multiple is 1
+Printing analysis 'Scalar Evolution Analysis' for function 'main0':
+Classifying expressions for: @main0
+  %v0 = alloca [64 x i32], align 4
+  -->  %v0 U: [4,-259) S: [-9223372036854775808,9223372036854775805)
+  %v1 = alloca [64 x i32], align 4
+  -->  %v1 U: [4,-259) S: [-9223372036854775808,9223372036854775805)
+  %v3 = call i32 @read()
+  -->  %v3 U: full-set S: full-set
+  %v37 = getelementptr [64 x i32], ptr %v0, i32 0, i32 0
+  -->  %v0 U: [4,-259) S: [-9223372036854775808,9223372036854775805)
+  %v40 = getelementptr [64 x i32], ptr %v1, i32 0, i32 0
+  -->  %v1 U: [4,-259) S: [-9223372036854775808,9223372036854775805)
+  %v43 = getelementptr i32, ptr %v37, i32 64
+  -->  (256 + %v0)<nuw> U: [260,-3) S: [-9223372036854775808,9223372036854775805)
+  %merge0 = phi i32 [ 0, %entry ], [ %v10, %while.body.0 ]
+  -->  {0,+,1}<nuw><nsw><%while.body.0> U: [0,64) S: [0,64)		Exits: 63		LoopDispositions: { %while.body.0: Computable }
+  %v38 = phi ptr [ %v37, %entry ], [ %v39, %while.body.0 ]
+  -->  {%v0,+,4}<nuw><%while.body.0> U: [4,-7) S: [-9223372036854775808,9223372036854775805)		Exits: (252 + %v0)<nuw>		LoopDispositions: { %while.body.0: Computable }
+  %v41 = phi ptr [ %v40, %entry ], [ %v42, %while.body.0 ]
+  -->  {%v1,+,4}<nuw><%while.body.0> U: [4,-7) S: [-9223372036854775808,9223372036854775805)		Exits: (252 + %v1)<nuw>		LoopDispositions: { %while.body.0: Computable }
+  %v10 = add i32 %merge0, 1
+  -->  {1,+,1}<nuw><nsw><%while.body.0> U: [1,65) S: [1,65)		Exits: 64		LoopDispositions: { %while.body.0: Computable }
+  %v39 = getelementptr i32, ptr %v38, i32 1
+  -->  {(4 + %v0)<nuw>,+,4}<nuw><%while.body.0> U: [8,-3) S: [-9223372036854775808,9223372036854775805)		Exits: (256 + %v0)<nuw>		LoopDispositions: { %while.body.0: Computable }
+  %v42 = getelementptr i32, ptr %v41, i32 1
+  -->  {(4 + %v1)<nuw>,+,4}<nuw><%while.body.0> U: [8,-3) S: [-9223372036854775808,9223372036854775805)		Exits: (256 + %v1)<nuw>		LoopDispositions: { %while.body.0: Computable }
+  %v18 = call i32 @spl.fn.transform(ptr %v0, ptr %v1, i32 %v3)
+  -->  %v18 U: full-set S: full-set
+  %v20 = call i32 @spl.fn.transform(ptr %v0, ptr %v0, i32 %v3)
+  -->  %v20 U: full-set S: full-set
+  %v22 = load i32, ptr %v40, align 4
+  -->  %v22 U: full-set S: full-set
+  %v23 = call i32 @write(i32 %v22)
+  -->  %v23 U: full-set S: full-set
+  %v25 = sub i32 %v3, 1
+  -->  (-1 + %v3) U: full-set S: full-set
+  %v26 = getelementptr [64 x i32], ptr %v1, i32 0, i32 %v25
+  -->  ((4 * (sext i32 (-1 + %v3) to i64))<nsw> + %v1) U: [0,-3) S: [-9223372036854775808,9223372036854775805)
+  %v27 = load i32, ptr %v26, align 4
+  -->  %v27 U: full-set S: full-set
+  %v28 = call i32 @write(i32 %v27)
+  -->  %v28 U: full-set S: full-set
+  %v30 = load i32, ptr %v37, align 4
+  -->  %v30 U: full-set S: full-set
+  %v31 = call i32 @write(i32 %v30)
+  -->  %v31 U: full-set S: full-set
+  %v34 = getelementptr [64 x i32], ptr %v0, i32 0, i32 %v25
+  -->  ((4 * (sext i32 (-1 + %v3) to i64))<nsw> + %v0) U: [0,-3) S: [-9223372036854775808,9223372036854775805)
+  %v35 = load i32, ptr %v34, align 4
+  -->  %v35 U: full-set S: full-set
+  %v36 = call i32 @write(i32 %v35)
+  -->  %v36 U: full-set S: full-set
+Determining loop execution counts for: @main0
+Loop %while.body.0: backedge-taken count is i64 63
+Loop %while.body.0: constant max backedge-taken count is i64 63
+Loop %while.body.0: symbolic max backedge-taken count is i64 63
+Loop %while.body.0: Trip multiple is 64

@@ -1,0 +1,378 @@
+Printing analysis 'Scalar Evolution Analysis' for function 'main0':
+Classifying expressions for: @main0
+  %v53 = alloca i32, align 4
+  -->  %v53 U: [4,-7) S: [-9223372036854775808,9223372036854775805)
+  %v54 = alloca i32, align 4
+  -->  %v54 U: [4,-7) S: [-9223372036854775808,9223372036854775805)
+  %v55 = alloca i32, align 4
+  -->  %v55 U: [4,-7) S: [-9223372036854775808,9223372036854775805)
+  %v1 = call i32 @read()
+  -->  %v1 U: full-set S: full-set
+  %merge50 = phi i32 [ 0, %entry ], [ %v24, %while.end.3 ]
+  -->  {0,+,1}<nuw><nsw><%while.body.0> U: [0,2147483647) S: [0,2147483647)		Exits: (-1 + %v1)		LoopDispositions: { %while.body.0: Computable, %while.body.2: Invariant }
+  %v279 = getelementptr [192 x [192 x i32]], ptr @spl.global.left, i32 0, i32 %merge50
+  -->  {@spl.global.left,+,768}<nw><%while.body.0> U: [0,-15) S: [-9223372036854775808,9223372036854775793)		Exits: ((768 * (zext i32 (-1 + %v1) to i64))<nuw><nsw> + @spl.global.left)		LoopDispositions: { %while.body.0: Computable, %while.body.2: Invariant }
+  %v281 = mul i32 %merge50, 10
+  -->  {0,+,10}<%while.body.0> U: [0,-1) S: [-2147483648,2147483647)		Exits: (-10 + (10 * %v1))		LoopDispositions: { %while.body.0: Computable, %while.body.2: Invariant }
+  %merge2 = phi i32 [ 0, %while.body.0 ], [ %v288, %partial.276 ]
+  -->  {0,+,2}<%while.body.2> U: [0,-1) S: [-2147483648,2147483647)		Exits: <<Unknown>>		LoopDispositions: { %while.body.2: Computable, %while.body.0: Variant }
+  %v289 = add i32 %merge2, 1
+  -->  {1,+,2}<%while.body.2> U: full-set S: full-set		Exits: <<Unknown>>		LoopDispositions: { %while.body.2: Computable, %while.body.0: Variant }
+  %v24 = add i32 %merge50, 1
+  -->  {1,+,1}<nuw><nsw><%while.body.0> U: [1,-2147483648) S: [1,-2147483648)		Exits: %v1		LoopDispositions: { %while.body.0: Computable, %while.body.2: Invariant }
+  %merge51 = phi i32 [ 0, %while.end.1 ], [ %v49, %while.end.7 ]
+  -->  {0,+,1}<nuw><nsw><%while.body.4> U: [0,2147483647) S: [0,2147483647)		Exits: (-1 + %v1)		LoopDispositions: { %while.body.4: Computable, %while.body.6: Invariant }
+  %v300 = getelementptr [192 x [192 x i32]], ptr @spl.global.right, i32 0, i32 %merge51
+  -->  {@spl.global.right,+,768}<nw><%while.body.4> U: [0,-15) S: [-9223372036854775808,9223372036854775793)		Exits: ((768 * (zext i32 (-1 + %v1) to i64))<nuw><nsw> + @spl.global.right)		LoopDispositions: { %while.body.4: Computable, %while.body.6: Invariant }
+  %merge9 = phi i32 [ 0, %while.body.4 ], [ %v309, %partial.297 ]
+  -->  {0,+,2}<%while.body.6> U: [0,-1) S: [-2147483648,2147483647)		Exits: <<Unknown>>		LoopDispositions: { %while.body.6: Computable, %while.body.4: Variant }
+  %v310 = add i32 %merge9, 1
+  -->  {1,+,2}<%while.body.6> U: full-set S: full-set		Exits: <<Unknown>>		LoopDispositions: { %while.body.6: Computable, %while.body.4: Variant }
+  %v49 = add i32 %merge51, 1
+  -->  {1,+,1}<nuw><nsw><%while.body.4> U: [1,-2147483648) S: [1,-2147483648)		Exits: %v1		LoopDispositions: { %while.body.4: Computable, %while.body.6: Invariant }
+  %v62 = phi i32 [ 0, %while.end.5 ], [ %v61, %matrix.j.tile.exit.11 ]
+  -->  {0,+,4}<%matrix.i.8> U: [0,-3) S: [-2147483648,2147483645)		Exits: <<Unknown>>		LoopDispositions: { %matrix.i.8: Computable, %matrix.j.tile.10: Invariant, %matrix.vector.j.12: Invariant, %matrix.vector.4x8.k.14: Invariant, %matrix.scalar.j.16: Invariant, %matrix.scalar.k.18: Invariant, %matrix.scalar.k.20: Invariant, %matrix.scalar.k.22: Invariant, %matrix.scalar.k.24: Invariant }
+  %v61 = add i32 %v62, 4
+  -->  {4,+,4}<%matrix.i.8> U: [0,-3) S: [-2147483648,2147483645)		Exits: <<Unknown>>		LoopDispositions: { %matrix.i.8: Computable, %matrix.j.tile.10: Invariant, %matrix.vector.j.12: Invariant, %matrix.vector.4x8.k.14: Invariant, %matrix.scalar.j.16: Invariant, %matrix.scalar.k.18: Invariant, %matrix.scalar.k.20: Invariant, %matrix.scalar.k.22: Invariant, %matrix.scalar.k.24: Invariant }
+  %v65 = select i1 %v64, i32 %v61, i32 %v1
+  -->  ({4,+,4}<%matrix.i.8> smin %v1) U: full-set S: [-2147483648,2147483645)		Exits: <<Unknown>>		LoopDispositions: { %matrix.i.8: Computable, %matrix.j.tile.10: Invariant, %matrix.vector.j.12: Invariant, %matrix.vector.4x8.k.14: Invariant, %matrix.scalar.j.16: Invariant, %matrix.scalar.k.18: Invariant, %matrix.scalar.k.20: Invariant, %matrix.scalar.k.22: Invariant, %matrix.scalar.k.24: Invariant }
+  %v66 = add i32 %v62, 1
+  -->  {1,+,4}<%matrix.i.8> U: full-set S: full-set		Exits: <<Unknown>>		LoopDispositions: { %matrix.i.8: Computable, %matrix.j.tile.10: Invariant, %matrix.vector.j.12: Invariant, %matrix.vector.4x8.k.14: Invariant, %matrix.scalar.j.16: Invariant, %matrix.scalar.k.18: Invariant, %matrix.scalar.k.20: Invariant, %matrix.scalar.k.22: Invariant, %matrix.scalar.k.24: Invariant }
+  %v68 = select i1 %v67, i32 %v66, i32 %v62
+  -->  %v68 U: [0,-2) S: [0,-2)		Exits: <<Unknown>>		LoopDispositions: { %matrix.i.8: Variant, %matrix.j.tile.10: Invariant, %matrix.vector.j.12: Invariant, %matrix.vector.4x8.k.14: Invariant, %matrix.scalar.j.16: Invariant, %matrix.scalar.k.18: Invariant, %matrix.scalar.k.20: Invariant, %matrix.scalar.k.22: Invariant, %matrix.scalar.k.24: Invariant }
+  %v69 = add i32 %v62, 2
+  -->  {2,+,4}<%matrix.i.8> U: [0,-1) S: [-2147483648,2147483647)		Exits: <<Unknown>>		LoopDispositions: { %matrix.i.8: Computable, %matrix.j.tile.10: Invariant, %matrix.vector.j.12: Invariant, %matrix.vector.4x8.k.14: Invariant, %matrix.scalar.j.16: Invariant, %matrix.scalar.k.18: Invariant, %matrix.scalar.k.20: Invariant, %matrix.scalar.k.22: Invariant, %matrix.scalar.k.24: Invariant }
+  %v71 = select i1 %v70, i32 %v69, i32 %v62
+  -->  %v71 U: [0,-1) S: [-2147483648,2147483647)		Exits: <<Unknown>>		LoopDispositions: { %matrix.i.8: Variant, %matrix.j.tile.10: Invariant, %matrix.vector.j.12: Invariant, %matrix.vector.4x8.k.14: Invariant, %matrix.scalar.j.16: Invariant, %matrix.scalar.k.18: Invariant, %matrix.scalar.k.20: Invariant, %matrix.scalar.k.22: Invariant, %matrix.scalar.k.24: Invariant }
+  %v72 = add i32 %v62, 3
+  -->  {3,+,4}<%matrix.i.8> U: full-set S: full-set		Exits: <<Unknown>>		LoopDispositions: { %matrix.i.8: Computable, %matrix.j.tile.10: Invariant, %matrix.vector.j.12: Invariant, %matrix.vector.4x8.k.14: Invariant, %matrix.scalar.j.16: Invariant, %matrix.scalar.k.18: Invariant, %matrix.scalar.k.20: Invariant, %matrix.scalar.k.22: Invariant, %matrix.scalar.k.24: Invariant }
+  %v74 = select i1 %v73, i32 %v72, i32 %v62
+  -->  %v74 U: full-set S: full-set		Exits: <<Unknown>>		LoopDispositions: { %matrix.i.8: Variant, %matrix.j.tile.10: Invariant, %matrix.vector.j.12: Invariant, %matrix.vector.4x8.k.14: Invariant, %matrix.scalar.j.16: Invariant, %matrix.scalar.k.18: Invariant, %matrix.scalar.k.20: Invariant, %matrix.scalar.k.22: Invariant, %matrix.scalar.k.24: Invariant }
+  %v77 = phi i32 [ 0, %matrix.i.8 ], [ %v76, %matrix.scalar.j.exit.17 ]
+  -->  {0,+,32}<%matrix.j.tile.10> U: [0,-31) S: [-2147483648,2147483617)		Exits: <<Unknown>>		LoopDispositions: { %matrix.j.tile.10: Computable, %matrix.i.8: Variant, %matrix.vector.j.12: Invariant, %matrix.vector.4x8.k.14: Invariant, %matrix.scalar.j.16: Invariant, %matrix.scalar.k.18: Invariant, %matrix.scalar.k.20: Invariant, %matrix.scalar.k.22: Invariant, %matrix.scalar.k.24: Invariant }
+  %v76 = add i32 %v77, 32
+  -->  {32,+,32}<%matrix.j.tile.10> U: [0,-31) S: [-2147483648,2147483617)		Exits: <<Unknown>>		LoopDispositions: { %matrix.j.tile.10: Computable, %matrix.i.8: Variant, %matrix.vector.j.12: Invariant, %matrix.vector.4x8.k.14: Invariant, %matrix.scalar.j.16: Invariant, %matrix.scalar.k.18: Invariant, %matrix.scalar.k.20: Invariant, %matrix.scalar.k.22: Invariant, %matrix.scalar.k.24: Invariant }
+  %v80 = select i1 %v79, i32 %v76, i32 %v1
+  -->  ({32,+,32}<%matrix.j.tile.10> smin %v1) U: full-set S: [-2147483648,2147483617)		Exits: <<Unknown>>		LoopDispositions: { %matrix.j.tile.10: Computable, %matrix.i.8: Variant, %matrix.vector.j.12: Invariant, %matrix.vector.4x8.k.14: Invariant, %matrix.scalar.j.16: Invariant, %matrix.scalar.k.18: Invariant, %matrix.scalar.k.20: Invariant, %matrix.scalar.k.22: Invariant, %matrix.scalar.k.24: Invariant }
+  %v81 = sub i32 %v80, %v77
+  -->  ({0,+,-32}<%matrix.j.tile.10> + ({32,+,32}<%matrix.j.tile.10> smin %v1)) U: full-set S: full-set		Exits: <<Unknown>>		LoopDispositions: { %matrix.j.tile.10: Computable, %matrix.i.8: Variant, %matrix.vector.j.12: Invariant, %matrix.vector.4x8.k.14: Invariant, %matrix.scalar.j.16: Invariant, %matrix.scalar.k.18: Invariant, %matrix.scalar.k.20: Invariant, %matrix.scalar.k.22: Invariant, %matrix.scalar.k.24: Invariant }
+  %v82 = srem i32 %v81, 8
+  -->  %v82 U: [-8,8) S: [-8,8)		Exits: <<Unknown>>		LoopDispositions: { %matrix.j.tile.10: Variant, %matrix.i.8: Variant, %matrix.vector.j.12: Invariant, %matrix.vector.4x8.k.14: Invariant, %matrix.scalar.j.16: Invariant, %matrix.scalar.k.18: Invariant, %matrix.scalar.k.20: Invariant, %matrix.scalar.k.22: Invariant, %matrix.scalar.k.24: Invariant }
+  %v83 = sub i32 %v80, %v82
+  -->  ((-1 * %v82)<nsw> + ({32,+,32}<%matrix.j.tile.10> smin %v1)) U: full-set S: [2147483641,2147483625)		Exits: <<Unknown>>		LoopDispositions: { %matrix.j.tile.10: Variant, %matrix.i.8: Variant, %matrix.vector.j.12: Invariant, %matrix.vector.4x8.k.14: Invariant, %matrix.scalar.j.16: Invariant, %matrix.scalar.k.18: Invariant, %matrix.scalar.k.20: Invariant, %matrix.scalar.k.22: Invariant, %matrix.scalar.k.24: Invariant }
+  %v86 = phi i32 [ %v77, %matrix.j.tile.10 ], [ %v85, %matrix.vector.4x8.k.exit.15 ]
+  -->  {{0,+,32}<%matrix.j.tile.10>,+,8}<%matrix.vector.j.12> U: [0,-7) S: [-2147483648,2147483641)		Exits: <<Unknown>>		LoopDispositions: { %matrix.vector.j.12: Computable, %matrix.j.tile.10: Variant, %matrix.i.8: Variant, %matrix.vector.4x8.k.14: Invariant }
+  %v85 = add i32 %v86, 8
+  -->  {{8,+,32}<%matrix.j.tile.10>,+,8}<%matrix.vector.j.12> U: [0,-7) S: [-2147483648,2147483641)		Exits: <<Unknown>>		LoopDispositions: { %matrix.vector.j.12: Computable, %matrix.j.tile.10: Variant, %matrix.i.8: Variant, %matrix.vector.4x8.k.14: Invariant }
+  %v89 = phi i32 [ 0, %matrix.vector.j.12 ], [ %v88, %matrix.vector.4x8.k.14 ]
+  -->  {0,+,1}<nuw><nsw><%matrix.vector.4x8.k.14> U: [0,2147483647) S: [0,2147483647)		Exits: (-1 + %v1)		LoopDispositions: { %matrix.vector.4x8.k.14: Computable, %matrix.vector.j.12: Variant, %matrix.j.tile.10: Variant, %matrix.i.8: Variant }
+  %v99 = getelementptr [192 x [192 x i32]], ptr @spl.global.right, i32 0, i32 %v89
+  -->  {@spl.global.right,+,768}<nw><%matrix.vector.4x8.k.14> U: [0,-15) S: [-9223372036854775808,9223372036854775793)		Exits: ((768 * (zext i32 (-1 + %v1) to i64))<nuw><nsw> + @spl.global.right)		LoopDispositions: { %matrix.vector.4x8.k.14: Computable, %matrix.vector.j.12: Variant, %matrix.j.tile.10: Variant, %matrix.i.8: Variant }
+  %v100 = load i32, ptr %v54, align 4
+  -->  %v100 U: full-set S: full-set		Exits: <<Unknown>>		LoopDispositions: { %matrix.vector.4x8.k.14: Variant, %matrix.vector.j.12: Variant, %matrix.j.tile.10: Variant, %matrix.i.8: Variant }
+  %v101 = getelementptr [192 x i32], ptr %v99, i32 0, i32 %v100
+  -->  ((4 * (sext i32 %v100 to i64))<nsw> + {@spl.global.right,+,768}<nw><%matrix.vector.4x8.k.14>) U: [0,-3) S: [-9223372036854775808,9223372036854775805)		Exits: <<Unknown>>		LoopDispositions: { %matrix.vector.4x8.k.14: Variant, %matrix.vector.j.12: Variant, %matrix.j.tile.10: Variant, %matrix.i.8: Variant }
+  %v104 = getelementptr [192 x [192 x i32]], ptr @spl.global.left, i32 0, i32 %v62
+  -->  ((768 * (sext i32 {0,+,4}<%matrix.i.8> to i64))<nsw> + @spl.global.left) U: [0,-15) S: [-9223372036854775808,9223372036854775793)		Exits: ((768 * (sext i32 {0,+,4}<%matrix.i.8> to i64))<nsw> + @spl.global.left)		LoopDispositions: { %matrix.vector.4x8.k.14: Invariant, %matrix.vector.j.12: Invariant, %matrix.j.tile.10: Invariant, %matrix.i.8: Computable }
+  %v106 = getelementptr [192 x i32], ptr %v104, i32 0, i32 %v89
+  -->  {((768 * (sext i32 {0,+,4}<%matrix.i.8> to i64))<nsw> + @spl.global.left),+,4}<nw><%matrix.vector.4x8.k.14> U: [0,-3) S: [-9223372036854775808,9223372036854775805)		Exits: ((4 * (zext i32 (-1 + %v1) to i64))<nuw><nsw> + (768 * (sext i32 {0,+,4}<%matrix.i.8> to i64))<nsw> + @spl.global.left)		LoopDispositions: { %matrix.vector.4x8.k.14: Computable, %matrix.vector.j.12: Variant, %matrix.j.tile.10: Variant, %matrix.i.8: Variant }
+  %v107 = load i32, ptr %v106, align 4
+  -->  %v107 U: full-set S: full-set		Exits: <<Unknown>>		LoopDispositions: { %matrix.vector.4x8.k.14: Variant, %matrix.vector.j.12: Variant, %matrix.j.tile.10: Variant, %matrix.i.8: Variant }
+  %v112 = getelementptr [192 x [192 x i32]], ptr @spl.global.left, i32 0, i32 %v68
+  -->  ((768 * (sext i32 %v68 to i64))<nsw> + @spl.global.left) U: [0,-15) S: [-9223372036854775808,9223372036854775793)		Exits: ((768 * (sext i32 %v68 to i64))<nsw> + @spl.global.left)		LoopDispositions: { %matrix.vector.4x8.k.14: Invariant, %matrix.vector.j.12: Invariant, %matrix.j.tile.10: Invariant, %matrix.i.8: Variant }
+  %v114 = getelementptr [192 x i32], ptr %v112, i32 0, i32 %v89
+  -->  {((768 * (sext i32 %v68 to i64))<nsw> + @spl.global.left),+,4}<nw><%matrix.vector.4x8.k.14> U: [0,-3) S: [-9223372036854775808,9223372036854775805)		Exits: ((4 * (zext i32 (-1 + %v1) to i64))<nuw><nsw> + (768 * (sext i32 %v68 to i64))<nsw> + @spl.global.left)		LoopDispositions: { %matrix.vector.4x8.k.14: Computable, %matrix.vector.j.12: Variant, %matrix.j.tile.10: Variant, %matrix.i.8: Variant }
+  %v115 = load i32, ptr %v114, align 4
+  -->  %v115 U: full-set S: full-set		Exits: <<Unknown>>		LoopDispositions: { %matrix.vector.4x8.k.14: Variant, %matrix.vector.j.12: Variant, %matrix.j.tile.10: Variant, %matrix.i.8: Variant }
+  %v120 = getelementptr [192 x [192 x i32]], ptr @spl.global.left, i32 0, i32 %v71
+  -->  ((768 * (sext i32 %v71 to i64))<nsw> + @spl.global.left) U: [0,-15) S: [-9223372036854775808,9223372036854775793)		Exits: ((768 * (sext i32 %v71 to i64))<nsw> + @spl.global.left)		LoopDispositions: { %matrix.vector.4x8.k.14: Invariant, %matrix.vector.j.12: Invariant, %matrix.j.tile.10: Invariant, %matrix.i.8: Variant }
+  %v122 = getelementptr [192 x i32], ptr %v120, i32 0, i32 %v89
+  -->  {((768 * (sext i32 %v71 to i64))<nsw> + @spl.global.left),+,4}<nw><%matrix.vector.4x8.k.14> U: [0,-3) S: [-9223372036854775808,9223372036854775805)		Exits: ((4 * (zext i32 (-1 + %v1) to i64))<nuw><nsw> + (768 * (sext i32 %v71 to i64))<nsw> + @spl.global.left)		LoopDispositions: { %matrix.vector.4x8.k.14: Computable, %matrix.vector.j.12: Variant, %matrix.j.tile.10: Variant, %matrix.i.8: Variant }
+  %v123 = load i32, ptr %v122, align 4
+  -->  %v123 U: full-set S: full-set		Exits: <<Unknown>>		LoopDispositions: { %matrix.vector.4x8.k.14: Variant, %matrix.vector.j.12: Variant, %matrix.j.tile.10: Variant, %matrix.i.8: Variant }
+  %v128 = getelementptr [192 x [192 x i32]], ptr @spl.global.left, i32 0, i32 %v74
+  -->  ((768 * (sext i32 %v74 to i64))<nsw> + @spl.global.left) U: [0,-15) S: [-9223372036854775808,9223372036854775793)		Exits: ((768 * (sext i32 %v74 to i64))<nsw> + @spl.global.left)		LoopDispositions: { %matrix.vector.4x8.k.14: Invariant, %matrix.vector.j.12: Invariant, %matrix.j.tile.10: Invariant, %matrix.i.8: Variant }
+  %v130 = getelementptr [192 x i32], ptr %v128, i32 0, i32 %v89
+  -->  {((768 * (sext i32 %v74 to i64))<nsw> + @spl.global.left),+,4}<nw><%matrix.vector.4x8.k.14> U: [0,-3) S: [-9223372036854775808,9223372036854775805)		Exits: ((4 * (zext i32 (-1 + %v1) to i64))<nuw><nsw> + (768 * (sext i32 %v74 to i64))<nsw> + @spl.global.left)		LoopDispositions: { %matrix.vector.4x8.k.14: Computable, %matrix.vector.j.12: Variant, %matrix.j.tile.10: Variant, %matrix.i.8: Variant }
+  %v131 = load i32, ptr %v130, align 4
+  -->  %v131 U: full-set S: full-set		Exits: <<Unknown>>		LoopDispositions: { %matrix.vector.4x8.k.14: Variant, %matrix.vector.j.12: Variant, %matrix.j.tile.10: Variant, %matrix.i.8: Variant }
+  %v88 = add i32 %v89, 1
+  -->  {1,+,1}<nuw><nsw><%matrix.vector.4x8.k.14> U: [1,-2147483648) S: [1,-2147483648)		Exits: %v1		LoopDispositions: { %matrix.vector.4x8.k.14: Computable, %matrix.vector.j.12: Variant, %matrix.j.tile.10: Variant, %matrix.i.8: Variant }
+  %v136 = phi i32 [ 0, %matrix.vector.j.12 ], [ %v88, %matrix.vector.4x8.k.14 ]
+  -->  %v136 U: [0,-2147483648) S: [0,-2147483648)		Exits: <<Unknown>>		LoopDispositions: { %matrix.vector.j.12: Variant, %matrix.j.tile.10: Variant, %matrix.i.8: Variant, %matrix.vector.4x8.k.14: Invariant }
+  %v142 = getelementptr [192 x [192 x i32]], ptr @spl.global.product, i32 0, i32 %v62
+  -->  ((768 * (sext i32 {0,+,4}<%matrix.i.8> to i64))<nsw> + @spl.global.product) U: [0,-15) S: [-9223372036854775808,9223372036854775793)		Exits: ((768 * (sext i32 {0,+,4}<%matrix.i.8> to i64))<nsw> + @spl.global.product)		LoopDispositions: { %matrix.vector.j.12: Invariant, %matrix.j.tile.10: Invariant, %matrix.i.8: Computable, %matrix.vector.4x8.k.14: Invariant }
+  %v143 = load i32, ptr %v54, align 4
+  -->  %v143 U: full-set S: full-set		Exits: <<Unknown>>		LoopDispositions: { %matrix.vector.j.12: Variant, %matrix.j.tile.10: Variant, %matrix.i.8: Variant, %matrix.vector.4x8.k.14: Invariant }
+  %v144 = getelementptr [192 x i32], ptr %v142, i32 0, i32 %v143
+  -->  ((4 * (sext i32 %v143 to i64))<nsw> + (768 * (sext i32 {0,+,4}<%matrix.i.8> to i64))<nsw> + @spl.global.product) U: [0,-3) S: [-9223372036854775808,9223372036854775805)		Exits: <<Unknown>>		LoopDispositions: { %matrix.vector.j.12: Variant, %matrix.j.tile.10: Variant, %matrix.i.8: Variant, %matrix.vector.4x8.k.14: Invariant }
+  %v146 = getelementptr [192 x [192 x i32]], ptr @spl.global.product, i32 0, i32 %v68
+  -->  ((768 * (sext i32 %v68 to i64))<nsw> + @spl.global.product) U: [0,-15) S: [-9223372036854775808,9223372036854775793)		Exits: ((768 * (sext i32 %v68 to i64))<nsw> + @spl.global.product)		LoopDispositions: { %matrix.vector.j.12: Invariant, %matrix.j.tile.10: Invariant, %matrix.i.8: Variant, %matrix.vector.4x8.k.14: Invariant }
+  %v148 = getelementptr [192 x i32], ptr %v146, i32 0, i32 %v143
+  -->  ((4 * (sext i32 %v143 to i64))<nsw> + (768 * (sext i32 %v68 to i64))<nsw> + @spl.global.product) U: [0,-3) S: [-9223372036854775808,9223372036854775805)		Exits: <<Unknown>>		LoopDispositions: { %matrix.vector.j.12: Variant, %matrix.j.tile.10: Variant, %matrix.i.8: Variant, %matrix.vector.4x8.k.14: Invariant }
+  %v150 = getelementptr [192 x [192 x i32]], ptr @spl.global.product, i32 0, i32 %v71
+  -->  ((768 * (sext i32 %v71 to i64))<nsw> + @spl.global.product) U: [0,-15) S: [-9223372036854775808,9223372036854775793)		Exits: ((768 * (sext i32 %v71 to i64))<nsw> + @spl.global.product)		LoopDispositions: { %matrix.vector.j.12: Invariant, %matrix.j.tile.10: Invariant, %matrix.i.8: Variant, %matrix.vector.4x8.k.14: Invariant }
+  %v152 = getelementptr [192 x i32], ptr %v150, i32 0, i32 %v143
+  -->  ((4 * (sext i32 %v143 to i64))<nsw> + (768 * (sext i32 %v71 to i64))<nsw> + @spl.global.product) U: [0,-3) S: [-9223372036854775808,9223372036854775805)		Exits: <<Unknown>>		LoopDispositions: { %matrix.vector.j.12: Variant, %matrix.j.tile.10: Variant, %matrix.i.8: Variant, %matrix.vector.4x8.k.14: Invariant }
+  %v154 = getelementptr [192 x [192 x i32]], ptr @spl.global.product, i32 0, i32 %v74
+  -->  ((768 * (sext i32 %v74 to i64))<nsw> + @spl.global.product) U: [0,-15) S: [-9223372036854775808,9223372036854775793)		Exits: ((768 * (sext i32 %v74 to i64))<nsw> + @spl.global.product)		LoopDispositions: { %matrix.vector.j.12: Invariant, %matrix.j.tile.10: Invariant, %matrix.i.8: Variant, %matrix.vector.4x8.k.14: Invariant }
+  %v156 = getelementptr [192 x i32], ptr %v154, i32 0, i32 %v143
+  -->  ((4 * (sext i32 %v143 to i64))<nsw> + (768 * (sext i32 %v74 to i64))<nsw> + @spl.global.product) U: [0,-3) S: [-9223372036854775808,9223372036854775805)		Exits: <<Unknown>>		LoopDispositions: { %matrix.vector.j.12: Variant, %matrix.j.tile.10: Variant, %matrix.i.8: Variant, %matrix.vector.4x8.k.14: Invariant }
+  %v161 = phi i32 [ %v83, %matrix.vector.j.exit.13 ], [ %v160, %matrix.scalar.k.exit.25 ]
+  -->  {((-1 * %v82)<nsw> + ({32,+,32}<%matrix.j.tile.10> smin %v1)),+,1}<%matrix.scalar.j.16> U: full-set S: full-set		Exits: (-1 + ({32,+,32}<%matrix.j.tile.10> smin %v1))		LoopDispositions: { %matrix.scalar.j.16: Computable, %matrix.j.tile.10: Variant, %matrix.i.8: Variant, %matrix.scalar.k.18: Invariant, %matrix.scalar.k.20: Invariant, %matrix.scalar.k.22: Invariant, %matrix.scalar.k.24: Invariant }
+  %v160 = add i32 %v161, 1
+  -->  {(1 + (-1 * %v82)<nsw> + ({32,+,32}<%matrix.j.tile.10> smin %v1)),+,1}<%matrix.scalar.j.16> U: full-set S: full-set		Exits: ({32,+,32}<%matrix.j.tile.10> smin %v1)		LoopDispositions: { %matrix.scalar.j.16: Computable, %matrix.j.tile.10: Variant, %matrix.i.8: Variant, %matrix.scalar.k.18: Invariant, %matrix.scalar.k.20: Invariant, %matrix.scalar.k.22: Invariant, %matrix.scalar.k.24: Invariant }
+  %v164 = phi i32 [ 0, %matrix.scalar.j.16 ], [ %v163, %matrix.scalar.k.18 ]
+  -->  {0,+,1}<nuw><nsw><%matrix.scalar.k.18> U: [0,2147483647) S: [0,2147483647)		Exits: (-1 + %v1)		LoopDispositions: { %matrix.scalar.k.18: Computable, %matrix.scalar.j.16: Variant, %matrix.j.tile.10: Variant, %matrix.i.8: Variant }
+  %v165 = phi i32 [ 0, %matrix.scalar.j.16 ], [ %v166, %matrix.scalar.k.18 ]
+  -->  %v165 U: full-set S: full-set		Exits: <<Unknown>>		LoopDispositions: { %matrix.scalar.k.18: Variant, %matrix.scalar.j.16: Variant, %matrix.j.tile.10: Variant, %matrix.i.8: Variant }
+  %v167 = load i32, ptr %v53, align 4
+  -->  %v167 U: full-set S: full-set		Exits: <<Unknown>>		LoopDispositions: { %matrix.scalar.k.18: Variant, %matrix.scalar.j.16: Variant, %matrix.j.tile.10: Variant, %matrix.i.8: Variant }
+  %v168 = getelementptr [192 x [192 x i32]], ptr @spl.global.left, i32 0, i32 %v167
+  -->  ((768 * (sext i32 %v167 to i64))<nsw> + @spl.global.left) U: [0,-15) S: [-9223372036854775808,9223372036854775793)		Exits: <<Unknown>>		LoopDispositions: { %matrix.scalar.k.18: Variant, %matrix.scalar.j.16: Variant, %matrix.j.tile.10: Variant, %matrix.i.8: Variant }
+  %v170 = getelementptr [192 x i32], ptr %v168, i32 0, i32 %v164
+  -->  ((768 * (sext i32 %v167 to i64))<nsw> + {@spl.global.left,+,4}<nw><%matrix.scalar.k.18>) U: [0,-3) S: [-9223372036854775808,9223372036854775805)		Exits: <<Unknown>>		LoopDispositions: { %matrix.scalar.k.18: Variant, %matrix.scalar.j.16: Variant, %matrix.j.tile.10: Variant, %matrix.i.8: Variant }
+  %v171 = load i32, ptr %v170, align 4
+  -->  %v171 U: full-set S: full-set		Exits: <<Unknown>>		LoopDispositions: { %matrix.scalar.k.18: Variant, %matrix.scalar.j.16: Variant, %matrix.j.tile.10: Variant, %matrix.i.8: Variant }
+  %v173 = getelementptr [192 x [192 x i32]], ptr @spl.global.right, i32 0, i32 %v164
+  -->  {@spl.global.right,+,768}<nw><%matrix.scalar.k.18> U: [0,-15) S: [-9223372036854775808,9223372036854775793)		Exits: ((768 * (zext i32 (-1 + %v1) to i64))<nuw><nsw> + @spl.global.right)		LoopDispositions: { %matrix.scalar.k.18: Computable, %matrix.scalar.j.16: Variant, %matrix.j.tile.10: Variant, %matrix.i.8: Variant }
+  %v174 = load i32, ptr %v54, align 4
+  -->  %v174 U: full-set S: full-set		Exits: <<Unknown>>		LoopDispositions: { %matrix.scalar.k.18: Variant, %matrix.scalar.j.16: Variant, %matrix.j.tile.10: Variant, %matrix.i.8: Variant }
+  %v175 = getelementptr [192 x i32], ptr %v173, i32 0, i32 %v174
+  -->  ((4 * (sext i32 %v174 to i64))<nsw> + {@spl.global.right,+,768}<nw><%matrix.scalar.k.18>) U: [0,-3) S: [-9223372036854775808,9223372036854775805)		Exits: <<Unknown>>		LoopDispositions: { %matrix.scalar.k.18: Variant, %matrix.scalar.j.16: Variant, %matrix.j.tile.10: Variant, %matrix.i.8: Variant }
+  %v176 = load i32, ptr %v175, align 4
+  -->  %v176 U: full-set S: full-set		Exits: <<Unknown>>		LoopDispositions: { %matrix.scalar.k.18: Variant, %matrix.scalar.j.16: Variant, %matrix.j.tile.10: Variant, %matrix.i.8: Variant }
+  %v177 = mul i32 %v171, %v176
+  -->  (%v176 * %v171) U: full-set S: full-set		Exits: <<Unknown>>		LoopDispositions: { %matrix.scalar.k.18: Variant, %matrix.scalar.j.16: Variant, %matrix.j.tile.10: Variant, %matrix.i.8: Variant }
+  %v166 = add i32 %v165, %v177
+  -->  ((%v176 * %v171) + %v165) U: full-set S: full-set		Exits: <<Unknown>>		LoopDispositions: { %matrix.scalar.k.18: Variant, %matrix.scalar.j.16: Variant, %matrix.j.tile.10: Variant, %matrix.i.8: Variant }
+  %v163 = add i32 %v164, 1
+  -->  {1,+,1}<nuw><nsw><%matrix.scalar.k.18> U: [1,-2147483648) S: [1,-2147483648)		Exits: %v1		LoopDispositions: { %matrix.scalar.k.18: Computable, %matrix.scalar.j.16: Variant, %matrix.j.tile.10: Variant, %matrix.i.8: Variant }
+  %v180 = phi i32 [ 0, %matrix.scalar.j.16 ], [ %v166, %matrix.scalar.k.18 ]
+  -->  %v180 U: full-set S: full-set		Exits: <<Unknown>>		LoopDispositions: { %matrix.scalar.j.16: Variant, %matrix.j.tile.10: Variant, %matrix.i.8: Variant, %matrix.scalar.k.18: Invariant, %matrix.scalar.k.20: Invariant, %matrix.scalar.k.22: Invariant, %matrix.scalar.k.24: Invariant }
+  %v181 = load i32, ptr %v53, align 4
+  -->  %v181 U: full-set S: full-set		Exits: <<Unknown>>		LoopDispositions: { %matrix.scalar.j.16: Variant, %matrix.j.tile.10: Variant, %matrix.i.8: Variant, %matrix.scalar.k.18: Invariant, %matrix.scalar.k.20: Invariant, %matrix.scalar.k.22: Invariant, %matrix.scalar.k.24: Invariant }
+  %v182 = getelementptr [192 x [192 x i32]], ptr @spl.global.product, i32 0, i32 %v181
+  -->  ((768 * (sext i32 %v181 to i64))<nsw> + @spl.global.product) U: [0,-15) S: [-9223372036854775808,9223372036854775793)		Exits: <<Unknown>>		LoopDispositions: { %matrix.scalar.j.16: Variant, %matrix.j.tile.10: Variant, %matrix.i.8: Variant, %matrix.scalar.k.18: Invariant, %matrix.scalar.k.20: Invariant, %matrix.scalar.k.22: Invariant, %matrix.scalar.k.24: Invariant }
+  %v183 = load i32, ptr %v54, align 4
+  -->  %v183 U: full-set S: full-set		Exits: <<Unknown>>		LoopDispositions: { %matrix.scalar.j.16: Variant, %matrix.j.tile.10: Variant, %matrix.i.8: Variant, %matrix.scalar.k.18: Invariant, %matrix.scalar.k.20: Invariant, %matrix.scalar.k.22: Invariant, %matrix.scalar.k.24: Invariant }
+  %v184 = getelementptr [192 x i32], ptr %v182, i32 0, i32 %v183
+  -->  ((4 * (sext i32 %v183 to i64))<nsw> + (768 * (sext i32 %v181 to i64))<nsw> + @spl.global.product) U: [0,-3) S: [-9223372036854775808,9223372036854775805)		Exits: <<Unknown>>		LoopDispositions: { %matrix.scalar.j.16: Variant, %matrix.j.tile.10: Variant, %matrix.i.8: Variant, %matrix.scalar.k.18: Invariant, %matrix.scalar.k.20: Invariant, %matrix.scalar.k.22: Invariant, %matrix.scalar.k.24: Invariant }
+  %v187 = phi i32 [ 0, %matrix.scalar.k.exit.19 ], [ %v186, %matrix.scalar.k.20 ]
+  -->  {0,+,1}<nuw><nsw><%matrix.scalar.k.20> U: [0,2147483647) S: [0,2147483647)		Exits: (-1 + %v1)		LoopDispositions: { %matrix.scalar.k.20: Computable, %matrix.scalar.j.16: Variant, %matrix.j.tile.10: Variant, %matrix.i.8: Variant }
+  %v188 = phi i32 [ 0, %matrix.scalar.k.exit.19 ], [ %v189, %matrix.scalar.k.20 ]
+  -->  %v188 U: full-set S: full-set		Exits: <<Unknown>>		LoopDispositions: { %matrix.scalar.k.20: Variant, %matrix.scalar.j.16: Variant, %matrix.j.tile.10: Variant, %matrix.i.8: Variant }
+  %v190 = load i32, ptr %v53, align 4
+  -->  %v190 U: full-set S: full-set		Exits: <<Unknown>>		LoopDispositions: { %matrix.scalar.k.20: Variant, %matrix.scalar.j.16: Variant, %matrix.j.tile.10: Variant, %matrix.i.8: Variant }
+  %v191 = getelementptr [192 x [192 x i32]], ptr @spl.global.left, i32 0, i32 %v190
+  -->  ((768 * (sext i32 %v190 to i64))<nsw> + @spl.global.left) U: [0,-15) S: [-9223372036854775808,9223372036854775793)		Exits: <<Unknown>>		LoopDispositions: { %matrix.scalar.k.20: Variant, %matrix.scalar.j.16: Variant, %matrix.j.tile.10: Variant, %matrix.i.8: Variant }
+  %v193 = getelementptr [192 x i32], ptr %v191, i32 0, i32 %v187
+  -->  ((768 * (sext i32 %v190 to i64))<nsw> + {@spl.global.left,+,4}<nw><%matrix.scalar.k.20>) U: [0,-3) S: [-9223372036854775808,9223372036854775805)		Exits: <<Unknown>>		LoopDispositions: { %matrix.scalar.k.20: Variant, %matrix.scalar.j.16: Variant, %matrix.j.tile.10: Variant, %matrix.i.8: Variant }
+  %v194 = load i32, ptr %v193, align 4
+  -->  %v194 U: full-set S: full-set		Exits: <<Unknown>>		LoopDispositions: { %matrix.scalar.k.20: Variant, %matrix.scalar.j.16: Variant, %matrix.j.tile.10: Variant, %matrix.i.8: Variant }
+  %v196 = getelementptr [192 x [192 x i32]], ptr @spl.global.right, i32 0, i32 %v187
+  -->  {@spl.global.right,+,768}<nw><%matrix.scalar.k.20> U: [0,-15) S: [-9223372036854775808,9223372036854775793)		Exits: ((768 * (zext i32 (-1 + %v1) to i64))<nuw><nsw> + @spl.global.right)		LoopDispositions: { %matrix.scalar.k.20: Computable, %matrix.scalar.j.16: Variant, %matrix.j.tile.10: Variant, %matrix.i.8: Variant }
+  %v197 = load i32, ptr %v54, align 4
+  -->  %v197 U: full-set S: full-set		Exits: <<Unknown>>		LoopDispositions: { %matrix.scalar.k.20: Variant, %matrix.scalar.j.16: Variant, %matrix.j.tile.10: Variant, %matrix.i.8: Variant }
+  %v198 = getelementptr [192 x i32], ptr %v196, i32 0, i32 %v197
+  -->  ((4 * (sext i32 %v197 to i64))<nsw> + {@spl.global.right,+,768}<nw><%matrix.scalar.k.20>) U: [0,-3) S: [-9223372036854775808,9223372036854775805)		Exits: <<Unknown>>		LoopDispositions: { %matrix.scalar.k.20: Variant, %matrix.scalar.j.16: Variant, %matrix.j.tile.10: Variant, %matrix.i.8: Variant }
+  %v199 = load i32, ptr %v198, align 4
+  -->  %v199 U: full-set S: full-set		Exits: <<Unknown>>		LoopDispositions: { %matrix.scalar.k.20: Variant, %matrix.scalar.j.16: Variant, %matrix.j.tile.10: Variant, %matrix.i.8: Variant }
+  %v200 = mul i32 %v194, %v199
+  -->  (%v199 * %v194) U: full-set S: full-set		Exits: <<Unknown>>		LoopDispositions: { %matrix.scalar.k.20: Variant, %matrix.scalar.j.16: Variant, %matrix.j.tile.10: Variant, %matrix.i.8: Variant }
+  %v189 = add i32 %v188, %v200
+  -->  ((%v199 * %v194) + %v188) U: full-set S: full-set		Exits: <<Unknown>>		LoopDispositions: { %matrix.scalar.k.20: Variant, %matrix.scalar.j.16: Variant, %matrix.j.tile.10: Variant, %matrix.i.8: Variant }
+  %v186 = add i32 %v187, 1
+  -->  {1,+,1}<nuw><nsw><%matrix.scalar.k.20> U: [1,-2147483648) S: [1,-2147483648)		Exits: %v1		LoopDispositions: { %matrix.scalar.k.20: Computable, %matrix.scalar.j.16: Variant, %matrix.j.tile.10: Variant, %matrix.i.8: Variant }
+  %v203 = phi i32 [ 0, %matrix.scalar.k.exit.19 ], [ %v189, %matrix.scalar.k.20 ]
+  -->  %v203 U: full-set S: full-set		Exits: <<Unknown>>		LoopDispositions: { %matrix.scalar.j.16: Variant, %matrix.j.tile.10: Variant, %matrix.i.8: Variant, %matrix.scalar.k.18: Invariant, %matrix.scalar.k.20: Invariant, %matrix.scalar.k.22: Invariant, %matrix.scalar.k.24: Invariant }
+  %v204 = load i32, ptr %v53, align 4
+  -->  %v204 U: full-set S: full-set		Exits: <<Unknown>>		LoopDispositions: { %matrix.scalar.j.16: Variant, %matrix.j.tile.10: Variant, %matrix.i.8: Variant, %matrix.scalar.k.18: Invariant, %matrix.scalar.k.20: Invariant, %matrix.scalar.k.22: Invariant, %matrix.scalar.k.24: Invariant }
+  %v205 = getelementptr [192 x [192 x i32]], ptr @spl.global.product, i32 0, i32 %v204
+  -->  ((768 * (sext i32 %v204 to i64))<nsw> + @spl.global.product) U: [0,-15) S: [-9223372036854775808,9223372036854775793)		Exits: <<Unknown>>		LoopDispositions: { %matrix.scalar.j.16: Variant, %matrix.j.tile.10: Variant, %matrix.i.8: Variant, %matrix.scalar.k.18: Invariant, %matrix.scalar.k.20: Invariant, %matrix.scalar.k.22: Invariant, %matrix.scalar.k.24: Invariant }
+  %v206 = load i32, ptr %v54, align 4
+  -->  %v206 U: full-set S: full-set		Exits: <<Unknown>>		LoopDispositions: { %matrix.scalar.j.16: Variant, %matrix.j.tile.10: Variant, %matrix.i.8: Variant, %matrix.scalar.k.18: Invariant, %matrix.scalar.k.20: Invariant, %matrix.scalar.k.22: Invariant, %matrix.scalar.k.24: Invariant }
+  %v207 = getelementptr [192 x i32], ptr %v205, i32 0, i32 %v206
+  -->  ((4 * (sext i32 %v206 to i64))<nsw> + (768 * (sext i32 %v204 to i64))<nsw> + @spl.global.product) U: [0,-3) S: [-9223372036854775808,9223372036854775805)		Exits: <<Unknown>>		LoopDispositions: { %matrix.scalar.j.16: Variant, %matrix.j.tile.10: Variant, %matrix.i.8: Variant, %matrix.scalar.k.18: Invariant, %matrix.scalar.k.20: Invariant, %matrix.scalar.k.22: Invariant, %matrix.scalar.k.24: Invariant }
+  %v210 = phi i32 [ 0, %matrix.scalar.k.exit.21 ], [ %v209, %matrix.scalar.k.22 ]
+  -->  {0,+,1}<nuw><nsw><%matrix.scalar.k.22> U: [0,2147483647) S: [0,2147483647)		Exits: (-1 + %v1)		LoopDispositions: { %matrix.scalar.k.22: Computable, %matrix.scalar.j.16: Variant, %matrix.j.tile.10: Variant, %matrix.i.8: Variant }
+  %v211 = phi i32 [ 0, %matrix.scalar.k.exit.21 ], [ %v212, %matrix.scalar.k.22 ]
+  -->  %v211 U: full-set S: full-set		Exits: <<Unknown>>		LoopDispositions: { %matrix.scalar.k.22: Variant, %matrix.scalar.j.16: Variant, %matrix.j.tile.10: Variant, %matrix.i.8: Variant }
+  %v213 = load i32, ptr %v53, align 4
+  -->  %v213 U: full-set S: full-set		Exits: <<Unknown>>		LoopDispositions: { %matrix.scalar.k.22: Variant, %matrix.scalar.j.16: Variant, %matrix.j.tile.10: Variant, %matrix.i.8: Variant }
+  %v214 = getelementptr [192 x [192 x i32]], ptr @spl.global.left, i32 0, i32 %v213
+  -->  ((768 * (sext i32 %v213 to i64))<nsw> + @spl.global.left) U: [0,-15) S: [-9223372036854775808,9223372036854775793)		Exits: <<Unknown>>		LoopDispositions: { %matrix.scalar.k.22: Variant, %matrix.scalar.j.16: Variant, %matrix.j.tile.10: Variant, %matrix.i.8: Variant }
+  %v216 = getelementptr [192 x i32], ptr %v214, i32 0, i32 %v210
+  -->  ((768 * (sext i32 %v213 to i64))<nsw> + {@spl.global.left,+,4}<nw><%matrix.scalar.k.22>) U: [0,-3) S: [-9223372036854775808,9223372036854775805)		Exits: <<Unknown>>		LoopDispositions: { %matrix.scalar.k.22: Variant, %matrix.scalar.j.16: Variant, %matrix.j.tile.10: Variant, %matrix.i.8: Variant }
+  %v217 = load i32, ptr %v216, align 4
+  -->  %v217 U: full-set S: full-set		Exits: <<Unknown>>		LoopDispositions: { %matrix.scalar.k.22: Variant, %matrix.scalar.j.16: Variant, %matrix.j.tile.10: Variant, %matrix.i.8: Variant }
+  %v219 = getelementptr [192 x [192 x i32]], ptr @spl.global.right, i32 0, i32 %v210
+  -->  {@spl.global.right,+,768}<nw><%matrix.scalar.k.22> U: [0,-15) S: [-9223372036854775808,9223372036854775793)		Exits: ((768 * (zext i32 (-1 + %v1) to i64))<nuw><nsw> + @spl.global.right)		LoopDispositions: { %matrix.scalar.k.22: Computable, %matrix.scalar.j.16: Variant, %matrix.j.tile.10: Variant, %matrix.i.8: Variant }
+  %v220 = load i32, ptr %v54, align 4
+  -->  %v220 U: full-set S: full-set		Exits: <<Unknown>>		LoopDispositions: { %matrix.scalar.k.22: Variant, %matrix.scalar.j.16: Variant, %matrix.j.tile.10: Variant, %matrix.i.8: Variant }
+  %v221 = getelementptr [192 x i32], ptr %v219, i32 0, i32 %v220
+  -->  ((4 * (sext i32 %v220 to i64))<nsw> + {@spl.global.right,+,768}<nw><%matrix.scalar.k.22>) U: [0,-3) S: [-9223372036854775808,9223372036854775805)		Exits: <<Unknown>>		LoopDispositions: { %matrix.scalar.k.22: Variant, %matrix.scalar.j.16: Variant, %matrix.j.tile.10: Variant, %matrix.i.8: Variant }
+  %v222 = load i32, ptr %v221, align 4
+  -->  %v222 U: full-set S: full-set		Exits: <<Unknown>>		LoopDispositions: { %matrix.scalar.k.22: Variant, %matrix.scalar.j.16: Variant, %matrix.j.tile.10: Variant, %matrix.i.8: Variant }
+  %v223 = mul i32 %v217, %v222
+  -->  (%v222 * %v217) U: full-set S: full-set		Exits: <<Unknown>>		LoopDispositions: { %matrix.scalar.k.22: Variant, %matrix.scalar.j.16: Variant, %matrix.j.tile.10: Variant, %matrix.i.8: Variant }
+  %v212 = add i32 %v211, %v223
+  -->  ((%v222 * %v217) + %v211) U: full-set S: full-set		Exits: <<Unknown>>		LoopDispositions: { %matrix.scalar.k.22: Variant, %matrix.scalar.j.16: Variant, %matrix.j.tile.10: Variant, %matrix.i.8: Variant }
+  %v209 = add i32 %v210, 1
+  -->  {1,+,1}<nuw><nsw><%matrix.scalar.k.22> U: [1,-2147483648) S: [1,-2147483648)		Exits: %v1		LoopDispositions: { %matrix.scalar.k.22: Computable, %matrix.scalar.j.16: Variant, %matrix.j.tile.10: Variant, %matrix.i.8: Variant }
+  %v226 = phi i32 [ 0, %matrix.scalar.k.exit.21 ], [ %v212, %matrix.scalar.k.22 ]
+  -->  %v226 U: full-set S: full-set		Exits: <<Unknown>>		LoopDispositions: { %matrix.scalar.j.16: Variant, %matrix.j.tile.10: Variant, %matrix.i.8: Variant, %matrix.scalar.k.18: Invariant, %matrix.scalar.k.20: Invariant, %matrix.scalar.k.22: Invariant, %matrix.scalar.k.24: Invariant }
+  %v227 = load i32, ptr %v53, align 4
+  -->  %v227 U: full-set S: full-set		Exits: <<Unknown>>		LoopDispositions: { %matrix.scalar.j.16: Variant, %matrix.j.tile.10: Variant, %matrix.i.8: Variant, %matrix.scalar.k.18: Invariant, %matrix.scalar.k.20: Invariant, %matrix.scalar.k.22: Invariant, %matrix.scalar.k.24: Invariant }
+  %v228 = getelementptr [192 x [192 x i32]], ptr @spl.global.product, i32 0, i32 %v227
+  -->  ((768 * (sext i32 %v227 to i64))<nsw> + @spl.global.product) U: [0,-15) S: [-9223372036854775808,9223372036854775793)		Exits: <<Unknown>>		LoopDispositions: { %matrix.scalar.j.16: Variant, %matrix.j.tile.10: Variant, %matrix.i.8: Variant, %matrix.scalar.k.18: Invariant, %matrix.scalar.k.20: Invariant, %matrix.scalar.k.22: Invariant, %matrix.scalar.k.24: Invariant }
+  %v229 = load i32, ptr %v54, align 4
+  -->  %v229 U: full-set S: full-set		Exits: <<Unknown>>		LoopDispositions: { %matrix.scalar.j.16: Variant, %matrix.j.tile.10: Variant, %matrix.i.8: Variant, %matrix.scalar.k.18: Invariant, %matrix.scalar.k.20: Invariant, %matrix.scalar.k.22: Invariant, %matrix.scalar.k.24: Invariant }
+  %v230 = getelementptr [192 x i32], ptr %v228, i32 0, i32 %v229
+  -->  ((4 * (sext i32 %v229 to i64))<nsw> + (768 * (sext i32 %v227 to i64))<nsw> + @spl.global.product) U: [0,-3) S: [-9223372036854775808,9223372036854775805)		Exits: <<Unknown>>		LoopDispositions: { %matrix.scalar.j.16: Variant, %matrix.j.tile.10: Variant, %matrix.i.8: Variant, %matrix.scalar.k.18: Invariant, %matrix.scalar.k.20: Invariant, %matrix.scalar.k.22: Invariant, %matrix.scalar.k.24: Invariant }
+  %v233 = phi i32 [ 0, %matrix.scalar.k.exit.23 ], [ %v232, %matrix.scalar.k.24 ]
+  -->  {0,+,1}<nuw><nsw><%matrix.scalar.k.24> U: [0,2147483647) S: [0,2147483647)		Exits: (-1 + %v1)		LoopDispositions: { %matrix.scalar.k.24: Computable, %matrix.scalar.j.16: Variant, %matrix.j.tile.10: Variant, %matrix.i.8: Variant }
+  %v234 = phi i32 [ 0, %matrix.scalar.k.exit.23 ], [ %v235, %matrix.scalar.k.24 ]
+  -->  %v234 U: full-set S: full-set		Exits: <<Unknown>>		LoopDispositions: { %matrix.scalar.k.24: Variant, %matrix.scalar.j.16: Variant, %matrix.j.tile.10: Variant, %matrix.i.8: Variant }
+  %v236 = load i32, ptr %v53, align 4
+  -->  %v236 U: full-set S: full-set		Exits: <<Unknown>>		LoopDispositions: { %matrix.scalar.k.24: Variant, %matrix.scalar.j.16: Variant, %matrix.j.tile.10: Variant, %matrix.i.8: Variant }
+  %v237 = getelementptr [192 x [192 x i32]], ptr @spl.global.left, i32 0, i32 %v236
+  -->  ((768 * (sext i32 %v236 to i64))<nsw> + @spl.global.left) U: [0,-15) S: [-9223372036854775808,9223372036854775793)		Exits: <<Unknown>>		LoopDispositions: { %matrix.scalar.k.24: Variant, %matrix.scalar.j.16: Variant, %matrix.j.tile.10: Variant, %matrix.i.8: Variant }
+  %v239 = getelementptr [192 x i32], ptr %v237, i32 0, i32 %v233
+  -->  ((768 * (sext i32 %v236 to i64))<nsw> + {@spl.global.left,+,4}<nw><%matrix.scalar.k.24>) U: [0,-3) S: [-9223372036854775808,9223372036854775805)		Exits: <<Unknown>>		LoopDispositions: { %matrix.scalar.k.24: Variant, %matrix.scalar.j.16: Variant, %matrix.j.tile.10: Variant, %matrix.i.8: Variant }
+  %v240 = load i32, ptr %v239, align 4
+  -->  %v240 U: full-set S: full-set		Exits: <<Unknown>>		LoopDispositions: { %matrix.scalar.k.24: Variant, %matrix.scalar.j.16: Variant, %matrix.j.tile.10: Variant, %matrix.i.8: Variant }
+  %v242 = getelementptr [192 x [192 x i32]], ptr @spl.global.right, i32 0, i32 %v233
+  -->  {@spl.global.right,+,768}<nw><%matrix.scalar.k.24> U: [0,-15) S: [-9223372036854775808,9223372036854775793)		Exits: ((768 * (zext i32 (-1 + %v1) to i64))<nuw><nsw> + @spl.global.right)		LoopDispositions: { %matrix.scalar.k.24: Computable, %matrix.scalar.j.16: Variant, %matrix.j.tile.10: Variant, %matrix.i.8: Variant }
+  %v243 = load i32, ptr %v54, align 4
+  -->  %v243 U: full-set S: full-set		Exits: <<Unknown>>		LoopDispositions: { %matrix.scalar.k.24: Variant, %matrix.scalar.j.16: Variant, %matrix.j.tile.10: Variant, %matrix.i.8: Variant }
+  %v244 = getelementptr [192 x i32], ptr %v242, i32 0, i32 %v243
+  -->  ((4 * (sext i32 %v243 to i64))<nsw> + {@spl.global.right,+,768}<nw><%matrix.scalar.k.24>) U: [0,-3) S: [-9223372036854775808,9223372036854775805)		Exits: <<Unknown>>		LoopDispositions: { %matrix.scalar.k.24: Variant, %matrix.scalar.j.16: Variant, %matrix.j.tile.10: Variant, %matrix.i.8: Variant }
+  %v245 = load i32, ptr %v244, align 4
+  -->  %v245 U: full-set S: full-set		Exits: <<Unknown>>		LoopDispositions: { %matrix.scalar.k.24: Variant, %matrix.scalar.j.16: Variant, %matrix.j.tile.10: Variant, %matrix.i.8: Variant }
+  %v246 = mul i32 %v240, %v245
+  -->  (%v245 * %v240) U: full-set S: full-set		Exits: <<Unknown>>		LoopDispositions: { %matrix.scalar.k.24: Variant, %matrix.scalar.j.16: Variant, %matrix.j.tile.10: Variant, %matrix.i.8: Variant }
+  %v235 = add i32 %v234, %v246
+  -->  ((%v245 * %v240) + %v234) U: full-set S: full-set		Exits: <<Unknown>>		LoopDispositions: { %matrix.scalar.k.24: Variant, %matrix.scalar.j.16: Variant, %matrix.j.tile.10: Variant, %matrix.i.8: Variant }
+  %v232 = add i32 %v233, 1
+  -->  {1,+,1}<nuw><nsw><%matrix.scalar.k.24> U: [1,-2147483648) S: [1,-2147483648)		Exits: %v1		LoopDispositions: { %matrix.scalar.k.24: Computable, %matrix.scalar.j.16: Variant, %matrix.j.tile.10: Variant, %matrix.i.8: Variant }
+  %v248 = phi i32 [ 0, %matrix.scalar.k.exit.23 ], [ %v232, %matrix.scalar.k.24 ]
+  -->  %v248 U: [0,-2147483648) S: [0,-2147483648)		Exits: <<Unknown>>		LoopDispositions: { %matrix.scalar.j.16: Variant, %matrix.j.tile.10: Variant, %matrix.i.8: Variant, %matrix.scalar.k.18: Invariant, %matrix.scalar.k.20: Invariant, %matrix.scalar.k.22: Invariant, %matrix.scalar.k.24: Invariant }
+  %v249 = phi i32 [ 0, %matrix.scalar.k.exit.23 ], [ %v235, %matrix.scalar.k.24 ]
+  -->  %v249 U: full-set S: full-set		Exits: <<Unknown>>		LoopDispositions: { %matrix.scalar.j.16: Variant, %matrix.j.tile.10: Variant, %matrix.i.8: Variant, %matrix.scalar.k.18: Invariant, %matrix.scalar.k.20: Invariant, %matrix.scalar.k.22: Invariant, %matrix.scalar.k.24: Invariant }
+  %v250 = load i32, ptr %v53, align 4
+  -->  %v250 U: full-set S: full-set		Exits: <<Unknown>>		LoopDispositions: { %matrix.scalar.j.16: Variant, %matrix.j.tile.10: Variant, %matrix.i.8: Variant, %matrix.scalar.k.18: Invariant, %matrix.scalar.k.20: Invariant, %matrix.scalar.k.22: Invariant, %matrix.scalar.k.24: Invariant }
+  %v251 = getelementptr [192 x [192 x i32]], ptr @spl.global.product, i32 0, i32 %v250
+  -->  ((768 * (sext i32 %v250 to i64))<nsw> + @spl.global.product) U: [0,-15) S: [-9223372036854775808,9223372036854775793)		Exits: <<Unknown>>		LoopDispositions: { %matrix.scalar.j.16: Variant, %matrix.j.tile.10: Variant, %matrix.i.8: Variant, %matrix.scalar.k.18: Invariant, %matrix.scalar.k.20: Invariant, %matrix.scalar.k.22: Invariant, %matrix.scalar.k.24: Invariant }
+  %v252 = load i32, ptr %v54, align 4
+  -->  %v252 U: full-set S: full-set		Exits: <<Unknown>>		LoopDispositions: { %matrix.scalar.j.16: Variant, %matrix.j.tile.10: Variant, %matrix.i.8: Variant, %matrix.scalar.k.18: Invariant, %matrix.scalar.k.20: Invariant, %matrix.scalar.k.22: Invariant, %matrix.scalar.k.24: Invariant }
+  %v253 = getelementptr [192 x i32], ptr %v251, i32 0, i32 %v252
+  -->  ((4 * (sext i32 %v252 to i64))<nsw> + (768 * (sext i32 %v250 to i64))<nsw> + @spl.global.product) U: [0,-3) S: [-9223372036854775808,9223372036854775805)		Exits: <<Unknown>>		LoopDispositions: { %matrix.scalar.j.16: Variant, %matrix.j.tile.10: Variant, %matrix.i.8: Variant, %matrix.scalar.k.18: Invariant, %matrix.scalar.k.20: Invariant, %matrix.scalar.k.22: Invariant, %matrix.scalar.k.24: Invariant }
+  %v255 = phi i32 [ %v83, %matrix.vector.j.exit.13 ], [ %v160, %matrix.scalar.k.exit.25 ]
+  -->  %v255 U: full-set S: full-set		Exits: <<Unknown>>		LoopDispositions: { %matrix.j.tile.10: Variant, %matrix.i.8: Variant, %matrix.vector.j.12: Invariant, %matrix.vector.4x8.k.14: Invariant, %matrix.scalar.j.16: Invariant, %matrix.scalar.k.18: Invariant, %matrix.scalar.k.20: Invariant, %matrix.scalar.k.22: Invariant, %matrix.scalar.k.24: Invariant }
+  %v258 = getelementptr [192 x [192 x i32]], ptr @spl.global.product, i32 0, i32 0
+  -->  @spl.global.product U: [16,-147471) S: [-9223372036854775808,9223372036854775793)
+  %v259 = getelementptr [192 x i32], ptr %v258, i32 0, i32 1
+  -->  (4 + @spl.global.product)<nuw><nsw> U: [20,-147467) S: [-9223372036854775804,9223372036854775797)
+  %v260 = load i32, ptr %v259, align 4
+  -->  %v260 U: full-set S: full-set
+  %v261 = call i32 @write(i32 %v260)
+  -->  %v261 U: full-set S: full-set
+  %v263 = sub i32 %v1, 1
+  -->  (-1 + %v1) U: full-set S: full-set
+  %v264 = getelementptr [192 x [192 x i32]], ptr @spl.global.product, i32 0, i32 %v263
+  -->  ((768 * (sext i32 (-1 + %v1) to i64))<nsw> + @spl.global.product) U: [0,-15) S: [-9223372036854775808,9223372036854775793)
+  %v265 = getelementptr [192 x i32], ptr %v264, i32 0, i32 0
+  -->  ((768 * (sext i32 (-1 + %v1) to i64))<nsw> + @spl.global.product) U: [0,-15) S: [-9223372036854775808,9223372036854775793)
+  %v266 = load i32, ptr %v265, align 4
+  -->  %v266 U: full-set S: full-set
+  %v267 = call i32 @write(i32 %v266)
+  -->  %v267 U: full-set S: full-set
+  %v273 = getelementptr [192 x i32], ptr %v264, i32 0, i32 %v263
+  -->  ((772 * (sext i32 (-1 + %v1) to i64))<nsw> + @spl.global.product) U: [0,-3) S: [-9223372036854775808,9223372036854775805)
+  %v274 = load i32, ptr %v273, align 4
+  -->  %v274 U: full-set S: full-set
+  %v275 = call i32 @write(i32 %v274)
+  -->  %v275 U: full-set S: full-set
+  %v280 = getelementptr [192 x i32], ptr %v279, i32 0, i32 %merge2
+  -->  ((4 * (sext i32 {0,+,2}<%while.body.2> to i64))<nsw> + {@spl.global.left,+,768}<nw><%while.body.0>) U: [0,-7) S: [-9223372036854775808,9223372036854775801)		Exits: <<Unknown>>		LoopDispositions: { %while.body.2: Computable, %while.body.0: Variant }
+  %v282 = add i32 %v281, %merge2
+  -->  {{0,+,10}<%while.body.0>,+,2}<%while.body.2> U: [0,-1) S: [-2147483648,2147483647)		Exits: <<Unknown>>		LoopDispositions: { %while.body.2: Computable, %while.body.0: Variant }
+  %v285 = getelementptr [192 x i32], ptr %v279, i32 0, i32 %v289
+  -->  ((4 * (sext i32 {0,+,2}<%while.body.2> to i64))<nsw> + {(4 + @spl.global.left)<nuw><nsw>,+,768}<nw><%while.body.0>) U: [0,-3) S: [-9223372036854775808,9223372036854775805)		Exits: <<Unknown>>		LoopDispositions: { %while.body.2: Computable, %while.body.0: Variant }
+  %v287 = add i32 %v281, %v289
+  -->  {{1,+,10}<%while.body.0>,+,2}<%while.body.2> U: full-set S: full-set		Exits: <<Unknown>>		LoopDispositions: { %while.body.2: Computable, %while.body.0: Variant }
+  %v288 = add i32 %v289, 1
+  -->  {2,+,2}<%while.body.2> U: [0,-1) S: [-2147483648,2147483647)		Exits: <<Unknown>>		LoopDispositions: { %while.body.2: Computable, %while.body.0: Variant }
+  %v293 = getelementptr [192 x i32], ptr %v279, i32 0, i32 %merge2
+  -->  ((4 * (sext i32 {0,+,2}<%while.body.2> to i64))<nsw> + {@spl.global.left,+,768}<nw><%while.body.0>) U: [0,-7) S: [-9223372036854775808,9223372036854775801)		Exits: <<Unknown>>		LoopDispositions: { %while.body.0: Variant, %while.body.2: Computable }
+  %v295 = add i32 %v281, %merge2
+  -->  {{0,+,10}<%while.body.0>,+,2}<%while.body.2> U: [0,-1) S: [-2147483648,2147483647)		Exits: <<Unknown>>		LoopDispositions: { %while.body.0: Variant, %while.body.2: Computable }
+  %v301 = getelementptr [192 x i32], ptr %v300, i32 0, i32 %merge9
+  -->  ((4 * (sext i32 {0,+,2}<%while.body.6> to i64))<nsw> + {@spl.global.right,+,768}<nw><%while.body.4>) U: [0,-7) S: [-9223372036854775808,9223372036854775801)		Exits: <<Unknown>>		LoopDispositions: { %while.body.6: Computable, %while.body.4: Variant }
+  %v302 = mul i32 %merge9, 2
+  -->  {0,+,4}<%while.body.6> U: [0,-3) S: [-2147483648,2147483645)		Exits: <<Unknown>>		LoopDispositions: { %while.body.6: Computable, %while.body.4: Variant }
+  %v303 = add i32 %merge51, %v302
+  -->  {{0,+,1}<nuw><nsw><%while.body.4>,+,4}<%while.body.6> U: full-set S: full-set		Exits: <<Unknown>>		LoopDispositions: { %while.body.6: Computable, %while.body.4: Variant }
+  %v306 = getelementptr [192 x i32], ptr %v300, i32 0, i32 %v310
+  -->  ((4 * (sext i32 {0,+,2}<%while.body.6> to i64))<nsw> + {(4 + @spl.global.right)<nuw><nsw>,+,768}<nw><%while.body.4>) U: [0,-3) S: [-9223372036854775808,9223372036854775805)		Exits: <<Unknown>>		LoopDispositions: { %while.body.6: Computable, %while.body.4: Variant }
+  %v307 = mul i32 %v310, 2
+  -->  {2,+,4}<%while.body.6> U: [0,-1) S: [-2147483648,2147483647)		Exits: <<Unknown>>		LoopDispositions: { %while.body.6: Computable, %while.body.4: Variant }
+  %v308 = add i32 %merge51, %v307
+  -->  {{2,+,1}<nuw><%while.body.4>,+,4}<%while.body.6> U: full-set S: full-set		Exits: <<Unknown>>		LoopDispositions: { %while.body.6: Computable, %while.body.4: Variant }
+  %v309 = add i32 %v310, 1
+  -->  {2,+,2}<%while.body.6> U: [0,-1) S: [-2147483648,2147483647)		Exits: <<Unknown>>		LoopDispositions: { %while.body.6: Computable, %while.body.4: Variant }
+  %v314 = getelementptr [192 x i32], ptr %v300, i32 0, i32 %merge9
+  -->  ((4 * (sext i32 {0,+,2}<%while.body.6> to i64))<nsw> + {@spl.global.right,+,768}<nw><%while.body.4>) U: [0,-7) S: [-9223372036854775808,9223372036854775801)		Exits: <<Unknown>>		LoopDispositions: { %while.body.4: Variant, %while.body.6: Computable }
+  %v315 = mul i32 %merge9, 2
+  -->  {0,+,4}<%while.body.6> U: [0,-3) S: [-2147483648,2147483645)		Exits: <<Unknown>>		LoopDispositions: { %while.body.4: Variant, %while.body.6: Computable }
+  %v316 = add i32 %merge51, %v315
+  -->  {{0,+,1}<nuw><nsw><%while.body.4>,+,4}<%while.body.6> U: full-set S: full-set		Exits: <<Unknown>>		LoopDispositions: { %while.body.4: Variant, %while.body.6: Computable }
+Determining loop execution counts for: @main0
+Loop %matrix.vector.4x8.k.14: backedge-taken count is (-1 + %v1)
+Loop %matrix.vector.4x8.k.14: constant max backedge-taken count is i32 2147483646
+Loop %matrix.vector.4x8.k.14: symbolic max backedge-taken count is (-1 + %v1)
+Loop %matrix.vector.4x8.k.14: Trip multiple is 1
+Loop %matrix.vector.j.12: Unpredictable backedge-taken count.
+Loop %matrix.vector.j.12: Unpredictable constant max backedge-taken count. 
+Loop %matrix.vector.j.12: Unpredictable symbolic max backedge-taken count. 
+Loop %matrix.scalar.k.18: backedge-taken count is (-1 + %v1)
+Loop %matrix.scalar.k.18: constant max backedge-taken count is i32 2147483646
+Loop %matrix.scalar.k.18: symbolic max backedge-taken count is (-1 + %v1)
+Loop %matrix.scalar.k.18: Trip multiple is 1
+Loop %matrix.scalar.k.20: backedge-taken count is (-1 + %v1)
+Loop %matrix.scalar.k.20: constant max backedge-taken count is i32 2147483646
+Loop %matrix.scalar.k.20: symbolic max backedge-taken count is (-1 + %v1)
+Loop %matrix.scalar.k.20: Trip multiple is 1
+Loop %matrix.scalar.k.22: backedge-taken count is (-1 + %v1)
+Loop %matrix.scalar.k.22: constant max backedge-taken count is i32 2147483646
+Loop %matrix.scalar.k.22: symbolic max backedge-taken count is (-1 + %v1)
+Loop %matrix.scalar.k.22: Trip multiple is 1
+Loop %matrix.scalar.k.24: backedge-taken count is (-1 + %v1)
+Loop %matrix.scalar.k.24: constant max backedge-taken count is i32 2147483646
+Loop %matrix.scalar.k.24: symbolic max backedge-taken count is (-1 + %v1)
+Loop %matrix.scalar.k.24: Trip multiple is 1
+Loop %matrix.scalar.j.16: backedge-taken count is (-1 + %v82)<nsw>
+Loop %matrix.scalar.j.16: constant max backedge-taken count is i32 -32
+Loop %matrix.scalar.j.16: symbolic max backedge-taken count is (-1 + %v82)<nsw>
+Loop %matrix.scalar.j.16: Trip multiple is 1
+Loop %matrix.j.tile.10: Unpredictable backedge-taken count.
+Loop %matrix.j.tile.10: Unpredictable constant max backedge-taken count. 
+Loop %matrix.j.tile.10: Unpredictable symbolic max backedge-taken count. 
+Loop %matrix.i.8: Unpredictable backedge-taken count.
+Loop %matrix.i.8: Unpredictable constant max backedge-taken count. 
+Loop %matrix.i.8: Unpredictable symbolic max backedge-taken count. 
+Loop %while.body.6: Unpredictable backedge-taken count.
+Loop %while.body.6: Unpredictable constant max backedge-taken count. 
+Loop %while.body.6: Unpredictable symbolic max backedge-taken count. 
+Loop %while.body.4: backedge-taken count is (-1 + %v1)
+Loop %while.body.4: constant max backedge-taken count is i32 2147483646
+Loop %while.body.4: symbolic max backedge-taken count is (-1 + %v1)
+Loop %while.body.4: Trip multiple is 1
+Loop %while.body.2: Unpredictable backedge-taken count.
+Loop %while.body.2: Unpredictable constant max backedge-taken count. 
+Loop %while.body.2: Unpredictable symbolic max backedge-taken count. 
+Loop %while.body.0: backedge-taken count is (-1 + %v1)
+Loop %while.body.0: constant max backedge-taken count is i32 2147483646
+Loop %while.body.0: symbolic max backedge-taken count is (-1 + %v1)
+Loop %while.body.0: Trip multiple is 1

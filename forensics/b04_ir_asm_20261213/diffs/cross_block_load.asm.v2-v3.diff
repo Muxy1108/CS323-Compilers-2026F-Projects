@@ -1,0 +1,9 @@
+--- asm/v2-cross_block_load.s
++++ asm/v3-cross_block_load.s
+@@ -1,5 +1,5 @@
+ 	.text
+-	.file	"v2-cross_block_load.spl.ll"
++	.file	"v3-cross_block_load.spl.ll"
+ 	.globl	spl.fn.choose                   # -- Begin function spl.fn.choose
+ 	.p2align	4, 0x90
+ 	.type	spl.fn.choose,@function

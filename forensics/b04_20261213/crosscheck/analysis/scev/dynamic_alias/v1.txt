@@ -1,0 +1,47 @@
+Printing analysis 'Scalar Evolution Analysis' for function 'main0':
+Classifying expressions for: @main0
+  %v1 = call i32 @read()
+  -->  %v1 U: full-set S: full-set
+  %merge0 = phi i32 [ 0, %entry ], [ %v34, %while.body.0 ]
+  -->  {0,+,1}<nuw><nsw><%while.body.0> U: [0,2147483647) S: [0,2147483647)		Exits: (-1 + %v1)		LoopDispositions: { %while.body.0: Computable }
+  %merge1 = phi i32 [ 0, %entry ], [ %v32, %while.body.0 ]
+  -->  {0,+,20,+,2}<%while.body.0> U: [0,-1) S: [-2147483648,2147483647)		Exits: (-20 + (2 * (trunc i33 (((zext i32 (-2 + %v1) to i33) * (zext i32 (-1 + %v1) to i33)) /u 2) to i32)) + (20 * %v1))		LoopDispositions: { %while.body.0: Computable }
+  %v9 = lshr i32 %merge0, 31
+  -->  ({0,+,1}<nuw><nsw><%while.body.0> /u -2147483648) U: [0,1) S: [0,1)		Exits: ((-1 + %v1) /u -2147483648)		LoopDispositions: { %while.body.0: Computable }
+  %v10 = add i32 %merge0, %v9
+  -->  (({0,+,1}<nuw><nsw><%while.body.0> /u -2147483648) + {0,+,1}<nuw><nsw><%while.body.0>) U: [0,2147483647) S: [0,2147483647)		Exits: (-1 + ((-1 + %v1) /u -2147483648) + %v1)		LoopDispositions: { %while.body.0: Computable }
+  %v11 = and i32 %v10, -2
+  -->  (2 * ((({0,+,1}<nuw><nsw><%while.body.0> /u -2147483648) + {0,+,1}<nuw><nsw><%while.body.0>) /u 2))<nuw><nsw> U: [0,2147483647) S: [0,2147483647)		Exits: (2 * ((-1 + ((-1 + %v1) /u -2147483648) + %v1) /u 2))<nuw><nsw>		LoopDispositions: { %while.body.0: Computable }
+  %v12 = sub i32 %merge0, %v11
+  -->  ((-2 * ((({0,+,1}<nuw><nsw><%while.body.0> /u -2147483648) + {0,+,1}<nuw><nsw><%while.body.0>) /u 2))<nsw> + {0,+,1}<nuw><nsw><%while.body.0>) U: full-set S: [-2147483646,2147483647)		Exits: (-1 + (-2 * ((-1 + ((-1 + %v1) /u -2147483648) + %v1) /u 2))<nsw> + %v1)		LoopDispositions: { %while.body.0: Computable }
+  %v14 = getelementptr [2 x i32], ptr @spl.global.data, i32 0, i32 %v12
+  -->  ((4 * (sext i32 ((-2 * ((({0,+,1}<nuw><nsw><%while.body.0> /u -2147483648) + {0,+,1}<nuw><nsw><%while.body.0>) /u 2))<nsw> + {0,+,1}<nuw><nsw><%while.body.0>) to i64))<nsw> + @spl.global.data) U: [0,-3) S: [-9223372036854775808,9223372036854775805)		Exits: ((4 * (sext i32 (-1 + (-2 * ((-1 + ((-1 + %v1) /u -2147483648) + %v1) /u 2))<nsw> + %v1) to i64))<nsw> + @spl.global.data)		LoopDispositions: { %while.body.0: Computable }
+  %v19 = add i32 %merge0, 10
+  -->  {10,+,1}<nuw><%while.body.0> U: [10,-2147483639) S: [10,-2147483639)		Exits: (9 + %v1)		LoopDispositions: { %while.body.0: Computable }
+  %v30 = add i32 %merge1, %v19
+  -->  {10,+,21,+,2}<%while.body.0> U: full-set S: full-set		Exits: (-11 + (2 * (trunc i33 (((zext i32 (-2 + %v1) to i33) * (zext i32 (-1 + %v1) to i33)) /u 2) to i32)) + (21 * %v1))		LoopDispositions: { %while.body.0: Computable }
+  %v32 = add i32 %v30, %v19
+  -->  {20,+,22,+,2}<%while.body.0> U: [0,-1) S: [-2147483648,2147483647)		Exits: (-2 + (2 * (trunc i33 (((zext i32 (-2 + %v1) to i33) * (zext i32 (-1 + %v1) to i33)) /u 2) to i32)) + (22 * %v1))		LoopDispositions: { %while.body.0: Computable }
+  %v34 = add i32 %merge0, 1
+  -->  {1,+,1}<nuw><nsw><%while.body.0> U: [1,-2147483648) S: [1,-2147483648)		Exits: %v1		LoopDispositions: { %while.body.0: Computable }
+  %merge3 = phi i32 [ 0, %entry ], [ %v32, %while.body.0 ]
+  -->  %merge3 U: [0,-1) S: [-2147483648,2147483647)
+  %v39 = call i32 @write(i32 %merge3)
+  -->  %v39 U: full-set S: full-set
+  %v40 = getelementptr [2 x i32], ptr @spl.global.data, i32 0, i32 0
+  -->  @spl.global.data U: [4,-11) S: [-9223372036854775808,9223372036854775805)
+  %v41 = load i32, ptr %v40, align 4
+  -->  %v41 U: full-set S: full-set
+  %v42 = call i32 @write(i32 %v41)
+  -->  %v42 U: full-set S: full-set
+  %v43 = getelementptr [2 x i32], ptr @spl.global.data, i32 0, i32 1
+  -->  (4 + @spl.global.data)<nuw> U: [8,-7) S: [-9223372036854775808,9223372036854775805)
+  %v44 = load i32, ptr %v43, align 4
+  -->  %v44 U: full-set S: full-set
+  %v45 = call i32 @write(i32 %v44)
+  -->  %v45 U: full-set S: full-set
+Determining loop execution counts for: @main0
+Loop %while.body.0: backedge-taken count is (-1 + %v1)
+Loop %while.body.0: constant max backedge-taken count is i32 2147483646
+Loop %while.body.0: symbolic max backedge-taken count is (-1 + %v1)
+Loop %while.body.0: Trip multiple is 1

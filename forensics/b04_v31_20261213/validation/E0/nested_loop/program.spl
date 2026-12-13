@@ -1,0 +1,35 @@
+int data[16][32];
+
+int main0() {
+    int rounds = read();
+    int width = read();
+    int seed = read();
+    int i = 0;
+    while (i < 16) {
+        int j = 0;
+        while (j < 32) {
+            data[i][j] = seed + i + j * 3;
+            j = j + 1;
+        }
+        i = i + 1;
+    }
+
+    int outer = 0;
+    int sum = 0;
+    while (outer < rounds) {
+        int row = outer % 16;
+        int other = (row + 3) % 16;
+        int inner = 0;
+        while (inner < width) {
+            int row3 = data[row][inner];
+            int row7 = data[other][inner];
+            sum = sum + row3 + row7 + row3;
+            inner = inner + 1;
+        }
+        outer = outer + 1;
+    }
+    write(sum);
+    write(data[3][0]);
+    write(data[7][31]);
+    return 0;
+}

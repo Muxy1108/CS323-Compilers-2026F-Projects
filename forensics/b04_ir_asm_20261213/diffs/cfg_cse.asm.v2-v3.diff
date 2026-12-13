@@ -1,0 +1,9 @@
+--- asm/v2-cfg_cse.s
++++ asm/v3-cfg_cse.s
+@@ -1,5 +1,5 @@
+ 	.text
+-	.file	"v2-cfg_cse.spl.ll"
++	.file	"v3-cfg_cse.spl.ll"
+ 	.globl	spl.fn.compute                  # -- Begin function spl.fn.compute
+ 	.p2align	4, 0x90
+ 	.type	spl.fn.compute,@function

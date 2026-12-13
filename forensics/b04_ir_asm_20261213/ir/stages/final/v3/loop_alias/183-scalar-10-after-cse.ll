@@ -1,0 +1,30 @@
+entry:
+  call i32 @read()
+  icmp slt i32 0, %arg0
+  br i1 %v10, label %while.body.0, label %while.end.1
+while.body.0:
+  phi i32 [ %v5, %entry ], [ %v37, %partial.31 ]
+  phi i32 [ 0, %entry ], [ %v39, %partial.31 ]
+  phi i32 [ 0, %entry ], [ %v38, %partial.31 ]
+  add i32 %merge1, 1
+  icmp slt i32 %v40, %arg0
+  br i1 %v41, label %partial.31, label %partial.32
+while.end.1:
+  phi i32 [ %v5, %entry ], [ %v29, %partial.32 ], [ %v43, %partial.33 ]
+  phi i32 [ 0, %entry ], [ %merge0, %partial.32 ], [ %v44, %partial.33 ]
+  add i32 %merge3, %v30
+  ret i32 %v27
+partial.31:
+  add i32 %v29, 1
+  add i32 %merge0, 7
+  add i32 %v34, 1
+  add i32 %v35, 7
+  add i32 %v40, 1
+  br label %while.body.0
+partial.32:
+  icmp slt i32 %merge1, %arg0
+  br i1 %v42, label %partial.33, label %while.end.1
+partial.33:
+  add i32 %v29, 1
+  add i32 %merge0, 7
+  br label %while.end.1

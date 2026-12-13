@@ -1,0 +1,243 @@
+diff --git a/src/main/java/impl/IRGenerator.java b/src/main/java/impl/IRGenerator.java
+index b1be145..cf014cf 100644
+--- a/src/main/java/impl/IRGenerator.java
++++ b/src/main/java/impl/IRGenerator.java
+@@ -115,7 +115,10 @@ public class IRGenerator extends SplcBaseVisitor<Void> {
+         functions.clear();
+         expressionResult = null;
+         visit(tree);
+-        return FunctionInliner.optimize(ir.toString());
++        TraceDump.dump("00-initial-module", ir.toString());
++        String optimized = FunctionInliner.optimize(ir.toString());
++        TraceDump.dump("99-final-module", optimized);
++        return optimized;
+     }
+ 
+     @Override
+diff --git a/src/main/java/impl/LoopUnroller.java b/src/main/java/impl/LoopUnroller.java
+index 471652c..0cf268c 100644
+--- a/src/main/java/impl/LoopUnroller.java
++++ b/src/main/java/impl/LoopUnroller.java
+@@ -27,6 +27,10 @@ final class LoopUnroller {
+             Boolean.parseBoolean(System.getProperty("p6.loop.fusion", "true"));
+     private static final boolean STORE_VECTORIZATION_ENABLED =
+             Boolean.parseBoolean(System.getProperty("p6.vector.store", "true"));
++    private static final boolean REDUCTION_VECTORIZATION_ENABLED =
++            Boolean.parseBoolean(System.getProperty("p6.vector.reduction", "true"));
++    private static final boolean PARTIAL_UNROLL_ENABLED =
++            Boolean.parseBoolean(System.getProperty("p6.loop.partial-unroll", "true"));
+     private static final Pattern LOCAL = Pattern.compile("%(?:v|merge)[0-9]+\\b");
+ 
+     private record Induction(String phi, String update, int initial, long step) {}
+@@ -579,6 +583,7 @@ final class LoopUnroller {
+     private static void vectorizeReductions(
+             Map<String, List<IrInstruction>> blocks, int[] next,
+             Set<String> protectedBlocks, boolean matrixOnly) {
++        if (!REDUCTION_VECTORIZATION_ENABLED) return;
+         for (String header : new ArrayList<>(blocks.keySet())) {
+             if (!blocks.containsKey(header)) continue;
+             boolean protectedHeader = protectedBlocks.contains(header);
+@@ -1287,6 +1292,7 @@ final class LoopUnroller {
+ 
+     private static void partialUnroll(Map<String, List<IrInstruction>> blocks, int[] next,
+                                       Set<String> protectedBlocks) {
++        if (!PARTIAL_UNROLL_ENABLED) return;
+         int remaining = MAX_FUNCTION_GROWTH;
+         for (String header : new ArrayList<>(blocks.keySet())) {
+             if (!blocks.containsKey(header)) continue;
+diff --git a/src/main/java/impl/ScalarOptimizer.java b/src/main/java/impl/ScalarOptimizer.java
+index 7f7546f..92713f3 100644
+--- a/src/main/java/impl/ScalarOptimizer.java
++++ b/src/main/java/impl/ScalarOptimizer.java
+@@ -58,6 +58,7 @@ final class ScalarOptimizer {
+             }
+         }
+         pass.promoteAggregateSlots();
++        pass.trace("01-cfg-input");
+         boolean structuredMatrixLoops = pass.blocks.keySet().stream()
+                 .anyMatch(label -> label.startsWith("matrix."));
+         if (structuredMatrixLoops) {
+@@ -69,7 +70,9 @@ final class ScalarOptimizer {
+                     pass.eliminateCommonExpressions();
+                     LoopUnroller.vectorizeOnly(pass.blocks);
+                 }
+-                return pass.removeDeadDefinitions();
++                String optimized = pass.removeDeadDefinitions();
++                TraceDump.dump("08-final-function", optimized);
++                return optimized;
+             }
+             // Matrix nests are shaped by IRGenerator. Keep their CFG and memory
+             // operations out of recurrence/rotating passes, while the rest of
+@@ -80,6 +83,7 @@ final class ScalarOptimizer {
+             pass.inferLoopIndexRanges();
+             LoopUnroller.unrollAroundMatrix(
+                     pass.blocks, pass.indexRanges, pass.protectedBlocks);
++            pass.trace("02-matrix-unrolled");
+             pass.inferLoopIndexRanges();
+             pass.hoistLoopInvariantExpressions();
+             pass.eliminateOverwrittenStores();
+@@ -88,26 +92,37 @@ final class ScalarOptimizer {
+             pass.forwardLoads();
+             pass.collapseCountedReductions();
+             LoopUnroller.vectorizeMatrix(pass.blocks, pass.protectedBlocks);
+-            return pass.removeDeadDefinitions();
++            pass.trace("03-matrix-vectorized");
++            String optimized = pass.removeDeadDefinitions();
++            TraceDump.dump("08-final-function", optimized);
++            return optimized;
+         }
+         pass.propagate();
+         pass.rewrite();
++        pass.trace("02-scalar-pre-loop");
+         if (pass.rewriteSucceeded) {
+             pass.cleanControlFlow();
+             if (OptimizationOptions.EARLY_COUNTED_REDUCTION) pass.collapseCountedReductions();
+             pass.inferLoopIndexRanges();
+             LoopUnroller.unroll(pass.blocks, pass.indexRanges);
++            pass.trace("03-loop-unrolled");
+             pass.inferLoopIndexRanges();
+             pass.hoistLoopInvariantExpressions();
++            pass.trace("04-loop-licm");
+             pass.eliminateOverwrittenStores();
+             if (OptimizationOptions.VERSION_AFFINE_OFFSETS) pass.versionAffineOffsetLoop();
+             pass.strengthReduceLoopAddresses();
++            pass.trace("05-loop-address");
+             pass.eliminateCommonExpressions();
+             pass.forwardLoads();
+             pass.collapseCountedReductions();
++            pass.trace("06-scalar-post-loop");
+             if (HOIST_LOOP_VERSION_GUARDS) pass.hoistLoopVersionGuard();
++            pass.trace("07-guard-hoist");
+         }
+-        return pass.removeDeadDefinitions();
++        String optimized = pass.removeDeadDefinitions();
++        TraceDump.dump("08-final-function", optimized);
++        return optimized;
+     }
+ 
+     private Fact value(String token) {
+@@ -2173,6 +2188,22 @@ final class ScalarOptimizer {
+                 Matcher.quoteReplacement(replacements.getOrDefault(match.group(), match.group())));
+     }
+ 
++    private void trace(String stage) {
++        if (!TraceDump.enabled()) return;
++        var output = new StringBuilder();
++        blocks.forEach((label, instructions) -> {
++            output.append(label).append(":\n");
++            for (IrInstruction instruction : instructions) {
++                output.append("  ");
++                if (instruction.result != null) {
++                    output.append(instruction.result).append(" = ");
++                }
++                output.append(instruction.rhs).append('\n');
++            }
++        });
++        TraceDump.dump(stage, output.toString());
++    }
++
+     private String removeDeadDefinitions() {
+         var definitions = new HashMap<String, IrInstruction>();
+         var pending = new ArrayDeque<String>();
+diff --git a/target/classes/impl/FunctionInliner.class b/target/classes/impl/FunctionInliner.class
+index 3d181c5..240928d 100644
+Binary files a/target/classes/impl/FunctionInliner.class and b/target/classes/impl/FunctionInliner.class differ
+diff --git a/target/classes/impl/IRGenerator$CountedLoop.class b/target/classes/impl/IRGenerator$CountedLoop.class
+index f47c717..842351b 100644
+Binary files a/target/classes/impl/IRGenerator$CountedLoop.class and b/target/classes/impl/IRGenerator$CountedLoop.class differ
+diff --git a/target/classes/impl/IRGenerator$MatrixAccess.class b/target/classes/impl/IRGenerator$MatrixAccess.class
+index 38cebd5..7100bc8 100644
+Binary files a/target/classes/impl/IRGenerator$MatrixAccess.class and b/target/classes/impl/IRGenerator$MatrixAccess.class differ
+diff --git a/target/classes/impl/IRGenerator.class b/target/classes/impl/IRGenerator.class
+index c55daeb..f4f3858 100644
+Binary files a/target/classes/impl/IRGenerator.class and b/target/classes/impl/IRGenerator.class differ
+diff --git a/target/classes/impl/LoopUnroller$1.class b/target/classes/impl/LoopUnroller$1.class
+index 6b108db..857c88a 100644
+Binary files a/target/classes/impl/LoopUnroller$1.class and b/target/classes/impl/LoopUnroller$1.class differ
+diff --git a/target/classes/impl/LoopUnroller$BlockPlan.class b/target/classes/impl/LoopUnroller$BlockPlan.class
+index 7599c86..a6f451d 100644
+Binary files a/target/classes/impl/LoopUnroller$BlockPlan.class and b/target/classes/impl/LoopUnroller$BlockPlan.class differ
+diff --git a/target/classes/impl/LoopUnroller$CloneResult.class b/target/classes/impl/LoopUnroller$CloneResult.class
+index 5c87a19..c65a2ae 100644
+Binary files a/target/classes/impl/LoopUnroller$CloneResult.class and b/target/classes/impl/LoopUnroller$CloneResult.class differ
+diff --git a/target/classes/impl/LoopUnroller$FusedLoop.class b/target/classes/impl/LoopUnroller$FusedLoop.class
+index 696d1a4..213a6db 100644
+Binary files a/target/classes/impl/LoopUnroller$FusedLoop.class and b/target/classes/impl/LoopUnroller$FusedLoop.class differ
+diff --git a/target/classes/impl/LoopUnroller$Induction.class b/target/classes/impl/LoopUnroller$Induction.class
+index 1f206d1..dd24d5d 100644
+Binary files a/target/classes/impl/LoopUnroller$Induction.class and b/target/classes/impl/LoopUnroller$Induction.class differ
+diff --git a/target/classes/impl/LoopUnroller$PartialPlan.class b/target/classes/impl/LoopUnroller$PartialPlan.class
+index 24cf75c..b5fdac8 100644
+Binary files a/target/classes/impl/LoopUnroller$PartialPlan.class and b/target/classes/impl/LoopUnroller$PartialPlan.class differ
+diff --git a/target/classes/impl/LoopUnroller$Plan.class b/target/classes/impl/LoopUnroller$Plan.class
+index f5a3dac..cabc50c 100644
+Binary files a/target/classes/impl/LoopUnroller$Plan.class and b/target/classes/impl/LoopUnroller$Plan.class differ
+diff --git a/target/classes/impl/LoopUnroller$StoreVectorPlan.class b/target/classes/impl/LoopUnroller$StoreVectorPlan.class
+index 731e975..eb60996 100644
+Binary files a/target/classes/impl/LoopUnroller$StoreVectorPlan.class and b/target/classes/impl/LoopUnroller$StoreVectorPlan.class differ
+diff --git a/target/classes/impl/LoopUnroller$VectorPlan.class b/target/classes/impl/LoopUnroller$VectorPlan.class
+index dcb121b..03a061c 100644
+Binary files a/target/classes/impl/LoopUnroller$VectorPlan.class and b/target/classes/impl/LoopUnroller$VectorPlan.class differ
+diff --git a/target/classes/impl/LoopUnroller.class b/target/classes/impl/LoopUnroller.class
+index 02b63e7..f308a71 100644
+Binary files a/target/classes/impl/LoopUnroller.class and b/target/classes/impl/LoopUnroller.class differ
+diff --git a/target/classes/impl/ScalarOptimizer$1.class b/target/classes/impl/ScalarOptimizer$1.class
+index b84fba5..47077e7 100644
+Binary files a/target/classes/impl/ScalarOptimizer$1.class and b/target/classes/impl/ScalarOptimizer$1.class differ
+diff --git a/target/classes/impl/ScalarOptimizer$1Definition.class b/target/classes/impl/ScalarOptimizer$1Definition.class
+index 9a0c868..124ae8b 100644
+Binary files a/target/classes/impl/ScalarOptimizer$1Definition.class and b/target/classes/impl/ScalarOptimizer$1Definition.class differ
+diff --git a/target/classes/impl/ScalarOptimizer$1Visit.class b/target/classes/impl/ScalarOptimizer$1Visit.class
+index 58b2a14..2ec7098 100644
+Binary files a/target/classes/impl/ScalarOptimizer$1Visit.class and b/target/classes/impl/ScalarOptimizer$1Visit.class differ
+diff --git a/target/classes/impl/ScalarOptimizer$AddressInduction.class b/target/classes/impl/ScalarOptimizer$AddressInduction.class
+index 35c989d..fa24286 100644
+Binary files a/target/classes/impl/ScalarOptimizer$AddressInduction.class and b/target/classes/impl/ScalarOptimizer$AddressInduction.class differ
+diff --git a/target/classes/impl/ScalarOptimizer$AffineIndex.class b/target/classes/impl/ScalarOptimizer$AffineIndex.class
+index 2458d45..d2513ed 100644
+Binary files a/target/classes/impl/ScalarOptimizer$AffineIndex.class and b/target/classes/impl/ScalarOptimizer$AffineIndex.class differ
+diff --git a/target/classes/impl/ScalarOptimizer$AggregateState.class b/target/classes/impl/ScalarOptimizer$AggregateState.class
+index cf64a96..f937d80 100644
+Binary files a/target/classes/impl/ScalarOptimizer$AggregateState.class and b/target/classes/impl/ScalarOptimizer$AggregateState.class differ
+diff --git a/target/classes/impl/ScalarOptimizer$AvailableLoad.class b/target/classes/impl/ScalarOptimizer$AvailableLoad.class
+index a16863d..3625096 100644
+Binary files a/target/classes/impl/ScalarOptimizer$AvailableLoad.class and b/target/classes/impl/ScalarOptimizer$AvailableLoad.class differ
+diff --git a/target/classes/impl/ScalarOptimizer$Definition.class b/target/classes/impl/ScalarOptimizer$Definition.class
+index 5170b27..1025ed2 100644
+Binary files a/target/classes/impl/ScalarOptimizer$Definition.class and b/target/classes/impl/ScalarOptimizer$Definition.class differ
+diff --git a/target/classes/impl/ScalarOptimizer$Edge.class b/target/classes/impl/ScalarOptimizer$Edge.class
+index 5698ec0..b978890 100644
+Binary files a/target/classes/impl/ScalarOptimizer$Edge.class and b/target/classes/impl/ScalarOptimizer$Edge.class differ
+diff --git a/target/classes/impl/ScalarOptimizer$Fact.class b/target/classes/impl/ScalarOptimizer$Fact.class
+index e0d51f0..4c5cb86 100644
+Binary files a/target/classes/impl/ScalarOptimizer$Fact.class and b/target/classes/impl/ScalarOptimizer$Fact.class differ
+diff --git a/target/classes/impl/ScalarOptimizer$IndexRange.class b/target/classes/impl/ScalarOptimizer$IndexRange.class
+index ad40868..0b7a3e7 100644
+Binary files a/target/classes/impl/ScalarOptimizer$IndexRange.class and b/target/classes/impl/ScalarOptimizer$IndexRange.class differ
+diff --git a/target/classes/impl/ScalarOptimizer$IndexStep.class b/target/classes/impl/ScalarOptimizer$IndexStep.class
+index c93b4c7..7c1a1e5 100644
+Binary files a/target/classes/impl/ScalarOptimizer$IndexStep.class and b/target/classes/impl/ScalarOptimizer$IndexStep.class differ
+diff --git a/target/classes/impl/ScalarOptimizer$Induction.class b/target/classes/impl/ScalarOptimizer$Induction.class
+index fd44ecb..03b2e51 100644
+Binary files a/target/classes/impl/ScalarOptimizer$Induction.class and b/target/classes/impl/ScalarOptimizer$Induction.class differ
+diff --git a/target/classes/impl/ScalarOptimizer$LoopInfo.class b/target/classes/impl/ScalarOptimizer$LoopInfo.class
+index 5391ab9..4766ad8 100644
+Binary files a/target/classes/impl/ScalarOptimizer$LoopInfo.class and b/target/classes/impl/ScalarOptimizer$LoopInfo.class differ
+diff --git a/target/classes/impl/ScalarOptimizer$MemoryLocation.class b/target/classes/impl/ScalarOptimizer$MemoryLocation.class
+index b296d58..3697e8f 100644
+Binary files a/target/classes/impl/ScalarOptimizer$MemoryLocation.class and b/target/classes/impl/ScalarOptimizer$MemoryLocation.class differ
+diff --git a/target/classes/impl/ScalarOptimizer$PathResult.class b/target/classes/impl/ScalarOptimizer$PathResult.class
+index 305107a..eba4faf 100644
+Binary files a/target/classes/impl/ScalarOptimizer$PathResult.class and b/target/classes/impl/ScalarOptimizer$PathResult.class differ
+diff --git a/target/classes/impl/ScalarOptimizer$Subobject.class b/target/classes/impl/ScalarOptimizer$Subobject.class
+index 5c7e3fd..ef03e9a 100644
+Binary files a/target/classes/impl/ScalarOptimizer$Subobject.class and b/target/classes/impl/ScalarOptimizer$Subobject.class differ
+diff --git a/target/classes/impl/ScalarOptimizer$SymbolicIndex.class b/target/classes/impl/ScalarOptimizer$SymbolicIndex.class
+index dbbf860..660ace7 100644
+Binary files a/target/classes/impl/ScalarOptimizer$SymbolicIndex.class and b/target/classes/impl/ScalarOptimizer$SymbolicIndex.class differ
+diff --git a/target/classes/impl/ScalarOptimizer.class b/target/classes/impl/ScalarOptimizer.class
+index d3e2722..fc720a9 100644
+Binary files a/target/classes/impl/ScalarOptimizer.class and b/target/classes/impl/ScalarOptimizer.class differ
+diff --git a/target/project.jar b/target/project.jar
+index 4c0e9b7..f653f97 100644
+Binary files a/target/project.jar and b/target/project.jar differ

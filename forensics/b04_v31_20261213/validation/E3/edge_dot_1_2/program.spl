@@ -1,0 +1,26 @@
+int left[4096];
+int right[4096];
+
+int main0() {
+    int rounds = read();
+    int count = read();
+    int i = 0;
+    while (i < 4096) {
+        left[i] = i;
+        right[i] = i;
+        i = i + 1;
+    }
+
+    int round = 0;
+    int total = 0;
+    while (round < rounds) {
+        i = 0;
+        while (i < count) {
+            total = total + left[i] * right[i];
+            i = i + 1;
+        }
+        round = round + 1;
+    }
+    write(total);
+    return 0;
+}

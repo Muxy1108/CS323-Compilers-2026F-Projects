@@ -1,0 +1,27 @@
+int transform(int source[64], int target[64], int count) {
+    int i = 0;
+    while (i < count) {
+        target[i] = source[i] * 2;
+        i = i + 1;
+    }
+    return 0;
+}
+
+int main0() {
+    int left[64];
+    int right[64];
+    int count = read();
+    int i = 0;
+    while (i < 64) {
+        left[i] = i + 1;
+        right[i] = 0;
+        i = i + 1;
+    }
+    transform(left, right, count);
+    transform(left, left, count);
+    write(right[0]);
+    write(right[count - 1]);
+    write(left[0]);
+    write(left[count - 1]);
+    return 0;
+}

@@ -1,0 +1,33 @@
+Printing analysis 'Scalar Evolution Analysis' for function 'main0':
+Classifying expressions for: @main0
+  %v1 = call i32 @read()
+  -->  %v1 U: full-set S: full-set
+  %merge1 = phi i32 [ 0, %entry ], [ %v35, %while.body.0 ]
+  -->  {0,+,1}<nuw><nsw><%while.body.0> U: [0,2147483647) S: [0,2147483647)		Exits: (-1 + %v1)		LoopDispositions: { %while.body.0: Computable }
+  %merge0 = phi i32 [ 0, %entry ], [ %v34, %while.body.0 ]
+  -->  {0,+,0,+,3}<%while.body.0> U: full-set S: full-set		Exits: (3 * (trunc i33 (((zext i32 (-2 + %v1) to i33) * (zext i32 (-1 + %v1) to i33)) /u 2) to i32))		LoopDispositions: { %while.body.0: Computable }
+  %merge4 = phi i32 [ 0, %entry ], [ %v38, %while.body.0 ]
+  -->  {0,+,0,+,5}<%while.body.0> U: full-set S: full-set		Exits: (5 * (trunc i33 (((zext i32 (-2 + %v1) to i33) * (zext i32 (-1 + %v1) to i33)) /u 2) to i32))		LoopDispositions: { %while.body.0: Computable }
+  %v33 = mul i32 %merge1, 3
+  -->  {0,+,3}<%while.body.0> U: full-set S: full-set		Exits: (-3 + (3 * %v1))		LoopDispositions: { %while.body.0: Computable }
+  %v34 = add i32 %merge0, %v33
+  -->  {0,+,3,+,3}<%while.body.0> U: full-set S: full-set		Exits: (-3 + (3 * (trunc i33 (((zext i32 (-2 + %v1) to i33) * (zext i32 (-1 + %v1) to i33)) /u 2) to i32)) + (3 * %v1))		LoopDispositions: { %while.body.0: Computable }
+  %v35 = add i32 %merge1, 1
+  -->  {1,+,1}<nuw><nsw><%while.body.0> U: [1,-2147483648) S: [1,-2147483648)		Exits: %v1		LoopDispositions: { %while.body.0: Computable }
+  %v37 = mul i32 %merge1, 5
+  -->  {0,+,5}<%while.body.0> U: full-set S: full-set		Exits: (-5 + (5 * %v1))		LoopDispositions: { %while.body.0: Computable }
+  %v38 = add i32 %merge4, %v37
+  -->  {0,+,5,+,5}<%while.body.0> U: full-set S: full-set		Exits: (-5 + (5 * (trunc i33 (((zext i32 (-2 + %v1) to i33) * (zext i32 (-1 + %v1) to i33)) /u 2) to i32)) + (5 * %v1))		LoopDispositions: { %while.body.0: Computable }
+  %v40 = phi i32 [ 0, %entry ], [ %v34, %while.body.0 ]
+  -->  %v40 U: full-set S: full-set
+  %merge8 = phi i32 [ 0, %entry ], [ %v38, %while.body.0 ]
+  -->  %merge8 U: full-set S: full-set
+  %v31 = add i32 %v40, %merge8
+  -->  (%merge8 + %v40) U: full-set S: full-set
+  %v32 = call i32 @write(i32 %v31)
+  -->  %v32 U: full-set S: full-set
+Determining loop execution counts for: @main0
+Loop %while.body.0: backedge-taken count is (-1 + %v1)
+Loop %while.body.0: constant max backedge-taken count is i32 2147483646
+Loop %while.body.0: symbolic max backedge-taken count is (-1 + %v1)
+Loop %while.body.0: Trip multiple is 1

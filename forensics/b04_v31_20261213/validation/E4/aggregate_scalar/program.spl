@@ -1,0 +1,41 @@
+struct Pair { int left; int right; };
+
+struct Pair pick(int positive) {
+    struct Pair pair;
+    pair.right = 8;
+    if (positive) {
+        pair.left = 1;
+    } else {
+        pair.left = 2;
+    }
+    return pair;
+}
+
+int main0() {
+    int n = read();
+    int i = 0;
+    int data[2][2];
+    if (n > 0) {
+        data[1][1] = 4;
+    } else {
+        data[1][1] = 7;
+    }
+    while (i < n) {
+        struct Pair local;
+        int scratch[2];
+        if (i % 2) {
+            local.left = i + 2;
+        } else {
+            local.left = i + 1;
+        }
+        local.right = data[1][1];
+        scratch[0] = local.left;
+        scratch[1] = local.right;
+        data[1][1] = scratch[0] + scratch[1];
+        i = i + 1;
+    }
+    struct Pair result = pick(n > 0);
+    write(data[1][1]);
+    write(result.left + result.right);
+    return 0;
+}

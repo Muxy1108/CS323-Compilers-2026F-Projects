@@ -1,0 +1,19 @@
+Printing analysis 'Scalar Evolution Analysis' for function 'main0':
+Classifying expressions for: @main0
+  %v1 = call i32 @read()
+  -->  %v1 U: full-set S: full-set
+  %v2 = getelementptr [4 x [8 x i32]], ptr @spl.global.data, i32 0, i32 2
+  -->  (64 + @spl.global.data)<nuw> U: [80,-79) S: [-9223372036854775808,9223372036854775793)
+  %v3 = getelementptr [8 x i32], ptr %v2, i32 0, i32 3
+  -->  (76 + @spl.global.data)<nuw> U: [92,-67) S: [-9223372036854775808,9223372036854775805)
+  %v21 = sub i32 %v1, 0
+  -->  %v1 U: full-set S: full-set
+  %v22 = mul i32 %v21, 5
+  -->  (5 * %v1) U: full-set S: full-set
+  %v13 = add i32 0, %v22
+  -->  (5 * %v1) U: full-set S: full-set
+  %merge3 = phi i32 [ 0, %entry ], [ %v13, %while.body.0 ]
+  -->  %merge3 U: full-set S: full-set
+  %v20 = call i32 @write(i32 %merge3)
+  -->  %v20 U: full-set S: full-set
+Determining loop execution counts for: @main0

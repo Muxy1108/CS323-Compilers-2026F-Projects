@@ -1,0 +1,56 @@
+entry:
+  call i32 @read()
+  getelementptr [4 x i32], ptr @spl.global.data, i32 0, i32 0
+  store i32 5, ptr %v4
+  icmp slt i32 0, %v1
+  getelementptr [4 x i32], ptr @spl.global.data, i32 0, i32 1
+  br i1 %v7, label %while.body.0, label %while.end.1
+while.body.0:
+  phi i32 [ 0, %entry ], [ %v66, %partial.52 ]
+  phi i32 [ 0, %entry ], [ %v65, %partial.52 ]
+  add i32 %merge0, 1
+  icmp slt i32 %v67, %v1
+  br i1 %v68, label %partial.52, label %partial.53
+while.end.1:
+  phi i32 [ 0, %entry ], [ %merge1, %partial.53 ], [ %v74, %partial.54 ]
+  load i32, ptr %v4
+  getelementptr [4 x i32], ptr @spl.global.data, i32 0, i32 0
+  load i32, ptr %v47
+  getelementptr [4 x i32], ptr @spl.global.data, i32 0, i32 0
+  add i32 %v48, 7
+  store i32 %v50, ptr %v49
+  load i32, ptr %v47
+  call i32 @write(i32 %merge3)
+  call i32 @write(i32 %v35)
+  call i32 @write(i32 %v51)
+  load i32, ptr %v4
+  call i32 @write(i32 %v45)
+  ret i32 0
+partial.52:
+  add i32 %merge0, 2
+  store i32 %v55, ptr %v11
+  add i32 %merge1, 5
+  add i32 %v56, 5
+  add i32 %v57, %v55
+  add i32 %v58, %v55
+  add i32 %merge0, 1
+  add i32 %v60, 2
+  store i32 %v61, ptr %v11
+  add i32 %v59, 5
+  add i32 %v62, 5
+  add i32 %v63, %v61
+  add i32 %v64, %v61
+  add i32 %v60, 1
+  br label %while.body.0
+partial.53:
+  icmp slt i32 %merge0, %v1
+  br i1 %v69, label %partial.54, label %while.end.1
+partial.54:
+  add i32 %merge0, 2
+  store i32 %v70, ptr %v11
+  add i32 %merge1, 5
+  add i32 %v71, 5
+  add i32 %v72, %v70
+  add i32 %v73, %v70
+  add i32 %merge0, 1
+  br label %while.end.1

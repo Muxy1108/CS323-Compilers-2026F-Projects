@@ -1,0 +1,17 @@
+{
+  "cwd": "/tmp/b04-forensics-20261213",
+  "cpu": 0,
+  "rounds": 21,
+  "suite_programs": 32,
+  "suite_inputs": 54,
+  "antlr_jar": "/tmp/antlr.jar",
+  "clang": "Ubuntu clang version 19.1.1 (1ubuntu1~24.04.2)",
+  "opt": "Ubuntu LLVM version 19.1.1",
+  "java": "openjdk version \"21.0.13.1\" 2026-11-17",
+  "worktrees": {
+    "v1": "/tmp/b04-forensics-20261213/worktrees/v1",
+    "v2": "/tmp/b04-forensics-20261213/worktrees/v2",
+    "v3": "/tmp/b04-forensics-20261213/worktrees/v3"
+  },
+  "runtime_sha256": "39ee87faf4d5716528d272d7fd2fa1c971bb30ab458314a4b85655fe877002fd"
+}

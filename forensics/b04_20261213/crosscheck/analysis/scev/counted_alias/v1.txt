@@ -1,0 +1,25 @@
+Printing analysis 'Scalar Evolution Analysis' for function 'main0':
+Classifying expressions for: @main0
+  %v1 = call i32 @read()
+  -->  %v1 U: full-set S: full-set
+  %v2 = getelementptr [4 x [8 x i32]], ptr @spl.global.data, i32 0, i32 2
+  -->  (64 + @spl.global.data)<nuw> U: [80,-79) S: [-9223372036854775808,9223372036854775793)
+  %v3 = getelementptr [8 x i32], ptr %v2, i32 0, i32 3
+  -->  (76 + @spl.global.data)<nuw> U: [92,-67) S: [-9223372036854775808,9223372036854775805)
+  %merge1 = phi i32 [ 0, %entry ], [ %v15, %while.body.0 ]
+  -->  {0,+,1}<nuw><nsw><%while.body.0> U: [0,2147483647) S: [0,2147483647)		Exits: (-1 + %v1)		LoopDispositions: { %while.body.0: Computable }
+  %merge0 = phi i32 [ 0, %entry ], [ %v13, %while.body.0 ]
+  -->  {0,+,5}<%while.body.0> U: full-set S: full-set		Exits: (-5 + (5 * %v1))		LoopDispositions: { %while.body.0: Computable }
+  %v13 = add i32 %merge0, 5
+  -->  {5,+,5}<%while.body.0> U: full-set S: full-set		Exits: (5 * %v1)		LoopDispositions: { %while.body.0: Computable }
+  %v15 = add i32 %merge1, 1
+  -->  {1,+,1}<nuw><nsw><%while.body.0> U: [1,-2147483648) S: [1,-2147483648)		Exits: %v1		LoopDispositions: { %while.body.0: Computable }
+  %merge3 = phi i32 [ 0, %entry ], [ %v13, %while.body.0 ]
+  -->  %merge3 U: full-set S: full-set
+  %v20 = call i32 @write(i32 %merge3)
+  -->  %v20 U: full-set S: full-set
+Determining loop execution counts for: @main0
+Loop %while.body.0: backedge-taken count is (-1 + %v1)
+Loop %while.body.0: constant max backedge-taken count is i32 2147483646
+Loop %while.body.0: symbolic max backedge-taken count is (-1 + %v1)
+Loop %while.body.0: Trip multiple is 1

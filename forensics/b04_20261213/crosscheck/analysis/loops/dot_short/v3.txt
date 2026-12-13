@@ -1,0 +1,7 @@
+Loop info for function 'main0':
+Loop at depth 1 containing: %while.body.2.guard.163<header>,%partial.46.guard.173,%partial.48.guard.185,%simd.tail.53.guard.203,%while.end.5.guard.168<latch><exiting>
+    Loop at depth 2 containing: %partial.46.guard.173<header><latch><exiting>
+    Loop at depth 2 containing: %simd.tail.53.guard.203<header><latch><exiting>
+Loop at depth 1 containing: %while.body.2.guard.214<header>,%simd.short.98.guard.230,%simd.short.107.guard.239,%simd.short.116.guard.248,%simd.short.125.guard.257,%simd.short.134.guard.266,%simd.short.143.guard.275,%while.end.5.guard.219<latch><exiting>
+Loop at depth 1 containing: %while.body.2.guard.283<header><latch><exiting>
+Loop at depth 1 containing: %while.body.0<header><latch><exiting>

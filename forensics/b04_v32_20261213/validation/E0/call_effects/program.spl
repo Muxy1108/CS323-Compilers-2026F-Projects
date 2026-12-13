@@ -1,0 +1,40 @@
+int a[2];
+int b[2];
+
+int score(int x) {
+    if (x > 0) { return x + a[1]; }
+    return a[1];
+}
+
+int update(int source[2], int destination[2], int amount) {
+    if (amount > 0) {
+        destination[0] = source[0] + amount;
+    } else {
+        destination[0] = source[0] - amount;
+    }
+    return destination[0];
+}
+
+int relay(int source[2], int destination[2], int amount) {
+    return update(source, destination, amount);
+}
+
+int main0() {
+    int n = read();
+    int i = 0;
+    int sum = 0;
+    a[0] = 5;
+    while (i < n) {
+        int amount = score(i);
+        relay(a, b, amount);
+        sum = sum + a[0];
+        i = i + 1;
+    }
+    int before = a[0];
+    relay(a, a, 2);
+    write(sum);
+    write(before);
+    write(a[0]);
+    write(b[0]);
+    return 0;
+}

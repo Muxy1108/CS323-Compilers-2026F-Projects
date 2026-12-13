@@ -1,0 +1,92 @@
+--- ir/final/v1-raw.spl.ll
++++ ir/final/v3-raw.spl.ll
+@@ -16,36 +16,34 @@
+   %v1 = call i32 @read()
+   %v3 = call i32 @read()
+   %v75 = getelementptr [12300 x i32], ptr @spl.global.a, i32 0, i32 0
+-  %v78 = getelementptr [4096 x i32], ptr @spl.global.b, i32 0, i32 0
+-  %v81 = getelementptr [4096 x i32], ptr @spl.global.c, i32 0, i32 0
+-  %v84 = getelementptr [4096 x i32], ptr @spl.global.d, i32 0, i32 0
+-  %v87 = getelementptr i32, ptr %v75, i32 4096
++  %v78 = getelementptr i32, ptr %v75, i32 4096
++  %v80 = getelementptr [4096 x i32], ptr @spl.global.b, i32 0, i32 0
++  %v83 = getelementptr [4096 x i32], ptr @spl.global.c, i32 0, i32 0
++  %v86 = getelementptr [4096 x i32], ptr @spl.global.d, i32 0, i32 0
+   br label %while.body.0
+ while.body.0:
+   %merge0 = phi i32 [ 0, %entry ], [ %v23, %while.body.0 ]
+   %v76 = phi ptr [ %v75, %entry ], [ %v77, %while.body.0 ]
+-  %v79 = phi ptr [ %v78, %entry ], [ %v80, %while.body.0 ]
+-  %v82 = phi ptr [ %v81, %entry ], [ %v83, %while.body.0 ]
+-  %v85 = phi ptr [ %v84, %entry ], [ %v86, %while.body.0 ]
++  %v81 = phi ptr [ %v80, %entry ], [ %v82, %while.body.0 ]
++  %v84 = phi ptr [ %v83, %entry ], [ %v85, %while.body.0 ]
++  %v87 = phi ptr [ %v86, %entry ], [ %v88, %while.body.0 ]
+   store i32 %merge0, ptr %v76
+   %v19 = sub i32 %v3, %merge0
+-  store i32 %v19, ptr %v79
++  store i32 %v19, ptr %v81
+   %v23 = add i32 %merge0, 1
+-  store i32 %v23, ptr %v82
++  store i32 %v23, ptr %v84
+   %v28 = add i32 %v3, %merge0
+-  store i32 %v28, ptr %v85
+-  %v77 = getelementptr i32, ptr %v76, i32 1
+-  %v80 = getelementptr i32, ptr %v79, i32 1
+-  %v83 = getelementptr i32, ptr %v82, i32 1
+-  %v86 = getelementptr i32, ptr %v85, i32 1
+-  %v88 = icmp ne ptr %v77, %v87
+-  br i1 %v88, label %while.body.0, label %while.end.1
++  store i32 %v28, ptr %v87
++  %v77 = getelementptr i32, ptr %v76, i64 1
++  %v79 = icmp ne ptr %v77, %v78
++  %v82 = getelementptr i32, ptr %v81, i64 1
++  %v85 = getelementptr i32, ptr %v84, i64 1
++  %v88 = getelementptr i32, ptr %v87, i64 1
++  br i1 %v79, label %while.body.0, label %while.end.1
+ while.end.1:
+   %v35 = icmp slt i32 0, %v1
+   %v38 = icmp slt i32 1, %v3
+   %v89 = getelementptr [12300 x i32], ptr @spl.global.a, i32 0, i32 1
+-  %v101 = sub i32 %v3, 1
+-  %v99 = getelementptr i32, ptr %v89, i32 %v101
+   br i1 %v35, label %while.body.2, label %while.end.3
+ while.body.2:
+   %merge21 = phi i32 [ 0, %while.end.1 ], [ %v58, %while.end.5 ]
+@@ -55,19 +53,16 @@
+   %merge5 = phi i32 [ 1, %while.body.2 ], [ %v53, %while.body.4 ]
+   %merge6 = phi i32 [ %merge23, %while.body.2 ], [ %v51, %while.body.4 ]
+   %v90 = phi ptr [ %v89, %while.body.2 ], [ %v91, %while.body.4 ]
+-  %v94 = phi ptr [ %v75, %while.body.2 ], [ %v95, %while.body.4 ]
+-  %v97 = phi ptr [ %v89, %while.body.2 ], [ %v98, %while.body.4 ]
+-  %v44 = load i32, ptr %v94
++  %v93 = phi ptr [ %v75, %while.body.2 ], [ %v94, %while.body.4 ]
++  %v44 = load i32, ptr %v93
+   %v46 = add i32 %v44, %merge5
+   store i32 %v46, ptr %v90
+-  %v50 = load i32, ptr %v97
+-  %v51 = add i32 %merge6, %v50
++  %v51 = add i32 %merge6, %v46
+   %v53 = add i32 %merge5, 1
+-  %v91 = getelementptr i32, ptr %v90, i32 1
+-  %v95 = getelementptr i32, ptr %v94, i32 1
+-  %v98 = getelementptr i32, ptr %v97, i32 1
+-  %v100 = icmp ne ptr %v91, %v99
+-  br i1 %v100, label %while.body.4, label %while.end.5
++  %v56 = icmp slt i32 %v53, %v3
++  %v91 = getelementptr i32, ptr %v90, i64 1
++  %v94 = getelementptr i32, ptr %v93, i64 1
++  br i1 %v56, label %while.body.4, label %while.end.5
+ while.end.5:
+   %merge25 = phi i32 [ %merge23, %while.body.2 ], [ %v51, %while.body.4 ]
+   %v58 = add i32 %merge21, 1
+@@ -79,7 +74,8 @@
+   %v66 = add i32 %v64, 2
+   %v68 = add i32 %v66, 3
+   %v69 = call i32 @write(i32 %v68)
+-  %v72 = getelementptr [12300 x i32], ptr @spl.global.a, i32 0, i32 %v101
++  %v71 = sub i32 %v3, 1
++  %v72 = getelementptr [12300 x i32], ptr @spl.global.a, i32 0, i32 %v71
+   %v73 = load i32, ptr %v72
+   %v74 = call i32 @write(i32 %v73)
+   ret i32 0
