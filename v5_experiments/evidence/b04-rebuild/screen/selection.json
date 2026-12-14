@@ -1,0 +1,26 @@
+{
+  "stage": "screen",
+  "families": [
+    "affine",
+    "matrix_tiles",
+    "mixed_kernels",
+    "padded",
+    "phase_switch",
+    "recurrence",
+    "repeated_calls",
+    "scoped_rows"
+  ],
+  "rounds": 7,
+  "cpu": 2,
+  "indexes": [
+    0,
+    1,
+    2
+  ],
+  "labels": [
+    "R1",
+    "R2",
+    "R3",
+    "R4"
+  ]
+}

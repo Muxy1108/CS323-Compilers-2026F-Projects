@@ -1,0 +1,76 @@
+    private record Signature(String name, Map<String, String> constants) {}
+
+    // One pass over original callers. A clone retains the generic ABI so
+    // argument evaluation, including side effects, is unchanged.
+    private static void specialize(Map<String, ModuleFunction> functions) {
+        var clones = new LinkedHashMap<Signature, ModuleFunction>();
+        var residual = new LinkedHashMap<String, ModuleFunction>();
+        var counts = new HashMap<String, Integer>();
+        for (var entry : functions.entrySet()) {
+            var caller = entry.getValue();
+            var lines = new ArrayList<String>();
+            var replacements = new HashMap<String, String>();
+            int[] next = {nextValueNumber(caller.body)};
+            int budget = 32;
+            boolean changed = false;
+            for (String line : caller.body.lines().toList()) {
+                var call = CALL.matcher(line);
+                ModuleFunction fn = call.matches() ? functions.get(call.group(3)) : null;
+                if (fn == null || !acyclicLeaf(fn, 64, 20)) {
+                    lines.add(line);
+                    continue;
+                }
+                String name = call.group(3);
+                var args = split(call.group(4));
+                var constants = new HashMap<String, String>();
+                for (int i = 0; i < args.size(); i++) {
+                    String arg = args.get(i).strip();
+                    if (arg.matches("i32 -?[0-9]+")) constants.put("%arg" + i, arg.substring(4));
+                }
+                var key = new Signature(name, Map.copyOf(constants));
+                ModuleFunction specialized = clones.get(key);
+                if (specialized == null && !constants.isEmpty() && clones.size() < 8
+                        && counts.getOrDefault(name, 0) < 2) {
+                    String body = ScalarOptimizer.cleanAfterInlining(replaceLocals(fn.body, constants));
+                    if (body.lines().count() < fn.body.lines().count()
+                            && body.lines().count() <= 24
+                            && body.lines().filter(l -> l.endsWith(":")).count()
+                            < fn.body.lines().filter(l -> l.endsWith(":")).count()) {
+                        String symbol = name + ".spec." + clones.size();
+                        specialized = new ModuleFunction(fn.header.replace(name + "(", symbol + "("), body);
+                        clones.put(key, specialized);
+                        counts.merge(name, 1, Integer::sum);
+                    }
+                }
+                if (specialized == null) {
+                    lines.add(line);
+                    continue;
+                }
+                changed = true;
+                int cost = (int) specialized.body.lines().count();
+                if (cost <= budget && !specialized.body.contains("br ")
+                        && !specialized.body.contains(" = phi ") && !specialized.body.contains("%merge")) {
+                    budget -= cost;
+                    var expansion = inlineCall(call, specialized, next);
+                    lines.addAll(expansion.instructions);
+                    if (call.group(1) != null) replacements.put(call.group(1), expansion.returnedValue);
+                } else {
+                    var header = HEADER.matcher(specialized.header);
+                    if (!header.matches()) throw new IllegalStateException(specialized.header);
+                    String symbol = header.group(2);
+                    residual.put(symbol, specialized);
+                    lines.add(line.replace(name + "(", symbol + "("));
+                }
+            }
+            if (changed) {
+                replacements.replaceAll((key, value) -> {
+                    while (replacements.containsKey(value)) value = replacements.get(value);
+                    return value;
+                });
+                String body = replaceLocals(String.join("\n", lines), replacements);
+                entry.setValue(new ModuleFunction(caller.header, ScalarOptimizer.cleanAfterInlining(body)));
+            }
+        }
+        functions.putAll(residual);
+    }
+

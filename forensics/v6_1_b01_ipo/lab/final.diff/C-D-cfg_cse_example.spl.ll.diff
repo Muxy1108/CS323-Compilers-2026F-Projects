@@ -1,0 +1,25 @@
+--- native/C/cfg_cse_example.spl.ll
++++ native/D/cfg_cse_example.spl.ll
+@@ -45,14 +45,15 @@
+ define i32 @main0() {
+ entry:
+   %v1 = call i32 @read()
+-  %v3 = call i32 @spl.fn.compute(i32 %v1, i32 1)
+-  %v4 = call i32 @write(i32 %v3)
+-  %v6 = call i32 @spl.fn.compute(i32 %v1, i32 0)
+-  %v7 = call i32 @write(i32 %v6)
+-  %v16 = mul i32 %v1, %v1
+-  %v17 = add i32 %v16, 1
++  %v27 = mul i32 %v1, %v1
++  %v29 = call i32 @write(i32 1)
++  %v31 = add i32 %v27, %v27
++  %v4 = call i32 @write(i32 %v31)
++  %v36 = call i32 @write(i32 0)
++  %v7 = call i32 @write(i32 %v31)
++  %v17 = add i32 %v27, 1
+   %v10 = call i32 @write(i32 %v17)
+-  %v25 = add i32 %v16, 2
++  %v25 = add i32 %v27, 2
+   %v13 = call i32 @write(i32 %v25)
+   ret i32 0
+ 

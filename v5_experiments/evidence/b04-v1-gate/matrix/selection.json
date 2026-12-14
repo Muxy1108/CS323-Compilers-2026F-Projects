@@ -1,0 +1,29 @@
+{
+  "stage": "qualify",
+  "families": [
+    "matrix_tiles"
+  ],
+  "rounds": 31,
+  "cpu": 2,
+  "indexes": [
+    6,
+    7,
+    8
+  ],
+  "labels": [
+    "R1",
+    "A",
+    "B",
+    "C",
+    "ABC",
+    "Ecount",
+    "Epower",
+    "ABCE"
+  ],
+  "sizes": [
+    4,
+    5,
+    7
+  ],
+  "input_width": null
+}

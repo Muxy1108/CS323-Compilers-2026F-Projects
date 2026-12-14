@@ -1,0 +1,40 @@
+struct Pair {
+    int left;
+    int right;
+};
+
+struct Inner {
+    int value;
+};
+
+struct Outer {
+    struct Inner inner;
+    int tail;
+};
+
+int calls;
+
+struct Pair makePair(int x) {
+    calls = calls + 1;
+    struct Pair result;
+    result.left = x + 1;
+    result.right = x * x;
+    return result;
+}
+
+struct Outer makeOuter(int x) {
+    calls = calls + 1;
+    struct Outer result;
+    result.inner.value = x - 1;
+    result.tail = x + 2;
+    return result;
+}
+
+int main0() {
+    int x = read();
+    write(makePair(x).left);
+    write(makePair(x).right);
+    write(makeOuter(x).inner.value + makeOuter(x).tail);
+    write(calls);
+    return 0;
+}

@@ -1,0 +1,16 @@
+int a[64];
+
+int main0() {
+    int n = read();
+    int i = 0;
+    int sum = 0;
+    while (i < n) {
+        int k = i % 64;
+        a[k] = i * 3 + 1;
+        sum = sum + a[k] + a[k];
+        i = i + 1;
+    }
+    write(sum);
+    write(a[(n - 1) % 64]);
+    return 0;
+}

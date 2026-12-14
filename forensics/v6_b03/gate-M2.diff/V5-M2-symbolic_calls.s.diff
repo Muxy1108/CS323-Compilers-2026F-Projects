@@ -1,0 +1,33 @@
+--- native/V5/symbolic_calls.s
++++ native/M2/symbolic_calls.s
+@@ -114,20 +114,19 @@
+                                         #   in Loop: Header=BB2_1 Depth=1
+ 	movl	-16(%rsp), %edx                 # 4-byte Reload
+ 	movq	-40(%rsp), %rcx                 # 8-byte Reload
+-	movq	-24(%rsp), %rsi                 # 8-byte Reload
+-	movl	-44(%rsp), %edi                 # 4-byte Reload
+ 	movl	-48(%rsp), %eax                 # 4-byte Reload
+-	movq	-32(%rsp), %r8                  # 8-byte Reload
+-	movl	(%rcx), %r9d
+-	movslq	%edi, %r10
+-	addl	(%r8,%r10,4), %r9d
+-	movslq	%edi, %r8
+-	movl	%r9d, (%rsi,%r8,4)
++	movq	-24(%rsp), %rdi                 # 8-byte Reload
++	movl	-44(%rsp), %r8d                 # 4-byte Reload
++	movq	-32(%rsp), %r9                  # 8-byte Reload
++	movl	(%rcx), %esi
++	movslq	%r8d, %r10
++	addl	(%r9,%r10,4), %esi
++	movslq	%r8d, %r8
++	movl	%esi, (%rdi,%r8,4)
+ 	addl	(%rcx), %eax
+-	movslq	%edi, %rdi
+-	addl	(%rsi,%rdi,4), %eax
++	addl	%esi, %eax
+ 	movl	%eax, (%rcx)
+-	addl	(%rcx), %eax
++	addl	%eax, %eax
+ 	movl	-4(%rsp), %ecx
+ 	addl	$1, %ecx
+ 	movl	%ecx, -4(%rsp)

@@ -1,0 +1,21 @@
+--- native/V5/records_stride_call.s
++++ native/M2/records_stride_call.s
+@@ -142,13 +142,11 @@
+ 	movslq	%ecx, %rdi
+ 	imulq	$12, %rdi, %rdi
+ 	addq	%rdi, %rsi
+-	movl	8(%rsi), %r8d
+-	movq	spl.global.state@GOTPCREL(%rip), %rsi
+-	movslq	%ecx, %rdi
+-	movl	%r8d, (%rsi,%rdi,4)
+-	movq	spl.global.state@GOTPCREL(%rip), %rsi
+-	movslq	%ecx, %rdi
+-	addl	(%rsi,%rdi,4), %eax
++	movl	8(%rsi), %esi
++	movq	spl.global.state@GOTPCREL(%rip), %rdi
++	movslq	%ecx, %r8
++	movl	%esi, (%rdi,%r8,4)
++	addl	%esi, %eax
+ 	subl	%edx, %ecx
+ 	movl	%ecx, 52(%rsp)
+ 	cmpl	$0, %ecx

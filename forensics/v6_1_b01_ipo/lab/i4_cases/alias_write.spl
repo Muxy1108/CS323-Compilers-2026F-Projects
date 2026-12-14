@@ -1,0 +1,20 @@
+int g;
+
+int bump(int n) {
+    int i = 0;
+    while (i < n) {
+        g = g + 1;
+        i = i + 1;
+    }
+    return g;
+}
+
+int main0() {
+    int n = read();
+    g = 5;
+    int x = bump(n);
+    int y = g;
+    write(x);
+    write(y);
+    return 0;
+}

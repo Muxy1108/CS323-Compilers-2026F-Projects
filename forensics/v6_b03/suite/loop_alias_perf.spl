@@ -1,0 +1,14 @@
+int data[4][8];
+
+int main0() {
+    int count = read();
+    data[2][3] = 5;
+    int i = 0;
+    int sum = 0;
+    while (i < count) {
+        sum = sum + data[2][3];
+        i = i + 1;
+    }
+    write(sum);
+    return 0;
+}

@@ -1,0 +1,22 @@
+struct Pair { int x; int y[2]; };
+
+int modify(int a[2],int n) {
+    if (n > 0) { a[0] = a[1] + n; }
+    return a[0];
+}
+
+int main0() {
+    int n = read();
+    struct Pair v;
+    v.x = 10;
+    v.y[0] = 20;
+    v.y[1] = 30;
+    struct Pair w = v;
+    v.y[n] = v.x;
+    write(modify(v.y,n));
+    write(v.y[0]);
+    write(w.y[0]);
+    write(w.y[1]);
+    write(v.x);
+    return 0;
+}

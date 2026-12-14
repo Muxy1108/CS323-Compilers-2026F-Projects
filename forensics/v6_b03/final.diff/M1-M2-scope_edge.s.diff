@@ -1,0 +1,80 @@
+--- native/M1/scope_edge.s
++++ native/M2/scope_edge.s
+@@ -53,20 +53,15 @@
+ 	imull	$31, %esi, %edi
+ 	movl	%eax, %esi
+ 	subl	%edi, %esi
+-	movslq	%esi, %r8
+-	shlq	$2, %r8
+-	movq	%rdx, %rdi
+-	addq	%r8, %rdi
+-	movq	%rdi, -24(%rbp)                 # 8-byte Spill
+ 	movl	%eax, %edi
+ 	addl	-8(%rbp), %edi
++	movl	%edi, -20(%rbp)                 # 4-byte Spill
+ 	movslq	%esi, %rsi
+ 	movl	%edi, (%rdx,%rsi,4)
+ 	cmpl	%ecx, %eax
+ 	jne	.LBB0_4
+ # %bb.3:                                # %if.then.5
+-	movq	-24(%rbp), %rax                 # 8-byte Reload
+-	movl	(%rax), %edi
++	movl	-20(%rbp), %edi                 # 4-byte Reload
+ 	callq	write@PLT
+ 	xorl	%eax, %eax
+ 	movq	%rbp, %rsp
+@@ -77,35 +72,31 @@
+                                         #   in Loop: Header=BB0_1 Depth=1
+ 	.cfi_def_cfa %rbp, 16
+ 	movq	-32(%rbp), %rax                 # 8-byte Reload
+-	movq	-24(%rbp), %rcx                 # 8-byte Reload
+-	movl	(%rcx), %ecx
++	movl	-20(%rbp), %ecx                 # 4-byte Reload
+ 	movl	%ecx, -8(%rbp)
+ 	movq	%rax, %rsp
+ 	jmp	.LBB0_6
+ .LBB0_5:                                # %if.else.4
+                                         #   in Loop: Header=BB0_1 Depth=1
+ 	movq	%rsp, %rax
+-	movq	%rsp, %rcx
+-	addq	$-524288, %rcx                  # imm = 0xFFF80000
+-	movq	%rcx, %rsp
+-	movl	-4(%rbp), %esi
+-	movslq	%esi, %rdx
+-	imulq	$1296593901, %rdx, %rdx         # imm = 0x4D4873ED
+-	sarq	$36, %rdx
+-                                        # kill: def $edx killed $edx killed $rdx
+-	movl	%esi, %edi
+-	sarl	$31, %edi
+-	subl	%edi, %edx
+-	imull	$53, %edx, %edi
+-	movl	%esi, %edx
+-	subl	%edi, %edx
+-	movl	-8(%rbp), %edi
+-	subl	%esi, %edi
+-	movslq	%edx, %rsi
+-	movl	%edi, (%rcx,%rsi,4)
+-	movslq	%edx, %rsi
+-	movl	(%rcx,%rsi,4), %ecx
+-	movslq	%edx, %rdx
++	movq	%rsp, %rdx
++	addq	$-524288, %rdx                  # imm = 0xFFF80000
++	movq	%rdx, %rsp
++	movl	-4(%rbp), %edi
++	movslq	%edi, %rcx
++	imulq	$1296593901, %rcx, %rcx         # imm = 0x4D4873ED
++	sarq	$36, %rcx
++                                        # kill: def $ecx killed $ecx killed $rcx
++	movl	%edi, %esi
++	sarl	$31, %esi
++	subl	%esi, %ecx
++	imull	$53, %ecx, %ecx
++	movl	%edi, %esi
++	subl	%ecx, %esi
++	movl	-8(%rbp), %ecx
++	subl	%edi, %ecx
++	movslq	%esi, %rsi
++	movl	%ecx, (%rdx,%rsi,4)
+ 	movl	%ecx, -8(%rbp)
+ 	movq	%rax, %rsp
+ .LBB0_6:                                # %if.end.3

@@ -1,0 +1,13 @@
+int main0() {
+    int n = read();
+    int delta = read();
+    int i = 0;
+    int sum = 0;
+    while (i < n) {
+        sum = sum + delta;
+        i = i + 1;
+    }
+    write(sum);
+    write(i);
+    return 0;
+}

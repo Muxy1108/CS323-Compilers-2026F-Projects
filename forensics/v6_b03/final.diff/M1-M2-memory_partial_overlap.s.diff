@@ -1,0 +1,22 @@
+--- native/M1/memory_partial_overlap.s
++++ native/M2/memory_partial_overlap.s
+@@ -53,15 +53,11 @@
+ 	movslq	%ecx, %rdx
+ 	movl	$7, 16(%rax,%rdx,4)
+ 	movq	spl.global.matrix@GOTPCREL(%rip), %rax
+-	movslq	%ecx, %rdx
+-	movl	16(%rax,%rdx,4), %eax
+-	movq	spl.global.matrix@GOTPCREL(%rip), %rdx
+-	movslq	%ecx, %rsi
+-	movl	$13, 16(%rdx,%rsi,4)
+-	imull	$100, %eax, %edi
+-	movq	spl.global.matrix@GOTPCREL(%rip), %rax
+ 	movslq	%ecx, %rcx
+-	addl	16(%rax,%rcx,4), %edi
++	movl	$13, 16(%rax,%rcx,4)
++	movl	$100, %eax
++	imull	$7, %eax, %edi
++	addl	$13, %edi
+ 	callq	write@PLT
+ 	xorl	%eax, %eax
+ 	popq	%rcx

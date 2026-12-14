@@ -1,0 +1,13 @@
+case,outcome,load,store,alloca,phi,ir_lines,asm_lines,binary_bytes,calls,functions,main_calls
+aliases,PASS,8,4,0,0,62,118,16344,4,2,4
+constants,PASS,4,3,0,0,55,102,16312,4,2,4
+diamond,PASS,0,0,0,1,57,102,16304,6,3,2
+loop_phi,PASS,0,0,0,5,52,88,16272,1,2,1
+micro_chain,PASS,0,0,0,3,65,113,16312,3,3,1
+micro_leaf,PASS,0,0,0,3,44,76,16272,1,2,1
+micro_specialize,PASS,0,0,0,3,71,121,16280,2,2,2
+observable,PASS,2,1,0,0,40,82,16320,3,2,3
+recursion,PASS,0,0,0,3,68,128,16352,4,4,2
+returns,PASS,0,0,0,0,40,75,16272,5,2,5
+short,PASS,2,1,0,0,63,95,16312,3,2,3
+wrap,PASS,0,0,0,0,35,64,16272,3,2,3

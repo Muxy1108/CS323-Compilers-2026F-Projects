@@ -1,0 +1,10 @@
+--- native/M2/aggregate_return_example.s
++++ native/M3L/aggregate_return_example.s
+@@ -70,7 +70,6 @@
+ 	movl	20(%rsp), %eax                  # 4-byte Reload
+ 	movl	(%rcx), %edx
+ 	incl	%edx
+-	movl	%edx, (%rcx)
+ 	movl	%eax, %edi
+ 	decl	%edi
+ 	addl	$2, %eax

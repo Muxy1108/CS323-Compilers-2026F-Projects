@@ -1,0 +1,32 @@
+{
+  "submission_v1_original": {
+    "bytes": 25048,
+    "path": "submission_v1.zip",
+    "sha256": "9c26b62476b194a74c7de775a9a9e0f96112f8d0f92f3e98caa7fa42aca25fc4"
+  },
+  "submission_v2_original": {
+    "bytes": 57948,
+    "path": "submission_v2.zip",
+    "sha256": "41a4f24b80dffe81730cffacda401262f99bcd09dce1b8f5ddf3118c12e3c30d"
+  },
+  "submission_v4_original": {
+    "bytes": 68554,
+    "path": "submission_v4.zip",
+    "sha256": "ef517e3aa9ba4050a083356d7c17307c5cf9c9abe2f14672d589b357faf51df6"
+  },
+  "submission_v5_original": {
+    "bytes": 31358,
+    "path": "submission_v5.zip",
+    "sha256": "560181cf5c81abec85bbe7d4c0e6775f03662a24cb60cbae654c965f34bff6a7"
+  },
+  "v6_0_M3L_original": {
+    "bytes": 35018,
+    "path": "forensics/v6_b03/build/M3L/submission.zip",
+    "sha256": "96d3a8f8b11190cd8ccd110fec4a4d1c4f273ecfe5694296e7e649e2049e6557"
+  },
+  "v6_1_candidate_D": {
+    "bytes": 37888,
+    "path": "forensics/v6_1_b01_ipo/candidates/D/submission.zip",
+    "sha256": "b28d3999dbdb3be2d31245334a9b6139fdf29575c605109c1b6097e41adc5cac"
+  }
+}

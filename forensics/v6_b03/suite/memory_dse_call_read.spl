@@ -1,0 +1,23 @@
+int cells[4];
+
+int observe(int n) {
+    int value = 0;
+    while (n > 0) {
+        value = value + cells[2];
+        n = n - 1;
+    }
+    return value;
+}
+
+int main0() {
+    int count = read();
+    cells[2] = 5;
+    if (count > 0) {
+        write(observe(count));
+        cells[2] = 7;
+    } else {
+        cells[2] = 9;
+    }
+    write(cells[2]);
+    return 0;
+}

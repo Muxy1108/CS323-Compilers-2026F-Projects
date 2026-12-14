@@ -1,0 +1,4 @@
+program,category,binary_changed,gm,inputs,ir_instructions,asm_instructions,text_bytes,exe_bytes,loads,stores,geps,loop_loads,loop_stores,spill,reload,ptr_phi
+specialization_loop,B01,1,2.083719794971931,006=2.08372,-1,-7,-32,0,0,0,0,0,0,-2,-2,0
+call_effects_example,untimed,1,,,2,-3,-16,0,1,1,0,0,0,-1,-1,0
+constant_specialize_example,untimed,1,,,0,-4,-16,0,0,0,0,0,0,0,0,0

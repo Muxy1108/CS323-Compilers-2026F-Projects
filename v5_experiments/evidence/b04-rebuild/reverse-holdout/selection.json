@@ -1,0 +1,28 @@
+{
+  "stage": "holdout",
+  "families": [
+    "reverse_streams"
+  ],
+  "rounds": 31,
+  "cpu": 6,
+  "indexes": [
+    3,
+    4,
+    5
+  ],
+  "labels": [
+    "R1",
+    "R2",
+    "R3",
+    "R4",
+    "R0",
+    "package-conservative",
+    "package-diagnostic",
+    "package-performance"
+  ],
+  "sizes": [
+    7,
+    15,
+    31
+  ]
+}

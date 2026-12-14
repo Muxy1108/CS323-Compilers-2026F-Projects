@@ -1,0 +1,31 @@
+{
+  "stage": "audit",
+  "families": [
+    "padded",
+    "padded_reverse"
+  ],
+  "rounds": 31,
+  "cpu": 2,
+  "indexes": [
+    12,
+    13,
+    14
+  ],
+  "labels": [
+    "R1",
+    "R2",
+    "R3",
+    "R4",
+    "R0",
+    "package-conservative",
+    "package-diagnostic",
+    "package-performance",
+    "C-O0"
+  ],
+  "sizes": [
+    6,
+    12,
+    24
+  ],
+  "input_width": 192
+}

@@ -1,0 +1,33 @@
+--- native/M1/loop_subobjects_example.s
++++ native/M2/loop_subobjects_example.s
+@@ -36,20 +36,20 @@
+ 	movl	52(%rsp), %eax                  # 4-byte Reload
+ 	movl	48(%rsp), %ecx                  # 4-byte Reload
+ 	movl	12(%rsp), %edx                  # 4-byte Reload
+-	movq	40(%rsp), %rsi                  # 8-byte Reload
+-	movq	32(%rsp), %rdi                  # 8-byte Reload
+ 	movq	24(%rsp), %r8                   # 8-byte Reload
+ 	movq	16(%rsp), %r9                   # 8-byte Reload
+-	movl	(%rdi), %r10d
+-	addl	$1, %r10d
+-	movl	%r10d, (%rdi)
+-	movl	(%rsi), %r10d
+-	addl	$1, %r10d
+-	movl	%r10d, (%rsi)
++	movq	40(%rsp), %r10                  # 8-byte Reload
++	movq	32(%rsp), %rsi                  # 8-byte Reload
++	movl	(%rsi), %edi
++	addl	$1, %edi
++	movl	%edi, (%rsi)
++	movl	(%r10), %esi
++	addl	$1, %esi
++	movl	%esi, (%r10)
+ 	addl	(%r9), %eax
+ 	addl	(%r8), %eax
+-	addl	(%rdi), %eax
+-	addl	(%rsi), %eax
++	addl	%edi, %eax
++	addl	%esi, %eax
+ 	addl	$1, %ecx
+ 	cmpl	%edx, %ecx
+ 	movl	%ecx, 48(%rsp)                  # 4-byte Spill

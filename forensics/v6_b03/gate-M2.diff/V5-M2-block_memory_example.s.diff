@@ -1,0 +1,37 @@
+--- native/V5/block_memory_example.s
++++ native/M2/block_memory_example.s
+@@ -44,17 +44,17 @@
+ 	movl	36(%rsp), %eax                  # 4-byte Reload
+ 	movl	32(%rsp), %ecx                  # 4-byte Reload
+ 	movl	12(%rsp), %edx                  # 4-byte Reload
+-	movq	24(%rsp), %rsi                  # 8-byte Reload
+ 	movq	16(%rsp), %rdi                  # 8-byte Reload
++	movq	24(%rsp), %r9                   # 8-byte Reload
+ 	movl	(%rdi), %r8d
+-	movl	%ecx, %r9d
+-	addl	$2, %r9d
+-	movl	%r9d, (%rsi)
++	movl	%ecx, %esi
++	addl	$2, %esi
++	movl	%esi, (%r9)
+ 	movl	(%rdi), %edi
+ 	addl	%r8d, %eax
+ 	addl	%edi, %eax
+-	addl	(%rsi), %eax
+-	addl	(%rsi), %eax
++	addl	%esi, %eax
++	addl	%esi, %eax
+ 	addl	$1, %ecx
+ 	cmpl	%edx, %ecx
+ 	movl	%ecx, 32(%rsp)                  # 4-byte Spill
+@@ -67,9 +67,8 @@
+ 	movl	%ecx, 4(%rsp)                   # 4-byte Spill
+ 	movl	(%rax), %ecx
+ 	addl	$7, %ecx
++	movl	%ecx, 8(%rsp)                   # 4-byte Spill
+ 	movl	%ecx, (%rax)
+-	movl	(%rax), %eax
+-	movl	%eax, 8(%rsp)                   # 4-byte Spill
+ 	callq	write@PLT
+ 	movl	4(%rsp), %edi                   # 4-byte Reload
+ 	callq	write@PLT

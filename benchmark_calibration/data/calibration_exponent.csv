@@ -1,0 +1,10 @@
+metric,ridge,n_observations,branch_weighting,gamma
+original,0.0,12,equal_total_weight_per_branch,0.352257
+original,0.25,12,equal_total_weight_per_branch,0.629607
+original,1.0,12,equal_total_weight_per_branch,0.83787
+representative,0.0,12,equal_total_weight_per_branch,0.325048
+representative,0.25,12,equal_total_weight_per_branch,0.60363
+representative,1.0,12,equal_total_weight_per_branch,0.822909
+recalibrated,0.0,12,equal_total_weight_per_branch,0.326744
+recalibrated,0.25,12,equal_total_weight_per_branch,0.606372
+recalibrated,1.0,12,equal_total_weight_per_branch,0.824743

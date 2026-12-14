@@ -1,0 +1,204 @@
+	.text
+	.file	"same.spl.ll"
+	.globl	spl.fn.transform                # -- Begin function spl.fn.transform
+	.p2align	4, 0x90
+	.type	spl.fn.transform,@function
+spl.fn.transform:                       # @spl.fn.transform
+	.cfi_startproc
+# %bb.0:                                # %entry
+	movq	%rdi, -32(%rsp)                 # 8-byte Spill
+	movq	%rsi, -24(%rsp)                 # 8-byte Spill
+	movl	%edx, -12(%rsp)                 # 4-byte Spill
+	cmpq	%rsi, %rdi
+	sete	%al
+	movb	%al, -5(%rsp)                   # 1-byte Spill
+	xorl	%eax, %eax
+	cmpl	%edx, %eax
+	movl	%eax, -4(%rsp)                  # 4-byte Spill
+	jge	.LBB0_2
+.LBB0_1:                                # %while.body.0
+                                        # =>This Inner Loop Header: Depth=1
+	movb	-5(%rsp), %sil                  # 1-byte Reload
+	movq	-24(%rsp), %r8                  # 8-byte Reload
+	movq	-32(%rsp), %rdx                 # 8-byte Reload
+	movl	-12(%rsp), %ecx                 # 4-byte Reload
+	movl	-4(%rsp), %eax                  # 4-byte Reload
+	movl	%eax, -40(%rsp)                 # 4-byte Spill
+	movq	%rdx, %r9
+	subq	%r8, %r9
+	negq	%r9
+	movq	%rdx, %rdi
+	subq	%r8, %rdi
+	cmovlq	%r9, %rdi
+	subl	%eax, %ecx
+	subl	$8, %ecx
+	setge	%cl
+	orl	%r8d, %edx
+                                        # kill: def $dl killed $dl killed $edx
+	testb	$15, %dl
+	sete	%dl
+	subq	$32, %rdi
+	setge	%dil
+	orb	%dil, %sil
+	andb	%sil, %dl
+	andb	%dl, %cl
+	testb	$1, %cl
+	movl	%eax, -36(%rsp)                 # 4-byte Spill
+	jne	.LBB0_3
+	jmp	.LBB0_4
+.LBB0_2:                                # %while.end.1
+	xorl	%eax, %eax
+	retq
+.LBB0_3:                                # %partial.17
+                                        #   in Loop: Header=BB0_1 Depth=1
+	movl	-40(%rsp), %eax                 # 4-byte Reload
+	movq	-24(%rsp), %rcx                 # 8-byte Reload
+	movq	-32(%rsp), %rsi                 # 8-byte Reload
+	movslq	%eax, %rdx
+	movaps	(%rsi,%rdx,4), %xmm2
+	movaps	16(%rsi,%rdx,4), %xmm3
+	movaps	%xmm2, %xmm0
+	movaps	%xmm3, %xmm1
+	paddd	%xmm1, %xmm1
+	paddd	%xmm3, %xmm1
+	paddd	%xmm0, %xmm0
+	paddd	%xmm2, %xmm0
+	pcmpeqd	%xmm2, %xmm2
+	psubd	%xmm2, %xmm0
+	psubd	%xmm2, %xmm1
+	movaps	%xmm1, 16(%rcx,%rdx,4)
+	movaps	%xmm0, (%rcx,%rdx,4)
+	addl	$8, %eax
+	movl	%eax, -4(%rsp)                  # 4-byte Spill
+	jmp	.LBB0_1
+.LBB0_4:                                # %partial.18
+                                        # =>This Inner Loop Header: Depth=1
+	movl	-12(%rsp), %ecx                 # 4-byte Reload
+	movl	-36(%rsp), %eax                 # 4-byte Reload
+	movl	%eax, -44(%rsp)                 # 4-byte Spill
+	cmpl	%ecx, %eax
+	jge	.LBB0_2
+# %bb.5:                                # %partial.19
+                                        #   in Loop: Header=BB0_4 Depth=1
+	movl	-44(%rsp), %eax                 # 4-byte Reload
+	movq	-24(%rsp), %rcx                 # 8-byte Reload
+	movq	-32(%rsp), %rdx                 # 8-byte Reload
+	movslq	%eax, %rsi
+	imull	$3, (%rdx,%rsi,4), %esi
+	addl	$1, %esi
+	movslq	%eax, %rdx
+	movl	%esi, (%rcx,%rdx,4)
+	addl	$1, %eax
+	movl	%eax, -36(%rsp)                 # 4-byte Spill
+	jmp	.LBB0_4
+.Lfunc_end0:
+	.size	spl.fn.transform, .Lfunc_end0-spl.fn.transform
+	.cfi_endproc
+                                        # -- End function
+	.globl	main0                           # -- Begin function main0
+	.p2align	4, 0x90
+	.type	main0,@function
+main0:                                  # @main0
+	.cfi_startproc
+# %bb.0:                                # %entry
+	subq	$24, %rsp
+	.cfi_def_cfa_offset 32
+	callq	read@PLT
+	movl	%eax, 12(%rsp)                  # 4-byte Spill
+	callq	read@PLT
+	movl	12(%rsp), %ecx                  # 4-byte Reload
+	movl	%eax, 16(%rsp)                  # 4-byte Spill
+	xorl	%eax, %eax
+	cmpl	%ecx, %eax
+	movl	%eax, 20(%rsp)                  # 4-byte Spill
+	jge	.LBB1_2
+.LBB1_1:                                # %while.body.0
+                                        # =>This Inner Loop Header: Depth=1
+	movl	12(%rsp), %ecx                  # 4-byte Reload
+	movl	20(%rsp), %eax                  # 4-byte Reload
+	movl	%eax, 4(%rsp)                   # 4-byte Spill
+	addl	$1, %eax
+	movl	%eax, 8(%rsp)                   # 4-byte Spill
+	cmpl	%ecx, %eax
+	jl	.LBB1_3
+	jmp	.LBB1_4
+.LBB1_2:                                # %while.end.1
+	movl	16(%rsp), %eax                  # 4-byte Reload
+	movq	spl.global.a@GOTPCREL(%rip), %rcx
+	movslq	%eax, %rdx
+	movl	(%rcx,%rdx,4), %edi
+	cltq
+	callq	write@PLT
+                                        # kill: def $ecx killed $eax
+	movl	16(%rsp), %eax                  # 4-byte Reload
+	subl	$1, %eax
+	movl	%eax, (%rsp)                    # 4-byte Spill
+	movq	spl.global.a@GOTPCREL(%rip), %rcx
+	movslq	%eax, %rdx
+	movl	(%rcx,%rdx,4), %edi
+	cltq
+	callq	write@PLT
+                                        # kill: def $ecx killed $eax
+	movl	(%rsp), %eax                    # 4-byte Reload
+	movq	spl.global.b@GOTPCREL(%rip), %rcx
+	movslq	%eax, %rdx
+	movl	(%rcx,%rdx,4), %edi
+	cltq
+	callq	write@PLT
+	xorl	%eax, %eax
+	addq	$24, %rsp
+	.cfi_def_cfa_offset 8
+	retq
+.LBB1_3:                                # %partial.29
+                                        #   in Loop: Header=BB1_1 Depth=1
+	.cfi_def_cfa_offset 32
+	movl	16(%rsp), %edx                  # 4-byte Reload
+	movq	spl.global.a@GOTPCREL(%rip), %rsi
+	movq	%rsi, %rdi
+	callq	spl.fn.transform@PLT
+	movl	16(%rsp), %edx                  # 4-byte Reload
+	movq	spl.global.a@GOTPCREL(%rip), %rsi
+	movq	%rsi, %rdi
+	callq	spl.fn.transform@PLT
+                                        # kill: def $ecx killed $eax
+	movl	8(%rsp), %eax                   # 4-byte Reload
+	addl	$1, %eax
+	movl	%eax, 20(%rsp)                  # 4-byte Spill
+	jmp	.LBB1_1
+.LBB1_4:                                # %partial.30
+	movl	4(%rsp), %eax                   # 4-byte Reload
+	movl	12(%rsp), %ecx                  # 4-byte Reload
+	cmpl	%ecx, %eax
+	jge	.LBB1_2
+# %bb.5:                                # %partial.31
+	movl	16(%rsp), %edx                  # 4-byte Reload
+	movq	spl.global.a@GOTPCREL(%rip), %rsi
+	movq	%rsi, %rdi
+	callq	spl.fn.transform@PLT
+	jmp	.LBB1_2
+.Lfunc_end1:
+	.size	main0, .Lfunc_end1-main0
+	.cfi_endproc
+                                        # -- End function
+	.type	spl.global.a,@object            # @spl.global.a
+	.bss
+	.globl	spl.global.a
+	.p2align	4, 0x0
+spl.global.a:
+	.zero	16388
+	.size	spl.global.a, 16388
+
+	.type	spl.global.b,@object            # @spl.global.b
+	.globl	spl.global.b
+	.p2align	4, 0x0
+spl.global.b:
+	.zero	16388
+	.size	spl.global.b, 16388
+
+	.section	".note.GNU-stack","",@progbits
+	.addrsig
+	.addrsig_sym read
+	.addrsig_sym write
+	.addrsig_sym spl.fn.transform
+	.addrsig_sym spl.global.a
+	.addrsig_sym spl.global.b

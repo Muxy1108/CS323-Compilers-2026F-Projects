@@ -1,0 +1,401 @@
+--- a/src/main/java/impl/ScalarOptimizer.java
++++ b/src/main/java/impl/ScalarOptimizer.java
+@@ -48,2 +48,3 @@
+             pass.strengthReduceLoopAddresses();
++            V5PartialUnroll.run(pass.blocks);
+             pass.eliminateCommonExpressions();
+--- /dev/null
++++ b/src/main/java/impl/V5PartialUnroll.java
+@@ -0,0 +1,392 @@
++package impl;
++
++import java.util.ArrayList;
++import java.util.HashMap;
++import java.util.LinkedHashSet;
++import java.util.List;
++import java.util.Map;
++import java.util.Set;
++import java.util.regex.Matcher;
++import java.util.regex.Pattern;
++
++/** Bounded dynamic pair unrolling after v1 address recurrence. */
++final class V5PartialUnroll {
++    private static final int MAX_FUNCTION_GROWTH = 128;
++    private static final int PARTIAL_FACTOR = 2;
++    private static final Pattern LOCAL = Pattern.compile("%(?:v|merge)[0-9]+\\b");
++
++    private record Induction(String phi, String update, int initial, long step) {}
++    private record PartialPlan(String header, String entry, String exit, String limit,
++                               List<IrInstruction> phis, List<IrInstruction> body,
++                               Induction induction) {}
++    private record CloneResult(List<IrInstruction> instructions,
++                               Map<String, String> values) {}
++
++    private V5PartialUnroll() {}
++
++    static void run(Map<String, List<IrInstruction>> blocks) {
++        if (!Boolean.parseBoolean(System.getProperty("p6.v5.partial-unroll", "true"))) return;
++        var next = new int[] {nextValueNumber(blocks)};
++        int remaining = MAX_FUNCTION_GROWTH;
++        int applied = 0;
++        int legality = 0;
++        int cost = 0;
++        for (String header : new ArrayList<>(blocks.keySet())) {
++            if (!successors(blocks.get(header)).contains(header)) continue;
++            PartialPlan plan = analyzePartial(blocks, header);
++            if (plan == null) {
++                legality++;
++            } else if (plan.body.size() * (PARTIAL_FACTOR + 1) > remaining || !profitablePair(plan)) {
++                cost++;
++            } else {
++                applyPartial(blocks, plan, next);
++                remaining -= plan.body.size() * PARTIAL_FACTOR + 8;
++                applied++;
++            }
++        }
++        statistics(applied, legality, cost);
++    }
++
++    private static boolean profitablePair(PartialPlan plan) {
++        // A second copy keeps every carried value live through the pair
++        // guard and epilogue. Prefer scalar recurrences under pressure.
++        if (plan.phis.size() > 3) return false;
++        if (plan.phis.stream().anyMatch(phi -> phi.type.text().equals("ptr"))) return false;
++        int loads = 0;
++        int stores = 0;
++        boolean indexed = false;
++        boolean sideEffects = false;
++        for (IrInstruction instruction : plan.body) {
++            if (instruction.opcode == IrInstruction.Opcode.LOAD) loads++;
++            if (instruction.opcode == IrInstruction.Opcode.STORE) stores++;
++            if (instruction.opcode == IrInstruction.Opcode.CALL
++                    || instruction.opcode == IrInstruction.Opcode.OTHER) sideEffects = true;
++            indexed |= instruction.opcode == IrInstruction.Opcode.GEP
++                    && instruction.operands.stream().anyMatch(op -> op.value().equals(plan.induction.phi));
++        }
++        // Read-only indexed loops are prime candidates for pointer induction.
++        // Leave the single-block form intact so address recurrence can replace
++        // the integer GEP before partial unrolling is reconsidered.
++        if (loads > 0 && stores == 0 && !sideEffects && indexed) return false;
++        // Invariant loads can become constant deltas after LICM. Keep the
++        // single-block form required by collapseCountedReductions.
++        if (loads == 0 || stores > 1) return true;
++        if (stores == 1) return loads == 1 && plan.phis.size() == 1;
++        return indexed || plan.body.stream().anyMatch(instruction ->
++                instruction.opcode == IrInstruction.Opcode.MUL);
++    }
++
++    private static PartialPlan analyzePartial(Map<String, List<IrInstruction>> blocks,
++                                              String header) {
++        if (header.startsWith("simd.tail.")) return null;
++        List<IrInstruction> instructions = blocks.get(header);
++        if (instructions.size() < 4) return null;
++        IrInstruction branch = instructions.get(instructions.size() - 1);
++        IrInstruction comparison = instructions.get(instructions.size() - 2);
++        if (branch.opcode != IrInstruction.Opcode.BR || branch.successors.size() != 2
++                || !branch.successors.get(0).equals(header)
++                || branch.successors.get(1).equals(header)) return null;
++        String exit = branch.successors.get(1);
++        Set<String> incoming = new LinkedHashSet<>();
++        blocks.forEach((name, body) -> {
++            if (successors(body).contains(header)) incoming.add(name);
++        });
++        if (incoming.size() != 2 || !incoming.remove(header)) return null;
++        String entry = incoming.iterator().next();
++        List<IrInstruction> entryBlock = blocks.get(entry);
++        IrInstruction guard = entryBlock.get(entryBlock.size() - 1);
++        if (guard.opcode != IrInstruction.Opcode.BR
++                || !guard.successors.equals(List.of(header, exit))) return null;
++
++        int phiEnd = 0;
++        while (phiEnd < instructions.size()
++                && instructions.get(phiEnd).opcode == IrInstruction.Opcode.PHI) phiEnd++;
++        if (phiEnd == 0) return null;
++        List<IrInstruction> phis = instructions.subList(0, phiEnd);
++        if (phis.stream().anyMatch(phi -> phi.phiInputs.size() != 2
++                || phiValue(phi, entry) == null || phiValue(phi, header) == null)) return null;
++        List<IrInstruction> body = instructions.subList(phiEnd, instructions.size() - 2);
++        if (body.stream().anyMatch(instruction -> instruction.opcode == IrInstruction.Opcode.ALLOCA
++                || instruction.opcode == IrInstruction.Opcode.OTHER
++                || instruction.terminator()
++                || (instruction.opcode == IrInstruction.Opcode.CALL
++                && instruction.rhs.contains("@llvm.stack")))) {
++            return null;
++        }
++        var definitions = new HashMap<String, IrInstruction>();
++        for (IrInstruction instruction : body) {
++            if (instruction.result != null) definitions.put(instruction.result, instruction);
++        }
++        if (comparison.opcode != IrInstruction.Opcode.ICMP
++                || !comparison.predicate.equals("slt")
++                || !comparison.operands.get(0).type().text().equals("i32")
++                || !comparison.result.equals(branch.operands.get(0).value())) return null;
++        String limit = comparison.operands.get(1).value();
++        for (IrInstruction phi : phis) {
++            if (!phi.type.text().equals("i32")) continue;
++            Induction induction = induction(phi, entry, header, definitions, true);
++            if (induction == null || induction.step != 1
++                    || !induction.update.equals(comparison.operands.get(0).value())
++                    || definitions.containsKey(limit)
++                    || phis.stream().anyMatch(carried -> carried.result.equals(limit))
++                    || !matchesGuard(entryBlock, guard, phiValue(phi, entry), limit)
++                    || !canRewriteEscapingValues(blocks, header, exit, phis, body, comparison)) continue;
++            return new PartialPlan(header, entry, exit, limit,
++                    new ArrayList<>(phis), List.copyOf(body), induction);
++        }
++        return null;
++    }
++
++    private static boolean matchesGuard(List<IrInstruction> entry, IrInstruction branch,
++                                        String initial, String limit) {
++        return entry.stream().anyMatch(instruction -> instruction.opcode == IrInstruction.Opcode.ICMP
++                && instruction.predicate.equals("slt")
++                && instruction.operands.get(0).type().text().equals("i32")
++                && instruction.result.equals(branch.operands.get(0).value())
++                && instruction.operands.get(0).value().equals(initial)
++                && instruction.operands.get(1).value().equals(limit));
++    }
++
++    private static boolean canRewriteEscapingValues(Map<String, List<IrInstruction>> blocks,
++                                                    String header, String exit,
++                                                    List<IrInstruction> phis,
++                                                    List<IrInstruction> body,
++                                                    IrInstruction comparison) {
++        var local = new java.util.HashSet<String>();
++        var carried = new java.util.HashSet<String>();
++        phis.forEach(phi -> {
++            local.add(phi.result);
++            carried.add(phiValue(phi, header));
++        });
++        body.forEach(instruction -> {
++            if (instruction.result != null) local.add(instruction.result);
++        });
++        local.add(comparison.result);
++
++        for (var entry : blocks.entrySet()) {
++            if (entry.getKey().equals(header)) continue;
++            for (IrInstruction instruction : entry.getValue()) {
++                if (entry.getKey().equals(exit) && instruction.opcode == IrInstruction.Opcode.PHI) {
++                    var value = phiValue(instruction, header);
++                    if (value != null && local.contains(value)
++                            && (!carried.contains(value) || value.equals(comparison.result))) return false;
++                    continue;
++                }
++                Matcher matcher = LOCAL.matcher(instruction.rhs);
++                while (matcher.find()) {
++                    if (local.contains(matcher.group())) return false;
++                }
++            }
++        }
++        return true;
++    }
++
++    private static void applyPartial(Map<String, List<IrInstruction>> blocks,
++                                     PartialPlan plan, int[] next) {
++        Set<String> labels = new LinkedHashSet<>(blocks.keySet());
++        String pairBlock = freshLabel(labels, next);
++        String epilogue = freshLabel(labels, next);
++        String singleBody = freshLabel(labels, next);
++        Map<String, String> current = new HashMap<>();
++        plan.phis.forEach(phi -> current.put(phi.result, phi.result));
++        CloneResult first = cloneBody(plan.body, current, next);
++        Map<String, String> afterOne = nextPhiValues(plan.phis, plan.header, first.values());
++        CloneResult second = cloneBody(plan.body, afterOne, next);
++        Map<String, String> afterTwo = nextPhiValues(plan.phis, plan.header, second.values());
++        var currentByBackedge = new HashMap<String, String>();
++        for (IrInstruction phi : plan.phis) {
++            String value = phiValue(phi, plan.header);
++            // Leave loop invariants intact so they dominate the guard and tail.
++            if (first.values().containsKey(value)) currentByBackedge.put(value, phi.result);
++        }
++        rewriteBackedgePredecessor(plan.phis, plan.header, pairBlock, afterTwo);
++
++        List<IrInstruction> header = new ArrayList<>();
++        header.addAll(plan.phis);
++        // The incoming guard proves limit > start and hence limit != INT_MIN.
++        // Subtracting one from the invariant bound avoids overflowing index+1
++        // on a completed even loop whose signed bound is INT_MAX.
++        String lastIndex = "%v" + next[0]++;
++        List<IrInstruction> entry = blocks.get(plan.entry);
++        entry.add(entry.size() - 1, IrInstruction.parse(lastIndex + " = sub i32 " + plan.limit + ", 1"));
++        String canPair = "%v" + next[0]++;
++        header.add(IrInstruction.parse(canPair + " = icmp slt i32 "
++                + plan.induction.phi + ", " + lastIndex));
++        header.add(IrInstruction.parse("br i1 " + canPair + ", label %"
++                + pairBlock + ", label %" + epilogue));
++
++        var pair = new ArrayList<IrInstruction>();
++        pair.addAll(first.instructions);
++        pair.addAll(second.instructions);
++        pair.add(IrInstruction.parse("br label %" + plan.header));
++
++        var epilogueInstructions = new ArrayList<IrInstruction>();
++        String hasOne = "%v" + next[0]++;
++        epilogueInstructions.add(IrInstruction.parse(hasOne + " = icmp slt i32 "
++                + plan.induction.phi + ", " + plan.limit));
++        epilogueInstructions.add(IrInstruction.parse("br i1 " + hasOne
++                + ", label %" + singleBody + ", label %" + plan.exit));
++        CloneResult single = cloneBody(plan.body, current, next);
++        var one = new ArrayList<>(single.instructions);
++        one.add(IrInstruction.parse("br label %" + plan.exit));
++
++        rewriteExitPhis(blocks.get(plan.exit), plan, currentByBackedge,
++                single.values(), epilogue, singleBody);
++        blocks.put(plan.header, header);
++        blocks.put(pairBlock, pair);
++        blocks.put(epilogue, epilogueInstructions);
++        blocks.put(singleBody, one);
++    }
++
++    private static CloneResult cloneBody(List<IrInstruction> body,
++                                         Map<String, String> starts, int[] next) {
++        var replacements = new HashMap<>(starts);
++        var instructions = new ArrayList<IrInstruction>();
++        for (IrInstruction instruction : body) {
++            String rhs = rename(instruction.rhs, replacements);
++            if (instruction.result == null) {
++                instructions.add(IrInstruction.parse(rhs));
++            } else {
++                String name = "%v" + next[0]++;
++                instructions.add(IrInstruction.parse(name + " = " + rhs));
++                replacements.put(instruction.result, name);
++            }
++        }
++        return new CloneResult(instructions, replacements);
++    }
++
++    private static Map<String, String> nextPhiValues(List<IrInstruction> phis, String header,
++                                                     Map<String, String> replacements) {
++        var values = new HashMap<String, String>();
++        for (IrInstruction phi : phis) {
++            String backedge = phiValue(phi, header);
++            values.put(phi.result, replacements.getOrDefault(backedge, backedge));
++        }
++        return values;
++    }
++
++    private static void rewriteBackedgePredecessor(List<IrInstruction> phis,
++                                                   String oldPred, String newPred,
++                                                   Map<String, String> values) {
++        for (int i = 0; i < phis.size(); i++) {
++            IrInstruction phi = phis.get(i);
++            var inputs = new ArrayList<IrInstruction.PhiInput>();
++            for (IrInstruction.PhiInput input : phi.phiInputs) {
++                if (input.predecessor().equals(oldPred)) {
++                    inputs.add(new IrInstruction.PhiInput(
++                            new IrInstruction.Operand(input.value().type(),
++                                    values.getOrDefault(phi.result, input.value().value())),
++                            newPred));
++                } else {
++                    inputs.add(input);
++                }
++            }
++            phis.set(i, phi.withPhiInputs(inputs));
++        }
++    }
++
++    private static void rewriteExitPhis(List<IrInstruction> exit,
++                                        PartialPlan plan,
++                                        Map<String, String> currentByBackedge,
++                                        Map<String, String> afterSingle,
++                                        String epilogue,
++                                        String singleBody) {
++        for (int i = 0; i < exit.size(); i++) {
++            IrInstruction instruction = exit.get(i);
++            if (instruction.opcode != IrInstruction.Opcode.PHI) break;
++            var inputs = new ArrayList<IrInstruction.PhiInput>();
++            for (IrInstruction.PhiInput input : instruction.phiInputs) {
++                if (input.predecessor().equals(plan.header)) {
++                    String old = input.value().value();
++                    String current = currentByBackedge.getOrDefault(old, old);
++                    String one = afterSingle.getOrDefault(old, old);
++                    inputs.add(new IrInstruction.PhiInput(
++                            new IrInstruction.Operand(input.value().type(), current), epilogue));
++                    inputs.add(new IrInstruction.PhiInput(
++                            new IrInstruction.Operand(input.value().type(), one), singleBody));
++                } else {
++                    inputs.add(input);
++                }
++            }
++            exit.set(i, instruction.withPhiInputs(inputs));
++        }
++    }
++
++    private static List<String> successors(List<IrInstruction> block) {
++        if (block.isEmpty()) return List.of();
++        IrInstruction terminator = block.get(block.size() - 1);
++        return terminator.opcode == IrInstruction.Opcode.BR
++                ? terminator.successors : List.of();
++    }
++
++    private static String freshLabel(Set<String> labels, int[] next) {
++        return freshLabel(labels, next, "partial");
++    }
++
++    private static String freshLabel(Set<String> labels, int[] next, String prefix) {
++        String label;
++        do {
++            label = prefix + "." + next[0]++;
++        } while (!labels.add(label));
++        return label;
++    }
++
++    private static void statistics(int applied, int legality, int cost) {
++        if (Boolean.getBoolean("p6.v5.stats") && applied + legality + cost > 0) {
++            System.err.printf("p6.v5 D2 applied=%d legality=%d cost=%d%n",
++                    applied, legality, cost);
++        }
++    }
++
++    private static Induction induction(IrInstruction phi, String entry, String header,
++                                       Map<String, IrInstruction> definitions) {
++        return induction(phi, entry, header, definitions, false);
++    }
++
++    private static Induction induction(IrInstruction phi, String entry, String header,
++                                       Map<String, IrInstruction> definitions,
++                                       boolean allowVariableInitial) {
++        Integer initial = integer(phiValue(phi, entry));
++        IrInstruction update = definitions.get(phiValue(phi, header));
++        if ((initial == null && !allowVariableInitial) || update == null
++                || !update.type.text().equals("i32")
++                || (update.opcode != IrInstruction.Opcode.ADD && update.opcode != IrInstruction.Opcode.SUB)) return null;
++        String lhs = update.operands.get(0).value();
++        String rhs = update.operands.get(1).value();
++        Integer step = lhs.equals(phi.result) ? integer(rhs)
++                : update.opcode == IrInstruction.Opcode.ADD && rhs.equals(phi.result) ? integer(lhs) : null;
++        if (step == null || step == 0) return null;
++        return new Induction(phi.result, update.result, initial == null ? 0 : initial,
++                update.opcode == IrInstruction.Opcode.SUB ? -(long) step : step);
++    }
++
++    private static String phiValue(IrInstruction phi, String predecessor) {
++        return phi.phiInputs.stream().filter(input -> input.predecessor().equals(predecessor))
++                .map(input -> input.value().value()).findFirst().orElse(null);
++    }
++
++    private static Integer integer(String value) {
++        try {
++            return Integer.valueOf(value);
++        } catch (NumberFormatException ignored) {
++            return null;
++        }
++    }
++
++    private static String rename(String rhs, Map<String, String> names) {
++        return LOCAL.matcher(rhs).replaceAll(match ->
++                Matcher.quoteReplacement(names.getOrDefault(match.group(), match.group())));
++    }
++
++    private static int nextValueNumber(Map<String, List<IrInstruction>> blocks) {
++        int next = 0;
++        for (List<IrInstruction> block : blocks.values()) {
++            for (IrInstruction instruction : block) {
++                if (instruction.result != null && instruction.result.startsWith("%v")) {
++                    next = Math.max(next, Integer.parseInt(instruction.result.substring(2)) + 1);
++                }
++            }
++        }
++        return next;
++    }
++}

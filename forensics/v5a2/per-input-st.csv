@@ -1,0 +1,16 @@
+config,id,program,median_us,min_us,max_us,reference,speedup
+E,006,specialization_loop,7784.0,7529.0,9042.0,E,1.0
+E,007,multiblock_inline,7927.0,7657.0,9270.0,E,1.0
+E,123,call_chain_loop_example,6973.0,6708.0,8908.0,E,1.0
+E,134,recursive_effect,7603.0,7225.0,8301.0,E,1.0
+E,135,recursive_effect,18252.0,17405.0,22518.0,E,1.0
+S,006,specialization_loop,7784.0,7529.0,9042.0,E,1.0
+S,007,multiblock_inline,7927.0,7657.0,9270.0,E,1.0
+S,123,call_chain_loop_example,6973.0,6708.0,8908.0,E,1.0
+S,134,recursive_effect,7603.0,7225.0,8301.0,E,1.0
+S,135,recursive_effect,18252.0,17405.0,22518.0,E,1.0
+T,006,specialization_loop,7784.0,7529.0,9042.0,E,1.0
+T,007,multiblock_inline,7927.0,7657.0,9270.0,E,1.0
+T,123,call_chain_loop_example,6973.0,6708.0,8908.0,E,1.0
+T,134,recursive_effect,6789.0,6305.0,8849.0,E,1.119899837973192
+T,135,recursive_effect,15598.0,15014.0,20944.0,E,1.170150019233235

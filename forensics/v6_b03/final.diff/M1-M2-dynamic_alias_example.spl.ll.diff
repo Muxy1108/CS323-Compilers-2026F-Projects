@@ -1,0 +1,21 @@
+--- native/M1/dynamic_alias_example.spl.ll
++++ native/M2/dynamic_alias_example.spl.ll
+@@ -23,10 +23,8 @@
+   store i32 %merge0, ptr %v14
+   %v19 = add i32 %merge0, 10
+   store i32 %v19, ptr %v14
+-  %v23 = load i32, ptr %v14
+-  %v27 = load i32, ptr %v14
+-  %v30 = add i32 %merge1, %v23
+-  %v32 = add i32 %v30, %v27
++  %v30 = add i32 %merge1, %v19
++  %v32 = add i32 %v30, %v19
+   %v34 = add i32 %merge0, 1
+   %v37 = icmp slt i32 %v34, %v1
+   br i1 %v37, label %while.body.0, label %while.end.1
+@@ -40,5 +38,4 @@
+   %v44 = load i32, ptr %v43
+   %v45 = call i32 @write(i32 %v44)
+   ret i32 0
+-
+ }

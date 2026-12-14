@@ -1,0 +1,18 @@
+--- native/V5/aggregate_return_example.spl.ll
++++ native/M2/aggregate_return_example.spl.ll
+@@ -66,8 +66,7 @@
+   %v51 = insertvalue %struct.Outer %v48, i32 %v50, 1
+   %v12 = extractvalue %struct.Outer %v51, 0
+   %v13 = extractvalue %struct.Inner %v12, 0
+-  %v54 = load i32, ptr @spl.global.calls
+-  %v55 = add i32 %v54, 1
++  %v55 = add i32 %v44, 1
+   store i32 %v55, ptr @spl.global.calls
+   %v16 = extractvalue %struct.Outer %v51, 1
+   %v17 = add i32 %v13, %v16
+@@ -75,5 +74,4 @@
+   %v19 = load i32, ptr @spl.global.calls
+   %v20 = call i32 @write(i32 %v19)
+   ret i32 0
+-
+ }

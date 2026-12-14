@@ -1,0 +1,8 @@
+st 006 specialization_loop 1
+st 007 multiblock_inline 1
+st 123 call_chain_loop_example 1
+st 134 recursive_effect 2
+st 135 recursive_effect 2
+B01 E vs E 5 1.0
+B01 S vs E 5 1.0
+B01 T vs E 5 1.0555629670028297

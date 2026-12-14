@@ -1,0 +1,25 @@
+--- native/V5/loop_blocking.spl.ll
++++ native/M2/loop_blocking.spl.ll
+@@ -20,15 +20,12 @@
+   %merge0 = phi i32 [ 0, %entry ], [ %v9, %while.body.0 ]
+   %v39 = phi ptr [ %v38, %entry ], [ %v40, %while.body.0 ]
+   %v42 = phi ptr [ %v41, %entry ], [ %v43, %while.body.0 ]
+-  %v45 = phi ptr [ %v38, %entry ], [ %v46, %while.body.0 ]
+   %v9 = add i32 %merge0, 1
+   store i32 %v9, ptr %v39
+-  %v14 = load i32, ptr %v45
+-  %v16 = add i32 %v14, %merge0
++  %v16 = add i32 %v9, %merge0
+   store i32 %v16, ptr %v42
+   %v40 = getelementptr i32, ptr %v39, i32 1
+   %v43 = getelementptr i32, ptr %v42, i32 1
+-  %v46 = getelementptr i32, ptr %v45, i32 1
+   %v48 = icmp ne ptr %v40, %v47
+   br i1 %v48, label %while.body.0, label %while.end.1
+ while.end.1:
+@@ -44,5 +41,4 @@
+   %v36 = load i32, ptr %v35
+   %v37 = call i32 @write(i32 %v36)
+   ret i32 0
+-
+ }

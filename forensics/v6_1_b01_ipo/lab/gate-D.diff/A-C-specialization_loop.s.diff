@@ -1,0 +1,27 @@
+--- native/A/specialization_loop.s
++++ native/C/specialization_loop.s
+@@ -98,17 +98,10 @@
+ .LBB1_1:                                # %while.body.0
+                                         # =>This Inner Loop Header: Depth=1
+ 	movl	20(%rsp), %eax                  # 4-byte Reload
+-	movl	16(%rsp), %edi                  # 4-byte Reload
+-	movl	%eax, 8(%rsp)                   # 4-byte Spill
+-	movl	%edi, 4(%rsp)                   # 4-byte Spill
+-	movl	$1, %esi
+-	callq	spl.fn.pick@PLT
+-	movl	4(%rsp), %ecx                   # 4-byte Reload
++	movl	16(%rsp), %ecx                  # 4-byte Reload
+ 	movl	12(%rsp), %edx                  # 4-byte Reload
+-	movl	%eax, %esi
+-	movl	8(%rsp), %eax                   # 4-byte Reload
+-	addl	%esi, %eax
+ 	addl	$1, %ecx
++	addl	%ecx, %eax
+ 	cmpl	%edx, %ecx
+ 	movl	%ecx, 16(%rsp)                  # 4-byte Spill
+ 	movl	%eax, 20(%rsp)                  # 4-byte Spill
+@@ -128,4 +121,3 @@
+ 	.addrsig
+ 	.addrsig_sym read
+ 	.addrsig_sym write
+-	.addrsig_sym spl.fn.pick

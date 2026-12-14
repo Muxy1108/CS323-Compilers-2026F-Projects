@@ -1,0 +1,6 @@
+V2 {'PASS': 17, 'OUTPUT': 2}
+Traceback (most recent call last):
+  File "/tmp/v6-b03/lab/v2compare.py", line 9, in <module>
+    assert len(out)==len(rows) and all(r['status']=='PASS' for r in out)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

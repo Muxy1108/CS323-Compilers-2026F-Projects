@@ -1,0 +1,12 @@
+--- native/M2/memory_partial_overlap.s
++++ native/M3L/memory_partial_overlap.s
+@@ -50,9 +50,6 @@
+ 	callq	write@PLT
+ 	movl	4(%rsp), %ecx                   # 4-byte Reload
+ 	movq	spl.global.matrix@GOTPCREL(%rip), %rax
+-	movslq	%ecx, %rdx
+-	movl	$7, 16(%rax,%rdx,4)
+-	movq	spl.global.matrix@GOTPCREL(%rip), %rax
+ 	movslq	%ecx, %rcx
+ 	movl	$13, 16(%rax,%rcx,4)
+ 	movl	$100, %eax

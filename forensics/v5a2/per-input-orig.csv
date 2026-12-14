@@ -1,0 +1,11 @@
+config,id,program,median_us,min_us,max_us,reference,speedup
+Off,006,specialization_loop,7839.0,7536.0,12609.0,Off,1.0
+Off,007,multiblock_inline,8008.0,7660.0,12927.0,Off,1.0
+Off,123,call_chain_loop_example,32619.0,30862.0,40596.0,Off,1.0
+Off,134,recursive_effect,7894.0,7327.0,10746.0,Off,1.0
+Off,135,recursive_effect,19111.0,17818.0,20509.0,Off,1.0
+R,006,specialization_loop,7839.0,7536.0,12609.0,Off,1.0
+R,007,multiblock_inline,8008.0,7660.0,12927.0,Off,1.0
+R,123,call_chain_loop_example,7072.0,6771.0,8942.0,Off,4.612415158371041
+R,134,recursive_effect,7894.0,7327.0,10746.0,Off,1.0
+R,135,recursive_effect,19111.0,17818.0,20509.0,Off,1.0

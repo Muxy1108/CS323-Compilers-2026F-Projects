@@ -1,0 +1,6 @@
+set -eu
+test "$1" = A
+python3 -B vbench.py time final "$@"
+python3 -B vdiff.py final "$@"
+python3 -B vbench.py b01 recheck "$@"
+python3 -B preserve.py final "$@"

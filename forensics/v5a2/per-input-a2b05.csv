@@ -1,0 +1,11 @@
+config,id,program,median_us,min_us,max_us,reference,speedup
+A,001,sample,6314.0,5987.0,12108.0,A,1.0
+A,131,power,26811.0,23373.0,32584.0,A,1.0
+A,132,power,25827.0,23703.0,32504.0,A,1.0
+A,164,signed_arithmetic,15587.0,14980.0,20452.0,A,1.0
+A,165,signed_arithmetic,20106.0,19308.0,32765.0,A,1.0
+A2,001,sample,6314.0,5987.0,12108.0,A,1.0
+A2,131,power,26811.0,23373.0,32584.0,A,1.0
+A2,132,power,25827.0,23703.0,32504.0,A,1.0
+A2,164,signed_arithmetic,15587.0,14980.0,20452.0,A,1.0
+A2,165,signed_arithmetic,20106.0,19308.0,32765.0,A,1.0

@@ -1,0 +1,16 @@
+{
+  "origin": "R0",
+  "modules": [],
+  "patch_sha256": {},
+  "origin_sha256": "765c45f8d7c2216cf727a9d36422daddc780bf6037dd23390017de9e8e5ecdbf",
+  "source_sha256": {
+    "Splc.g4": "2d223c44a2f31667e3e6790875fbc7e5be5661a59b3632f82e312def8273eb60",
+    "src/main/java/impl/FunctionIR.java": "c312bc2f023405a1af4b30dcc5cf7e18a3ab81a6751819bc9cbb18d48cbf9047",
+    "src/main/java/impl/IRGenerator.java": "3c2a5ec382e38c46380e0aa8c69189d1456701642e71cd4f0acf504ed9dd141a",
+    "src/main/java/impl/ScalarOptimizer.java": "6f1a6f5466d47344a63d65ff7ce14fbc8f7db97dd485f8e22f7ba8c23d7de2d6"
+  },
+  "options_source": null,
+  "archive_commit": "ad5b25f",
+  "archive_member": "submission_v0.zip",
+  "git_archive_verified_sha256": "765c45f8d7c2216cf727a9d36422daddc780bf6037dd23390017de9e8e5ecdbf"
+}

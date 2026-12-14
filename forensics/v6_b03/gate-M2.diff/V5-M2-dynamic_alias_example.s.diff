@@ -1,0 +1,26 @@
+--- native/V5/dynamic_alias_example.s
++++ native/M2/dynamic_alias_example.s
+@@ -32,18 +32,12 @@
+ 	movq	spl.global.data@GOTPCREL(%rip), %rsi
+ 	movslq	%r8d, %rdi
+ 	movl	%ecx, (%rsi,%rdi,4)
+-	movl	%ecx, %r9d
+-	addl	$10, %r9d
+-	movq	spl.global.data@GOTPCREL(%rip), %rsi
+-	movslq	%r8d, %rdi
+-	movl	%r9d, (%rsi,%rdi,4)
+-	movq	spl.global.data@GOTPCREL(%rip), %rsi
+-	movslq	%r8d, %rdi
+-	movl	(%rsi,%rdi,4), %edi
+-	movq	spl.global.data@GOTPCREL(%rip), %rsi
++	movl	%ecx, %esi
++	addl	$10, %esi
++	movq	spl.global.data@GOTPCREL(%rip), %rdi
+ 	movslq	%r8d, %r8
+-	movl	(%rsi,%r8,4), %esi
+-	addl	%edi, %eax
++	movl	%esi, (%rdi,%r8,4)
++	addl	%esi, %eax
+ 	addl	%esi, %eax
+ 	addl	$1, %ecx
+ 	cmpl	%edx, %ecx

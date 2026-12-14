@@ -1,0 +1,18 @@
+
+int left[64][64];int right[64][64];int out[64][64];
+int main0(){
+ int rounds=read();int n=read();int d=read();int r=0;int s=0;
+ int rows=n+1;int p=0;
+ while(p<n){int q=0;while(q<n){ left[p][q]=p*r+q; right[p][q]=p+q*11+r; q=q+1; }p=p+1;}
+ while(r<rounds){
+  left[r%n][0]=r+d;
+  int i=0;
+  while(i<rows){int j=0;while(j<n){
+   int k=0;int sum=0;
+   while(k<n){sum=sum+left[i][k]*right[k][j];k=k+1;}
+   out[i][j]=sum;j=j+1;
+  }i=i+1;}
+  s=s+out[r%n][(r+d)%n];r=r+1;
+ }
+ write(s);write(out[0][0]);write(out[n-1][n-1]);return 0;
+}

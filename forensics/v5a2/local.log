@@ -1,0 +1,96 @@
+localB01 006 specialization_loop 2
+localB01 007 multiblock_inline 2
+localB01 123 call_chain_loop_example 2
+localB01 134 recursive_effect 3
+localB01 135 recursive_effect 3
+B01 R vs R 5 1.0
+B01 A vs R 5 1.0
+B01 V4 vs R 5 1.5912948598062033
+B01 T vs R 5 1.0592998281688364
+localB02 002 loop_fusion_perf 2
+localB02 005 loop_alias_perf 2
+localB02 008 loop_address 3
+localB02 026 stride 2
+localB02 027 stride 2
+localB02 038 reverse 2
+localB02 039 reverse 2
+localB02 044 sum 2
+localB02 045 sum 2
+localB02 125 counted 2
+localB02 126 counted 2
+localB02 137 dynamic_scalar 1
+localB02 138 dynamic_scalar 1
+B02 R vs R 13 1.0
+B02 A vs R 13 0.9998560453955274
+B02 V4 vs R 13 2.089866408114946
+B02 T vs R 13 0.9998560453955274
+localB03 028 raw 2
+localB03 029 raw 2
+localB03 030 war 2
+localB03 031 war 2
+localB03 032 waw 2
+localB03 033 waw 2
+localB03 034 streams 2
+localB03 035 streams 2
+localB03 048 allocation 2
+localB03 049 same 2
+localB03 050 same 2
+localB03 051 distinct 2
+localB03 052 distinct 2
+localB03 053 overlap 2
+localB03 054 overlap 2
+localB03 128 join 2
+localB03 129 join 2
+localB03 141 symbolic_calls 2
+localB03 142 symbolic_calls 2
+B03 R vs R 19 1.0
+B03 A vs R 19 1.0
+B03 V4 vs R 19 1.3155096195740008
+B03 T vs R 19 1.0
+localB05 001 sample 2
+localB05 131 power 3
+localB05 132 power 3
+localB05 164 signed_arithmetic 2
+localB05 165 signed_arithmetic 2
+B05 R vs R 5 1.0
+B05 A vs R 5 1.0
+B05 V4 vs R 5 2.335267450338962
+B05 T vs R 5 2.332393038767319
+localB04 003 loop_blocking 2
+localB04 004 loop_fusion 2
+localB04 009 nested_loop 3
+localB04 010 nested_loop 3
+localB04 011 dot_product 2
+localB04 012 dot_product 2
+localB04 013 dot_product 2
+localB04 014 loop_vector 2
+localB04 015 loop_vector 2
+localB04 016 array_transform_vector 2
+localB04 017 array_transform_vector 2
+localB04 018 fixed_unroll 2
+localB04 019 matrix_multiply_blocked 3
+localB04 020 matrix_multiply_blocked 3
+localB04 021 mixed 3
+localB04 022 matrix_update_blocked 3
+localB04 023 matrix_update_blocked 3
+localB04 024 offset 3
+localB04 025 offset 3
+localB04 036 cube 2
+localB04 037 cube 2
+localB04 040 producer 2
+localB04 041 producer 2
+localB04 042 update 2
+localB04 043 update 2
+localB04 046 transpose 3
+localB04 047 transpose 3
+localB04 145 tensor_triangular 3
+localB04 146 tensor_triangular 3
+localB04 149 stencil_rect 2
+localB04 150 stencil_rect 2
+localB04 151 stencil_rect 2
+localB04 153 records_stride_call 2
+localB04 154 records_stride_call 2
+B04 R vs R 34 1.0
+B04 A vs R 34 0.9908663926725113
+B04 V4 vs R 34 1.4209910180850003
+B04 T vs R 34 0.9908663926725113

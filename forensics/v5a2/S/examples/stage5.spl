@@ -1,0 +1,20 @@
+int main0() {
+    int n = read();
+    int x = read();
+    int sum = 0;
+    int i = 0;
+    int bias = 3;
+    bias = bias + 4;
+    while (i < n) {
+        int a = (i + x) * 3;
+        int b = (i + x) * 3;
+        int unused = (a + b) * (a + b);
+        if (bias != 7) {
+            sum = sum + 500;
+        }
+        sum = sum + a + b + bias;
+        i = i + 1;
+    }
+    write(sum);
+    return 0;
+}

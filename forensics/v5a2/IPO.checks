@@ -1,0 +1,14 @@
+../../examples/tail_recursion
+../../v5_experiments/safe-cases/licm_zero_trip
+../../v5_experiments/safe-cases/recurrence_index_wrap
+../../v5_experiments/safe-cases/recurrence_nested_base
+../../v5_experiments/safe-cases/scoped_entry_alloca
+../../v5_experiments/safe-cases/sroa_nested_dynamic
+../../v5_experiments/safe-cases/termination_compare_value
+../../v5_experiments/regressions/ipo_tail_parameter_swap
+../../v5_experiments/regressions/memory_dse_call_read
+../../v5_experiments/regressions/memory_partial_overlap
+extra/conditional
+extra/leaf
+extra/pow
+extra/sync

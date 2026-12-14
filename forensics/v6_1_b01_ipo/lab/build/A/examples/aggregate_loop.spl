@@ -1,0 +1,27 @@
+struct Pair {
+    int left;
+    int right;
+};
+
+int calls;
+
+struct Pair makePair(int value) {
+    calls = calls + 1;
+    struct Pair result;
+    result.left = value + 1;
+    result.right = value * value;
+    return result;
+}
+
+int main0() {
+    int count = read();
+    int i = 0;
+    int sum = 0;
+    while (i < count) {
+        sum = sum + makePair(i).left + makePair(i).right;
+        i = i + 1;
+    }
+    write(sum);
+    write(calls);
+    return 0;
+}

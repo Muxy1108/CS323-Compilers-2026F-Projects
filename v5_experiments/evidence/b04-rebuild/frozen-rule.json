@@ -1,0 +1,10 @@
+{
+  "reference": "R4",
+  "history": {"R0": 1.0971, "R1": 1.8022, "R2": 1.5595, "R3": 1.5608, "R4": 1.5601},
+  "family_weights": {"padded": 0.6666666666666666, "padded_reverse": 0.3333333333333333},
+  "aggregation": "geometric mean of per-input median ratios within each family; weighted geometric mean across families",
+  "calibration": ["affine-holdout/padded", "padded-reverse-holdout/padded_reverse"],
+  "qualification": {"program_indexes": [6, 7, 8], "sizes": [8, 17, 35], "rounds": 51, "cpu": 2},
+  "thresholds": {"R0_relative_error": 0.10, "R1_R2_R3_relative_error": 0.05},
+  "rule": "All reference and version outputs must pass on every qualification input before the historical-vector check."
+}

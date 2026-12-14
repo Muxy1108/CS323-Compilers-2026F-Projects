@@ -1,0 +1,40 @@
+--- native/A/cfg_cse_example.s
++++ native/C/cfg_cse_example.s
+@@ -63,25 +63,23 @@
+ 	.cfi_def_cfa_offset 16
+ 	callq	read@PLT
+ 	movl	%eax, %edi
+-	movl	%edi, 4(%rsp)                   # 4-byte Spill
++	movl	%edi, (%rsp)                    # 4-byte Spill
+ 	movl	$1, %esi
+ 	callq	spl.fn.compute@PLT
+ 	movl	%eax, %edi
+ 	callq	write@PLT
+-	movl	4(%rsp), %edi                   # 4-byte Reload
++	movl	(%rsp), %edi                    # 4-byte Reload
+ 	xorl	%esi, %esi
+ 	callq	spl.fn.compute@PLT
+ 	movl	%eax, %edi
+ 	callq	write@PLT
+-	movl	4(%rsp), %edi                   # 4-byte Reload
+-	movl	$1, %esi
+-	callq	spl.fn.siblings@PLT
+-	movl	%eax, %edi
++	movl	(%rsp), %edi                    # 4-byte Reload
++	imull	%edi, %edi
++	movl	%edi, 4(%rsp)                   # 4-byte Spill
++	addl	$1, %edi
+ 	callq	write@PLT
+ 	movl	4(%rsp), %edi                   # 4-byte Reload
+-	xorl	%esi, %esi
+-	callq	spl.fn.siblings@PLT
+-	movl	%eax, %edi
++	addl	$2, %edi
+ 	callq	write@PLT
+ 	xorl	%eax, %eax
+ 	popq	%rcx
+@@ -96,4 +94,3 @@
+ 	.addrsig_sym read
+ 	.addrsig_sym write
+ 	.addrsig_sym spl.fn.compute
+-	.addrsig_sym spl.fn.siblings

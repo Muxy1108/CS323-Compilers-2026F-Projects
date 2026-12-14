@@ -1,0 +1,78 @@
+--- R/matrix_tiles-7.ll	2026-12-14 18:40:51.985725308 +0800
++++ A2/matrix_tiles-7.ll	2026-12-14 18:49:35.739762570 +0800
+@@ -20,7 +20,6 @@
+   %v11 = icmp slt i32 0, %v3
+   %v142 = getelementptr [64 x [64 x i32]], ptr @spl.global.left, i32 0, i32 0
+   %v145 = getelementptr [64 x [64 x i32]], ptr @spl.global.right, i32 0, i32 0
+-  %v148 = getelementptr [64 x i32], ptr %v142, i32 %v3
+   br i1 %v11, label %while.body.0, label %while.end.1
+ while.body.0:
+   %merge68 = phi i32 [ 0, %entry ], [ %v41, %while.end.3 ]
+@@ -48,17 +47,15 @@
+   br i1 %v141, label %while.body.2, label %while.end.3
+ while.end.3:
+   %v41 = add i32 %merge68, 1
++  %v44 = icmp slt i32 %v41, %v3
+   %v144 = getelementptr [64 x i32], ptr %v143, i32 1
+   %v147 = getelementptr [64 x i32], ptr %v146, i32 1
+-  %v149 = icmp ne ptr %v144, %v148
+-  br i1 %v149, label %while.body.0, label %while.end.1
++  br i1 %v44, label %while.body.0, label %while.end.1
+ while.end.1:
+   %v47 = icmp slt i32 0, %v1
+   %v59 = icmp slt i32 2, %v3
+-  %v150 = getelementptr [64 x [64 x i32]], ptr @spl.global.left, i32 0, i32 2
+-  %v153 = getelementptr [64 x [64 x i32]], ptr @spl.global.out, i32 0, i32 2
+-  %v158 = sub i32 %v3, 2
+-  %v156 = getelementptr [64 x i32], ptr %v150, i32 %v158
++  %v148 = getelementptr [64 x [64 x i32]], ptr @spl.global.left, i32 0, i32 2
++  %v151 = getelementptr [64 x [64 x i32]], ptr @spl.global.out, i32 0, i32 2
+   br i1 %v47, label %while.body.4, label %while.end.5
+ while.body.4:
+   %merge9 = phi i32 [ 0, %while.end.1 ], [ %v116, %while.end.7 ]
+@@ -70,8 +67,9 @@
+   store i32 %v55, ptr %v52
+   br i1 %v59, label %while.body.6, label %while.end.7
+ while.body.6:
+-  %v151 = phi ptr [ %v150, %while.body.4 ], [ %v152, %while.end.9 ]
+-  %v154 = phi ptr [ %v153, %while.body.4 ], [ %v155, %while.end.9 ]
++  %merge70 = phi i32 [ 2, %while.body.4 ], [ %v98, %while.end.9 ]
++  %v149 = phi ptr [ %v148, %while.body.4 ], [ %v150, %while.end.9 ]
++  %v152 = phi ptr [ %v151, %while.body.4 ], [ %v153, %while.end.9 ]
+   store i32 0, ptr %v60
+   br i1 %v11, label %while.body.8, label %while.end.9
+ while.body.8:
+@@ -82,7 +80,7 @@
+ while.body.10:
+   %v69 = load i32, ptr %v65
+   %v72 = load i32, ptr %v64
+-  %v73 = getelementptr [64 x i32], ptr %v151, i32 0, i32 %v72
++  %v73 = getelementptr [64 x i32], ptr %v149, i32 0, i32 %v72
+   %v74 = load i32, ptr %v73
+   %v76 = getelementptr [64 x [64 x i32]], ptr @spl.global.right, i32 0, i32 %v72
+   %v78 = getelementptr [64 x i32], ptr %v76, i32 0, i32 %v77
+@@ -96,7 +94,7 @@
+   br i1 %v86, label %while.body.10, label %while.end.11
+ while.end.11:
+   %v89 = load i32, ptr %v60
+-  %v90 = getelementptr [64 x i32], ptr %v154, i32 0, i32 %v89
++  %v90 = getelementptr [64 x i32], ptr %v152, i32 0, i32 %v89
+   %v91 = load i32, ptr %v65
+   store i32 %v91, ptr %v90
+   %v93 = add i32 %v89, 1
+@@ -104,10 +102,11 @@
+   %v96 = icmp slt i32 %v93, %v3
+   br i1 %v96, label %while.body.8, label %while.end.9
+ while.end.9:
+-  %v152 = getelementptr [64 x i32], ptr %v151, i32 1
+-  %v155 = getelementptr [64 x i32], ptr %v154, i32 1
+-  %v157 = icmp ne ptr %v152, %v156
+-  br i1 %v157, label %while.body.6, label %while.end.7
++  %v98 = add i32 %merge70, 1
++  %v101 = icmp slt i32 %v98, %v3
++  %v150 = getelementptr [64 x i32], ptr %v149, i32 1
++  %v153 = getelementptr [64 x i32], ptr %v152, i32 1
++  br i1 %v101, label %while.body.6, label %while.end.7
+ while.end.7:
+   %v106 = getelementptr [64 x [64 x i32]], ptr @spl.global.out, i32 0, i32 %v50
+   %v111 = srem i32 %v55, %v3

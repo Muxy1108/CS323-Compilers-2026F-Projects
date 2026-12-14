@@ -1,0 +1,14 @@
+int main0() {
+    int n = read();
+    int x = read();
+    int i = 0;
+    int sum = 0;
+    while (i < n) {
+        x = x + 1;
+        sum = sum + (x ^ 32) + (x ^ 17);
+        i = i + 1;
+    }
+    write(sum);
+    write(x);
+    return 0;
+}

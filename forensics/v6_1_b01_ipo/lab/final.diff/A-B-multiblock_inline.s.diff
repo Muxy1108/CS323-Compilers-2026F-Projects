@@ -1,0 +1,111 @@
+--- native/A/multiblock_inline.s
++++ native/B/multiblock_inline.s
+@@ -69,40 +69,81 @@
+ 	movl	%eax, %ecx
+ 	movl	%ecx, 32(%rsp)                  # 4-byte Spill
+ 	movl	%eax, 36(%rsp)                  # 4-byte Spill
+-	jge	.LBB2_2
++	jge	.LBB2_5
+ .LBB2_1:                                # %while.body.0
+                                         # =>This Inner Loop Header: Depth=1
+-	movl	36(%rsp), %eax                  # 4-byte Reload
+-	movl	32(%rsp), %edi                  # 4-byte Reload
++	movl	32(%rsp), %eax                  # 4-byte Reload
++	movl	36(%rsp), %ecx                  # 4-byte Reload
++	movl	%ecx, 20(%rsp)                  # 4-byte Spill
+ 	movl	%eax, 24(%rsp)                  # 4-byte Spill
+-	movl	%edi, 20(%rsp)                  # 4-byte Spill
+-	callq	spl.fn.choose@PLT
+-	movl	20(%rsp), %ecx                  # 4-byte Reload
++	movl	%eax, %edx
++	shrl	$31, %edx
++	movl	%eax, %ecx
++	addl	%edx, %ecx
++	andl	$-2, %ecx
++	subl	%ecx, %eax
++	cmpl	$0, %eax
++	jne	.LBB2_3
++# %bb.2:                                # %ipo.26.if.then.0
++                                        #   in Loop: Header=BB2_1 Depth=1
++	movl	24(%rsp), %eax                  # 4-byte Reload
++	addl	$3, %eax
++	movl	%eax, 16(%rsp)                  # 4-byte Spill
++	jmp	.LBB2_4
++.LBB2_3:                                # %ipo.26.if.end.1
++                                        #   in Loop: Header=BB2_1 Depth=1
++	movl	24(%rsp), %eax                  # 4-byte Reload
++	subl	$3, %eax
++	movl	%eax, 16(%rsp)                  # 4-byte Spill
++.LBB2_4:                                # %ipo.26.return
++                                        #   in Loop: Header=BB2_1 Depth=1
+ 	movl	28(%rsp), %edx                  # 4-byte Reload
+-	movl	%eax, %esi
+-	movl	24(%rsp), %eax                  # 4-byte Reload
++	movl	24(%rsp), %ecx                  # 4-byte Reload
++	movl	20(%rsp), %eax                  # 4-byte Reload
++	movl	16(%rsp), %esi                  # 4-byte Reload
+ 	addl	%esi, %eax
+ 	addl	$1, %ecx
+ 	cmpl	%edx, %ecx
+ 	movl	%ecx, 32(%rsp)                  # 4-byte Spill
+ 	movl	%eax, 36(%rsp)                  # 4-byte Spill
+ 	jl	.LBB2_1
+-.LBB2_2:                                # %while.end.1
++.LBB2_5:                                # %while.end.1
+ 	movl	28(%rsp), %ecx                  # 4-byte Reload
+ 	movl	36(%rsp), %eax                  # 4-byte Reload
++	movl	%eax, 4(%rsp)                   # 4-byte Spill
++	cmpl	$0, %ecx
++	setg	%cl
++	movb	%cl, 11(%rsp)                   # 1-byte Spill
++	testb	$1, %cl
+ 	movl	%eax, 12(%rsp)                  # 4-byte Spill
+-	cmpl	$0, %ecx
+-	movl	%eax, 16(%rsp)                  # 4-byte Spill
+-	jle	.LBB2_4
+-# %bb.3:                                # %if.then.2
+-	movl	28(%rsp), %edi                  # 4-byte Reload
+-	callq	spl.fn.observe@PLT
+-	movl	%eax, %ecx
+-	movl	12(%rsp), %eax                  # 4-byte Reload
++	jne	.LBB2_6
++	jmp	.LBB2_10
++.LBB2_6:                                # %if.then.2
++	movb	11(%rsp), %al                   # 1-byte Reload
++	movq	spl.global.hits@GOTPCREL(%rip), %rcx
++	movl	(%rcx), %edx
++	addl	$1, %edx
++	movq	spl.global.hits@GOTPCREL(%rip), %rcx
++	movl	%edx, (%rcx)
++	testb	$1, %al
++	jne	.LBB2_7
++	jmp	.LBB2_8
++.LBB2_7:                                # %ipo.34.if.then.0
++	movl	28(%rsp), %eax                  # 4-byte Reload
++	addl	$7, %eax
++	movl	%eax, (%rsp)                    # 4-byte Spill
++	jmp	.LBB2_9
++.LBB2_8:                                # %ipo.34.if.end.1
++	movl	28(%rsp), %eax                  # 4-byte Reload
++	subl	$7, %eax
++	movl	%eax, (%rsp)                    # 4-byte Spill
++.LBB2_9:                                # %ipo.34.return
++	movl	4(%rsp), %eax                   # 4-byte Reload
++	movl	(%rsp), %ecx                    # 4-byte Reload
+ 	addl	%ecx, %eax
+-	movl	%eax, 16(%rsp)                  # 4-byte Spill
+-.LBB2_4:                                # %if.end.3
+-	movl	16(%rsp), %edi                  # 4-byte Reload
++	movl	%eax, 12(%rsp)                  # 4-byte Spill
++.LBB2_10:                               # %if.end.3
++	movl	12(%rsp), %edi                  # 4-byte Reload
+ 	callq	write@PLT
+ 	movq	spl.global.hits@GOTPCREL(%rip), %rax
+ 	movl	(%rax), %edi
+@@ -127,6 +168,4 @@
+ 	.addrsig
+ 	.addrsig_sym read
+ 	.addrsig_sym write
+-	.addrsig_sym spl.fn.choose
+-	.addrsig_sym spl.fn.observe
+ 	.addrsig_sym spl.global.hits

@@ -1,0 +1,17 @@
+set -eu
+v=$1
+framework=$PWD
+while [ ! -f "$framework/SplLexer.g4" ]; do
+    test "$framework" != /
+    framework=$(dirname "$framework")
+done
+p=build/$v
+mkdir -p $p/src/main/java $p/target/lint
+cp "$framework"/Makefile "$framework"/SplLexer.g4 $v/Splc.g4 $p
+cp -r "$framework"/runtime $p/
+cp "$framework"/src/main/java/Main.java $p/src/main/java/
+cp -r $v/src/main/java/impl $p/src/main/java/
+cd $p
+sha256sum Splc.g4 src/main/java/impl/*.java >hash
+make build ANTLR_JAR=/tmp/antlr.jar >build.log 2>&1
+javac --release 17 -cp target/project.jar:/tmp/antlr.jar -d target/lint "$framework"/benchmarks/b04/Batch.java

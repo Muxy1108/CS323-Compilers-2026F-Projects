@@ -1,0 +1,76 @@
+--- native/C/recursive_effect.spl.ll
++++ native/D/recursive_effect.spl.ll
+@@ -99,21 +99,65 @@
+   %v8 = icmp slt i32 0, %v1
+   br i1 %v8, label %while.body.0, label %while.end.1
+ while.body.0:
+-  %merge1 = phi i32 [ 0, %entry ], [ %v18, %while.body.0 ]
+-  %merge0 = phi i32 [ 0, %entry ], [ %v16, %while.body.0 ]
+-  %v12 = call i32 @spl.fn.chain(i32 %merge1, i32 %v3)
+-  %v13 = add i32 %merge0, %v12
+-  %v15 = call i32 @spl.fn.chain(i32 %merge1, i32 7)
+-  %v16 = add i32 %v13, %v15
++  %merge1 = phi i32 [ 0, %entry ], [ %v18, %ipo.53.ipo.17.return ]
++  %merge0 = phi i32 [ 0, %entry ], [ %v16, %ipo.53.ipo.17.return ]
++  %v28 = sext i32 %merge1 to i64
++  %v29 = mul i64 %v28, 2863311531
++  %v30 = ashr i64 %v29, 33
++  %v31 = trunc i64 %v30 to i32
++  %v32 = ashr i32 %merge1, 31
++  %v33 = sub i32 %v31, %v32
++  %v34 = mul i32 %v33, 3
++  %v35 = sub i32 %merge1, %v34
++  %v36 = icmp eq i32 %v35, 0
++  br i1 %v36, label %ipo.27.ipo.17.if.then.0, label %ipo.27.ipo.17.if.end.1
++ipo.27.ipo.17.if.then.0:
++  %v37 = getelementptr [4 x i32], ptr @spl.global.out, i32 0, i32 1
++  %v38 = load i32, ptr %v37
++  %v39 = add i32 %v38, 1
++  store i32 %v39, ptr %v37
++  %v40 = add i32 %merge1, %v3
++  %v42 = add i32 %v40, %v39
++  br label %ipo.27.ipo.17.return
++ipo.27.ipo.17.if.end.1:
++  %v43 = sub i32 %merge1, %v3
++  br label %ipo.27.ipo.17.return
++ipo.27.ipo.17.return:
++  %v44 = phi i32 [ %v42, %ipo.27.ipo.17.if.then.0 ], [ %v43, %ipo.27.ipo.17.if.end.1 ]
++  %v45 = mul i64 %v28, 780903145
++  %v46 = ashr i64 %v45, 33
++  %v47 = trunc i64 %v46 to i32
++  %v48 = sub i32 %v47, %v32
++  %v49 = mul i32 %v48, 11
++  %v50 = sub i32 %merge1, %v49
++  %v51 = call i32 @spl.fn.recur(i32 %v50, i32 %v3)
++  %v52 = add i32 %v44, %v51
++  %v13 = add i32 %merge0, %v52
++  br i1 %v36, label %ipo.53.ipo.17.if.then.0, label %ipo.53.ipo.17.if.end.1
++ipo.53.ipo.17.if.then.0:
++  %v63 = getelementptr [4 x i32], ptr @spl.global.out, i32 0, i32 1
++  %v64 = load i32, ptr %v63
++  %v65 = add i32 %v64, 1
++  store i32 %v65, ptr %v63
++  %v66 = add i32 %merge1, 7
++  %v68 = add i32 %v66, %v65
++  br label %ipo.53.ipo.17.return
++ipo.53.ipo.17.if.end.1:
++  %v69 = sub i32 %merge1, 7
++  br label %ipo.53.ipo.17.return
++ipo.53.ipo.17.return:
++  %v70 = phi i32 [ %v68, %ipo.53.ipo.17.if.then.0 ], [ %v69, %ipo.53.ipo.17.if.end.1 ]
++  %v77 = call i32 @spl.fn.recur(i32 %v50, i32 7)
++  %v78 = add i32 %v70, %v77
++  %v16 = add i32 %v13, %v78
+   %v18 = add i32 %merge1, 1
+   %v21 = icmp slt i32 %v18, %v1
+   br i1 %v21, label %while.body.0, label %while.end.1
+ while.end.1:
+-  %merge4 = phi i32 [ 0, %entry ], [ %v16, %while.body.0 ]
++  %merge4 = phi i32 [ 0, %entry ], [ %v16, %ipo.53.ipo.17.return ]
+   %v23 = call i32 @write(i32 %merge4)
+   %v24 = getelementptr [4 x i32], ptr @spl.global.out, i32 0, i32 1
+   %v25 = load i32, ptr %v24
+   %v26 = call i32 @write(i32 %v25)
+   ret i32 0
+-
+ }

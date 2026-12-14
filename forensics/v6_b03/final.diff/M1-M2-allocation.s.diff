@@ -1,0 +1,38 @@
+--- native/M1/allocation.s
++++ native/M2/allocation.s
+@@ -23,18 +23,18 @@
+ 	jge	.LBB0_2
+ .LBB0_1:                                # %while.body.0
+                                         # =>This Inner Loop Header: Depth=1
+-	movl	-4(%rbp), %edi                  # 4-byte Reload
++	movl	-4(%rbp), %r8d                  # 4-byte Reload
+ 	movl	-8(%rbp), %ecx                  # 4-byte Reload
+ 	movl	-12(%rbp), %edx                 # 4-byte Reload
+ 	movq	%rsp, %rsi
+ 	movq	%rsp, %rax
+ 	addq	$-4096, %rax                    # imm = 0xF000
+ 	movq	%rax, %rsp
+-	movq	%rsp, %r8
+-	addq	$-16, %r8
+-	movq	%r8, %rsp
+-	movl	%ecx, (%r8)
+-	movl	%edi, 4(%r8)
++	movq	%rsp, %rdi
++	addq	$-16, %rdi
++	movq	%rdi, %rsp
++	movl	%ecx, (%rdi)
++	movl	%r8d, 4(%rdi)
+ 	movl	%ecx, %edi
+ 	sarl	$31, %edi
+ 	andl	$1023, %edi                     # imm = 0x3FF
+@@ -43,8 +43,8 @@
+ 	andl	$-1024, %r9d                    # imm = 0xFC00
+ 	movl	%ecx, %edi
+ 	subl	%r9d, %edi
+-	movl	(%r8), %r9d
+-	addl	4(%r8), %r9d
++	movl	%ecx, %r9d
++	addl	%r8d, %r9d
+ 	movslq	%edi, %r8
+ 	movl	%r9d, (%rax,%r8,4)
+ 	movslq	%edi, %rdi

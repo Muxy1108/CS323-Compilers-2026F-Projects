@@ -1,0 +1,10 @@
+--- native/M2/memory_partial_overlap.spl.ll
++++ native/M3L/memory_partial_overlap.spl.ll
+@@ -39,7 +39,6 @@
+   %v23 = load i32, ptr %v4
+   %v25 = add i32 %v21, %v23
+   %v8 = call i32 @write(i32 %v25)
+-  store i32 7, ptr %v14
+   store i32 13, ptr %v14
+   %v36 = mul i32 7, 100
+   %v40 = add i32 %v36, 13

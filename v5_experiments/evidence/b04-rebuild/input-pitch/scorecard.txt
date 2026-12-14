@@ -1,0 +1,28 @@
+subset ['input-pitch'] None None None
+excluded output/verification {}
+profile cases speedup_vs_R4 relative_historical_error
+R0                      18 0.7744 +10.12%
+R1                      18 1.0868 -5.92%
+R2                      18 1.0355 +3.59%
+R3                      18 1.0242 +2.37%
+R4                      18 1.0000 +0.00%
+package-conservative    18 0.9769 -
+package-diagnostic      18 0.9808 -
+package-performance     18 0.9792 -
+historical threshold: FAIL
+profile cases absolute_speedup_vs_C relative_historical_error
+R0                      18 1.2677 +15.55%
+R1                      18 1.7790 -1.29%
+R2                      18 1.6951 +8.70%
+R3                      18 1.6765 +7.41%
+R4                      18 1.6370 +4.93%
+package-conservative    18 1.5992 -
+package-diagnostic      18 1.6055 -
+package-performance     18 1.6030 -
+omitted program, R0 R1 R2 R3
+padded 12 0.7952 1.0999 1.0424 1.0316
+padded 13 0.7623 1.1059 1.0413 1.0297
+padded 14 0.7661 1.0553 1.0231 1.0113
+padded_reverse 12 0.7747 1.0888 1.0324 1.0181
+padded_reverse 13 0.7709 1.0822 1.0390 1.0223
+padded_reverse 14 0.7777 1.0893 1.0351 1.0321

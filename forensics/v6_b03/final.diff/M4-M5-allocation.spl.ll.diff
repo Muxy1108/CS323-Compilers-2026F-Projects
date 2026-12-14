@@ -1,0 +1,14 @@
+--- native/M4/allocation.spl.ll
++++ native/M5/allocation.spl.ll
+@@ -17,11 +17,6 @@
+   %merge1 = phi i32 [ 0, %entry ], [ %v33, %while.body.0 ]
+   %v7 = call ptr @llvm.stacksave.p0()
+   %v8 = alloca [1024 x i32]
+-  %v9 = alloca %struct.Pair
+-  %v10 = getelementptr %struct.Pair, ptr %v9, i32 0, i32 0
+-  store i32 %merge0, ptr %v10
+-  %v12 = getelementptr %struct.Pair, ptr %v9, i32 0, i32 1
+-  store i32 %merge1, ptr %v12
+   %v15 = ashr i32 %merge0, 31
+   %v16 = and i32 %v15, 1023
+   %v17 = add i32 %merge0, %v16

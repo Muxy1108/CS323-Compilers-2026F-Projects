@@ -1,0 +1,5 @@
+set -e
+set -- V5 M1 M2 M3L M3 M4 M5
+python3 -B vbench.py time final "$@"
+python3 -B vdiff.py final "$@"
+python3 -B vbench.py b03 recheck "$@"

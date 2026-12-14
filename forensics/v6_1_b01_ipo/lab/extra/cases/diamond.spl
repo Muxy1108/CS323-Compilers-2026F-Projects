@@ -1,0 +1,7 @@
+int score(int x){if(x>5){return x-3;}return x+4;}
+int run(int x,int y){
+    int s=0;
+    if(x<y) {s=score(y)+score(x);} else {s=score(x)-score(y);}
+    return s*2;
+}
+int main0(){int x=read();int y=read();write(run(x,y));write(run(y,x));return 0;}

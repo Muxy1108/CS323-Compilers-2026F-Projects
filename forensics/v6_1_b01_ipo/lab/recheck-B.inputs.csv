@@ -1,0 +1,11 @@
+category,id,program,name,weight,median_us,min_us,max_us,vsA,vsV1
+B01,006,specialization_loop,A,1,4602.0,4376.0,7075.0,1.0,
+B01,006,specialization_loop,B,1,4602.0,4376.0,7075.0,1.0,
+B01,007,multiblock_inline,A,1,4717.0,4425.0,8816.0,1.0,
+B01,007,multiblock_inline,B,1,4497.0,4244.0,6720.0,1.0489215032243717,
+B01,123,call_chain_loop_example,B,1,3647.0,3356.0,6845.0,1.128324650397587,
+B01,123,call_chain_loop_example,A,1,4115.0,3862.0,8792.0,1.0,
+B01,134,recursive_effect,B,1,3113.0,2933.0,3775.0,1.224863475746868,
+B01,134,recursive_effect,A,1,3813.0,3522.0,4802.0,1.0,
+B01,135,recursive_effect,B,1,7272.0,6834.0,9675.0,1.2251100110011002,
+B01,135,recursive_effect,A,1,8909.0,8429.0,10466.0,1.0,

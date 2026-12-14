@@ -1,0 +1,62 @@
+declare i32 @read()
+declare i32 @write(i32)
+declare i32 @__spl_pow(i32, i32)
+declare ptr @llvm.stacksave.p0()
+declare void @llvm.stackrestore.p0(ptr)
+
+@spl.global.a = global [2 x i32] zeroinitializer
+@spl.global.b = global [2 x i32] zeroinitializer
+
+
+
+
+define i32 @spl.fn.touch(ptr %arg0, ptr %arg1, i32 %arg2) {
+entry:
+  %v2 = icmp sgt i32 %arg2, 0
+  br i1 %v2, label %if.then.0, label %if.end.1
+if.then.0:
+  %v3 = getelementptr [2 x i32], ptr %arg0, i32 0, i32 0
+  %v4 = getelementptr [2 x i32], ptr %arg1, i32 0, i32 0
+  %v5 = load i32, ptr %v4
+  %v7 = add i32 %v5, %arg2
+  store i32 %v7, ptr %v3
+  %v9 = load i32, ptr %v4
+  ret i32 %v9
+if.end.1:
+  %v10 = getelementptr [2 x i32], ptr %arg1, i32 0, i32 0
+  %v11 = getelementptr [2 x i32], ptr %arg0, i32 0, i32 0
+  %v12 = load i32, ptr %v11
+  %v14 = sub i32 %v12, %arg2
+  store i32 %v14, ptr %v10
+  %v16 = load i32, ptr %v11
+  ret i32 %v16
+
+}
+
+define i32 @main0() {
+entry:
+  %v1 = call i32 @read()
+  %v2 = getelementptr [2 x i32], ptr @spl.global.a, i32 0, i32 0
+  store i32 2, ptr %v2
+  %v3 = getelementptr [2 x i32], ptr @spl.global.b, i32 0, i32 0
+  store i32 10, ptr %v3
+  %v5 = call i32 @spl.fn.touch(ptr @spl.global.a, ptr @spl.global.b, i32 %v1)
+  %v6 = call i32 @write(i32 %v5)
+  %v8 = load i32, ptr %v2
+  %v9 = call i32 @write(i32 %v8)
+  %v11 = call i32 @spl.fn.touch(ptr @spl.global.a, ptr @spl.global.a, i32 %v1)
+  %v12 = call i32 @write(i32 %v11)
+  %v14 = load i32, ptr %v2
+  %v15 = call i32 @write(i32 %v14)
+  %v17 = sub i32 0, %v1
+  %v18 = call i32 @spl.fn.touch(ptr @spl.global.a, ptr @spl.global.b, i32 %v17)
+  %v19 = call i32 @write(i32 %v18)
+  %v21 = load i32, ptr %v3
+  %v22 = call i32 @write(i32 %v21)
+  %v25 = call i32 @spl.fn.touch(ptr @spl.global.b, ptr @spl.global.b, i32 %v17)
+  %v26 = call i32 @write(i32 %v25)
+  %v28 = load i32, ptr %v3
+  %v29 = call i32 @write(i32 %v28)
+  ret i32 0
+
+}

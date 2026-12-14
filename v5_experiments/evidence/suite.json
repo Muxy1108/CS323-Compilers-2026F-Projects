@@ -1,0 +1,3160 @@
+[
+  {
+    "program": "sample",
+    "category": "B05",
+    "aliases": [
+      "sample",
+      "sample_forensic"
+    ],
+    "families": [
+      "35-program",
+      "32-program-forensic"
+    ],
+    "timed": true,
+    "stdin": "3130303030303020370a",
+    "expected": null,
+    "id": "001",
+    "spl_sha256": "ab6178f067ab66870c760d45b893a4ec0993b992686b51490fb82d26dcf4ccbb",
+    "stdout_sha256": "55aff83c073bf4a90943df91bba513932ffa4c3770ca663e1b17fcca97a75c7c",
+    "reference_kind": "C -fwrapv"
+  },
+  {
+    "program": "loop_fusion_perf",
+    "category": "B02",
+    "aliases": [
+      "loop_fusion_perf",
+      "loop_fusion_perf_forensic",
+      "loop_fusion_crosscheck"
+    ],
+    "families": [
+      "35-program",
+      "32-program-forensic",
+      "crosscheck"
+    ],
+    "timed": true,
+    "stdin": "353030303030300a",
+    "expected": null,
+    "id": "002",
+    "spl_sha256": "10ad4515d926c074799aac4d21b5cd27d7fc75d89ef681cbe3bdc88a06de5357",
+    "stdout_sha256": "bf8b4dc71da24d0aeeba637e2a38a86a9e747e48d8ed0749bc75fe3a169a777c",
+    "reference_kind": "C -fwrapv"
+  },
+  {
+    "program": "loop_blocking",
+    "category": "B04",
+    "aliases": [
+      "loop_blocking",
+      "loop_blocking_forensic",
+      "cache_blocking_crosscheck"
+    ],
+    "families": [
+      "35-program",
+      "32-program-forensic",
+      "crosscheck"
+    ],
+    "timed": true,
+    "stdin": "3935303030300a",
+    "expected": null,
+    "id": "003",
+    "spl_sha256": "5b9fe137a91eec1b34118b5c2f687730f09b8f67111b45f809475731e695dd93",
+    "stdout_sha256": "7e433da1241066bc8afb0e8fbcf927fe1842442b64800d5bdd5350a39104a620",
+    "reference_kind": "C -fwrapv"
+  },
+  {
+    "program": "loop_fusion",
+    "category": "B04",
+    "aliases": [
+      "loop_fusion",
+      "loop_fusion_forensic"
+    ],
+    "families": [
+      "35-program",
+      "32-program-forensic"
+    ],
+    "timed": true,
+    "stdin": "3935303030300a",
+    "expected": null,
+    "id": "004",
+    "spl_sha256": "7630bbcfd9728be45130b7ea8273c6adabb1ef2946d9c090d38a81312733692d",
+    "stdout_sha256": "9d8f36e9aec69473f311213ca4bb03044b9837f88124461e309036e60a046e7a",
+    "reference_kind": "C -fwrapv"
+  },
+  {
+    "program": "loop_alias_perf",
+    "category": "B02",
+    "aliases": [
+      "loop_alias_perf",
+      "loop_alias_perf_forensic",
+      "counted_alias_crosscheck"
+    ],
+    "families": [
+      "35-program",
+      "32-program-forensic",
+      "crosscheck"
+    ],
+    "timed": true,
+    "stdin": "363030303030300a",
+    "expected": null,
+    "id": "005",
+    "spl_sha256": "50d39a726f920939a31e237af3973c2c20c60b46c58f7a18dc3f78f29fc4979f",
+    "stdout_sha256": "8c217ae070c7680521435fddb8edd68c135921797f283c90d4397e50423ca834",
+    "reference_kind": "C -fwrapv"
+  },
+  {
+    "program": "specialization_loop",
+    "category": "B01",
+    "aliases": [
+      "specialization_loop",
+      "specialization_loop_forensic"
+    ],
+    "families": [
+      "35-program",
+      "32-program-forensic"
+    ],
+    "timed": true,
+    "stdin": "343030303030300a",
+    "expected": null,
+    "id": "006",
+    "spl_sha256": "f2a3f084c3b43fe95f42d2477e3bb00b1a99de4dcb131df9ba7e99671e4be669",
+    "stdout_sha256": "a09dace0d6fb0d9b409699bc2f40b5d0bfdf0a58dc723d5c55b720805963aed8",
+    "reference_kind": "C -fwrapv"
+  },
+  {
+    "program": "multiblock_inline",
+    "category": "B01",
+    "aliases": [
+      "multiblock_inline",
+      "multiblock_inline_forensic"
+    ],
+    "families": [
+      "35-program",
+      "32-program-forensic"
+    ],
+    "timed": true,
+    "stdin": "343030303030300a",
+    "expected": null,
+    "id": "007",
+    "spl_sha256": "7155fbdc215fd40843c0a6ca326713f5a21e008e2ce10d6f18617211a5f2047c",
+    "stdout_sha256": "3b34dcb637a67e232073e7f03d57c25266a112eeb747f32386935ee737fc9bf9",
+    "reference_kind": "C -fwrapv"
+  },
+  {
+    "program": "loop_address",
+    "category": "B02",
+    "aliases": [
+      "loop_address",
+      "loop_address_forensic",
+      "loop_address_crosscheck"
+    ],
+    "families": [
+      "35-program",
+      "32-program-forensic",
+      "crosscheck"
+    ],
+    "timed": true,
+    "stdin": "3630303030302031310a",
+    "expected": null,
+    "id": "008",
+    "spl_sha256": "be03c553cf683c3532967791e91d41e8b2aff88da8ee28afa08ba87798a6cbe0",
+    "stdout_sha256": "140a66bedd70f334f265c7c4360d126895b044d308f6a1641aee03d82f4fb28c",
+    "reference_kind": "C -fwrapv"
+  },
+  {
+    "program": "nested_loop",
+    "category": "B04",
+    "aliases": [
+      "nested_loop",
+      "nested_loop_forensic",
+      "nested_crosscheck"
+    ],
+    "families": [
+      "35-program",
+      "32-program-forensic",
+      "crosscheck"
+    ],
+    "timed": true,
+    "stdin": "32323030303020333120370a",
+    "expected": null,
+    "id": "009",
+    "spl_sha256": "1ca542acd502f4dfc6cd9ebfe0a6de4e3c70777ba7a5b3144023dbb33ae71200",
+    "stdout_sha256": "ac9fd8969a467845fdd57395a332daf403fbccb6048a905d168e5bebf01f9ca8",
+    "reference_kind": "C -fwrapv"
+  },
+  {
+    "program": "nested_loop",
+    "category": "B04",
+    "aliases": [
+      "nested_loop",
+      "nested_loop_forensic"
+    ],
+    "families": [
+      "35-program",
+      "32-program-forensic"
+    ],
+    "timed": true,
+    "stdin": "3830303030302035202d320a",
+    "expected": null,
+    "id": "010",
+    "spl_sha256": "1ca542acd502f4dfc6cd9ebfe0a6de4e3c70777ba7a5b3144023dbb33ae71200",
+    "stdout_sha256": "dc9799124cf640d33d586831a819dc406ae2416f441b4f2860d28287460d1095",
+    "reference_kind": "C -fwrapv"
+  },
+  {
+    "program": "dot_product",
+    "category": "B04",
+    "aliases": [
+      "dot_product",
+      "dot_product_forensic",
+      "dot_long_crosscheck"
+    ],
+    "families": [
+      "35-program",
+      "32-program-forensic",
+      "crosscheck"
+    ],
+    "timed": true,
+    "stdin": "3133303020343039360a",
+    "expected": null,
+    "id": "011",
+    "spl_sha256": "de2ebbc1a526be0023f53eba2fb4e8bb823b7c6844d4e655f5eb93bb6abe5741",
+    "stdout_sha256": "42b8139f0ce1cfcc87781399bc39002e2e068a29bfaf35d4dd5e59beb4fe0b81",
+    "reference_kind": "C -fwrapv"
+  },
+  {
+    "program": "dot_product",
+    "category": "B04",
+    "aliases": [
+      "dot_product",
+      "dot_product_forensic",
+      "dot_short_crosscheck"
+    ],
+    "families": [
+      "35-program",
+      "32-program-forensic",
+      "crosscheck"
+    ],
+    "timed": true,
+    "stdin": "37303030303020370a",
+    "expected": null,
+    "id": "012",
+    "spl_sha256": "de2ebbc1a526be0023f53eba2fb4e8bb823b7c6844d4e655f5eb93bb6abe5741",
+    "stdout_sha256": "de0ef13296eb18fb5e755d3807396fc28d7b97e534fb1ceaab1f3168089e04af",
+    "reference_kind": "C -fwrapv"
+  },
+  {
+    "program": "dot_product",
+    "category": "B04",
+    "aliases": [
+      "dot_product",
+      "dot_product_forensic"
+    ],
+    "families": [
+      "35-program",
+      "32-program-forensic"
+    ],
+    "timed": true,
+    "stdin": "3330303030302031370a",
+    "expected": null,
+    "id": "013",
+    "spl_sha256": "de2ebbc1a526be0023f53eba2fb4e8bb823b7c6844d4e655f5eb93bb6abe5741",
+    "stdout_sha256": "52991406f9839d04eecaf0bc8ff70abad19e36efcdc306b97306f04c5296e210",
+    "reference_kind": "C -fwrapv"
+  },
+  {
+    "program": "loop_vector",
+    "category": "B04",
+    "aliases": [
+      "loop_vector",
+      "loop_vector_forensic"
+    ],
+    "families": [
+      "35-program",
+      "32-program-forensic"
+    ],
+    "timed": true,
+    "stdin": "3135303020343039330a",
+    "expected": null,
+    "id": "014",
+    "spl_sha256": "36b4f8ba6f9aa26a9b726fa0f9cfdc851b17adf33abdde5339142373ce606434",
+    "stdout_sha256": "4362057d2e66059208367c1a73522365f7ff606c7b81bec9311e279e060306f5",
+    "reference_kind": "C -fwrapv"
+  },
+  {
+    "program": "loop_vector",
+    "category": "B04",
+    "aliases": [
+      "loop_vector",
+      "loop_vector_forensic"
+    ],
+    "families": [
+      "35-program",
+      "32-program-forensic"
+    ],
+    "timed": true,
+    "stdin": "35303030303020390a",
+    "expected": null,
+    "id": "015",
+    "spl_sha256": "36b4f8ba6f9aa26a9b726fa0f9cfdc851b17adf33abdde5339142373ce606434",
+    "stdout_sha256": "eec369bad4c526ac45b0243d0708dec5771fe35735fdf43d30d8c3b3a3ba442e",
+    "reference_kind": "C -fwrapv"
+  },
+  {
+    "program": "array_transform_vector",
+    "category": "B04",
+    "aliases": [
+      "array_transform_vector",
+      "array_transform_vector_forensic",
+      "vector_long_crosscheck"
+    ],
+    "families": [
+      "35-program",
+      "32-program-forensic",
+      "crosscheck"
+    ],
+    "timed": true,
+    "stdin": "3135303020343039360a",
+    "expected": null,
+    "id": "016",
+    "spl_sha256": "533e8c3f4538a65dd82b6abf1e47008548c94c9739a61f87af03be1b2e45e02c",
+    "stdout_sha256": "2e19cab9fe6ac147a1d34791003a77fee975275a368218b0267f7ff91c5a7057",
+    "reference_kind": "C -fwrapv"
+  },
+  {
+    "program": "array_transform_vector",
+    "category": "B04",
+    "aliases": [
+      "array_transform_vector",
+      "array_transform_vector_forensic",
+      "vector_short_crosscheck"
+    ],
+    "families": [
+      "35-program",
+      "32-program-forensic",
+      "crosscheck"
+    ],
+    "timed": true,
+    "stdin": "38303030303020350a",
+    "expected": null,
+    "id": "017",
+    "spl_sha256": "533e8c3f4538a65dd82b6abf1e47008548c94c9739a61f87af03be1b2e45e02c",
+    "stdout_sha256": "1a252402972f6057fa53cc172b52b9ffca698e18311facd0f3b06ecaaef79e17",
+    "reference_kind": "C -fwrapv"
+  },
+  {
+    "program": "fixed_unroll",
+    "category": "B04",
+    "aliases": [
+      "fixed_unroll",
+      "fixed_unroll_forensic"
+    ],
+    "families": [
+      "35-program",
+      "32-program-forensic"
+    ],
+    "timed": true,
+    "stdin": "38303030303020390a",
+    "expected": null,
+    "id": "018",
+    "spl_sha256": "a37f012a36676a3f6947b8d2abe625aefa0e7b75ff9981085fd0f9427e97cdf3",
+    "stdout_sha256": "ed90e33f2dec950115ba01aba53812debc425c5585577b22ce5badc887ff4e97",
+    "reference_kind": "C -fwrapv"
+  },
+  {
+    "program": "matrix_multiply_blocked",
+    "category": "B04",
+    "aliases": [
+      "matrix_multiply_blocked",
+      "matrix_multiply_blocked_forensic",
+      "matrix192_crosscheck"
+    ],
+    "families": [
+      "35-program",
+      "32-program-forensic",
+      "crosscheck"
+    ],
+    "timed": true,
+    "stdin": "3139320a",
+    "expected": null,
+    "id": "019",
+    "spl_sha256": "31efb670c8aceac0a3ce253b5f7bc976bc24023ec7d2816a3d983b9936fc0a1e",
+    "stdout_sha256": "2717c6a715bb8f2b258be88297187c5f1b337a7afacb4629a4cd383bb4e6b28e",
+    "reference_kind": "C -fwrapv"
+  },
+  {
+    "program": "matrix_multiply_blocked",
+    "category": "B04",
+    "aliases": [
+      "matrix_multiply_blocked",
+      "matrix_multiply_blocked_forensic",
+      "matrix187_crosscheck"
+    ],
+    "families": [
+      "35-program",
+      "32-program-forensic",
+      "crosscheck"
+    ],
+    "timed": true,
+    "stdin": "3138370a",
+    "expected": null,
+    "id": "020",
+    "spl_sha256": "31efb670c8aceac0a3ce253b5f7bc976bc24023ec7d2816a3d983b9936fc0a1e",
+    "stdout_sha256": "3b5759ab942a3bf32b6edbf781a674b8fde75972d2c3428d9f1fb267b2cbbbdc",
+    "reference_kind": "C -fwrapv"
+  },
+  {
+    "program": "mixed",
+    "category": "B04",
+    "aliases": [
+      "mixed",
+      "mixed_forensic"
+    ],
+    "families": [
+      "35-program",
+      "32-program-forensic"
+    ],
+    "timed": true,
+    "stdin": "3132370a",
+    "expected": null,
+    "id": "021",
+    "spl_sha256": "5d0fe6d7aa446165d3541dd8136f9803eb04ca3998085c372cc1cd5f01244a6a",
+    "stdout_sha256": "a8c53c30c1371c191aea01ff71fa989d9e5c9e34ad4298ca674ab49952117530",
+    "reference_kind": "C -fwrapv"
+  },
+  {
+    "program": "matrix_update_blocked",
+    "category": "B04",
+    "aliases": [
+      "matrix_update_blocked",
+      "matrix_update_blocked_forensic",
+      "matrix_update_crosscheck"
+    ],
+    "families": [
+      "35-program",
+      "32-program-forensic",
+      "crosscheck"
+    ],
+    "timed": true,
+    "stdin": "313032340a",
+    "expected": null,
+    "id": "022",
+    "spl_sha256": "c58731a5751aa6090231adb745a65413f1164b57da5b3eccef87385a364733bb",
+    "stdout_sha256": "47e6390ab5a46dbf7089b375a98e7eae2ca02c6275fbd02ff24c1a91d890c762",
+    "reference_kind": "C -fwrapv"
+  },
+  {
+    "program": "matrix_update_blocked",
+    "category": "B04",
+    "aliases": [
+      "matrix_update_blocked",
+      "matrix_update_blocked_forensic"
+    ],
+    "families": [
+      "35-program",
+      "32-program-forensic"
+    ],
+    "timed": true,
+    "stdin": "313031390a",
+    "expected": null,
+    "id": "023",
+    "spl_sha256": "c58731a5751aa6090231adb745a65413f1164b57da5b3eccef87385a364733bb",
+    "stdout_sha256": "655f12fb797d1805f10ce577c52b9fa58185191aee50097ee4fff018180be877",
+    "reference_kind": "C -fwrapv"
+  },
+  {
+    "program": "offset",
+    "category": "B04",
+    "aliases": [
+      "offset",
+      "offset_forensic",
+      "offset_long_crosscheck"
+    ],
+    "families": [
+      "35-program",
+      "32-program-forensic",
+      "crosscheck"
+    ],
+    "timed": true,
+    "stdin": "3132303020343039330a",
+    "expected": null,
+    "id": "024",
+    "spl_sha256": "42f9ae139e73efff7cd483847b99771d3409b86965b23669344627898c873a3d",
+    "stdout_sha256": "19172d965e50618a9a64542d312066a65f0432a522f0ee33944dd1e32fe9c82c",
+    "reference_kind": "C -fwrapv"
+  },
+  {
+    "program": "offset",
+    "category": "B04",
+    "aliases": [
+      "offset",
+      "offset_forensic",
+      "offset_short_crosscheck"
+    ],
+    "families": [
+      "35-program",
+      "32-program-forensic",
+      "crosscheck"
+    ],
+    "timed": true,
+    "stdin": "36303030302036330a",
+    "expected": null,
+    "id": "025",
+    "spl_sha256": "42f9ae139e73efff7cd483847b99771d3409b86965b23669344627898c873a3d",
+    "stdout_sha256": "59f50f75ee975641b495f5442fe362fa7ab1c5b0adad4b42136b6c2d7496f8a9",
+    "reference_kind": "C -fwrapv"
+  },
+  {
+    "program": "stride",
+    "category": "B02",
+    "aliases": [
+      "stride",
+      "stride_forensic"
+    ],
+    "families": [
+      "35-program",
+      "32-program-forensic"
+    ],
+    "timed": true,
+    "stdin": "3132303020343039330a",
+    "expected": null,
+    "id": "026",
+    "spl_sha256": "ba38ae45949d336ad902ed1dc77b849109538f99090d0a164dcd1f18bb7b36a1",
+    "stdout_sha256": "08863825b93c716851527d2aa242fd1dd6c45b3fa6994bf7c628474aa93e7ad0",
+    "reference_kind": "C -fwrapv"
+  },
+  {
+    "program": "stride",
+    "category": "B02",
+    "aliases": [
+      "stride",
+      "stride_forensic",
+      "stride_dynamic_crosscheck"
+    ],
+    "families": [
+      "35-program",
+      "32-program-forensic",
+      "crosscheck"
+    ],
+    "timed": true,
+    "stdin": "36303030302036330a",
+    "expected": null,
+    "id": "027",
+    "spl_sha256": "ba38ae45949d336ad902ed1dc77b849109538f99090d0a164dcd1f18bb7b36a1",
+    "stdout_sha256": "9678017bda21c35ce23cfd44fcb26cf511353c32de69fa128b6e9b7b6c4963a5",
+    "reference_kind": "C -fwrapv"
+  },
+  {
+    "program": "raw",
+    "category": "B03",
+    "aliases": [
+      "raw",
+      "raw_forensic",
+      "raw_long_crosscheck"
+    ],
+    "families": [
+      "35-program",
+      "32-program-forensic",
+      "crosscheck"
+    ],
+    "timed": true,
+    "stdin": "3132303020343039330a",
+    "expected": null,
+    "id": "028",
+    "spl_sha256": "fa917dbdd79527e4b35ca08c7700ebd5bd71aa7fd4064e59ed1c817bbf2d11a2",
+    "stdout_sha256": "d616fc435e77e7e49f397e1e21592ac6002d205ae3ec83a91be553c6c0adebd6",
+    "reference_kind": "C -fwrapv"
+  },
+  {
+    "program": "raw",
+    "category": "B03",
+    "aliases": [
+      "raw",
+      "raw_forensic",
+      "raw_short_crosscheck"
+    ],
+    "families": [
+      "35-program",
+      "32-program-forensic",
+      "crosscheck"
+    ],
+    "timed": true,
+    "stdin": "36303030302036330a",
+    "expected": null,
+    "id": "029",
+    "spl_sha256": "fa917dbdd79527e4b35ca08c7700ebd5bd71aa7fd4064e59ed1c817bbf2d11a2",
+    "stdout_sha256": "600f88af21afc7dd561630e3c26c51dcfeb5b5dfbf379fd274300e34e9b5e0a4",
+    "reference_kind": "C -fwrapv"
+  },
+  {
+    "program": "war",
+    "category": "B03",
+    "aliases": [
+      "war",
+      "war_forensic"
+    ],
+    "families": [
+      "35-program",
+      "32-program-forensic"
+    ],
+    "timed": true,
+    "stdin": "3132303020343039330a",
+    "expected": null,
+    "id": "030",
+    "spl_sha256": "4d5c6ab053edbec4db3f83f34b4e189c6b70cc3fa995cfccca5f6394ac01fccf",
+    "stdout_sha256": "8f5bd9a1b18dc004959efc897c1887ec22104181c0c725e789567173eb84aaf6",
+    "reference_kind": "C -fwrapv"
+  },
+  {
+    "program": "war",
+    "category": "B03",
+    "aliases": [
+      "war",
+      "war_forensic",
+      "war_short_crosscheck"
+    ],
+    "families": [
+      "35-program",
+      "32-program-forensic",
+      "crosscheck"
+    ],
+    "timed": true,
+    "stdin": "36303030302036330a",
+    "expected": null,
+    "id": "031",
+    "spl_sha256": "4d5c6ab053edbec4db3f83f34b4e189c6b70cc3fa995cfccca5f6394ac01fccf",
+    "stdout_sha256": "a6a70bbecd8c395940d0a9e5e135b4bacd64b8a23b0e7ad2b7ffd3caff79216d",
+    "reference_kind": "C -fwrapv"
+  },
+  {
+    "program": "waw",
+    "category": "B03",
+    "aliases": [
+      "waw",
+      "waw_forensic"
+    ],
+    "families": [
+      "35-program",
+      "32-program-forensic"
+    ],
+    "timed": true,
+    "stdin": "3132303020343039330a",
+    "expected": null,
+    "id": "032",
+    "spl_sha256": "1e2760ec413194bf83d5791c20cc75356d2304dbbb0e415a81bf1a8cdec9d28f",
+    "stdout_sha256": "6caa8e5e3420028abdf486ed2668bcc47d794b58e236ccbd2edd9877cead9908",
+    "reference_kind": "C -fwrapv"
+  },
+  {
+    "program": "waw",
+    "category": "B03",
+    "aliases": [
+      "waw",
+      "waw_forensic",
+      "waw_short_crosscheck"
+    ],
+    "families": [
+      "35-program",
+      "32-program-forensic",
+      "crosscheck"
+    ],
+    "timed": true,
+    "stdin": "36303030302036330a",
+    "expected": null,
+    "id": "033",
+    "spl_sha256": "1e2760ec413194bf83d5791c20cc75356d2304dbbb0e415a81bf1a8cdec9d28f",
+    "stdout_sha256": "f4d289b969472c011864ef1ee99494f7ac0345707271fc63a32930a0d232a496",
+    "reference_kind": "C -fwrapv"
+  },
+  {
+    "program": "streams",
+    "category": "B03",
+    "aliases": [
+      "streams",
+      "streams_forensic"
+    ],
+    "families": [
+      "35-program",
+      "32-program-forensic"
+    ],
+    "timed": true,
+    "stdin": "3132303020343039330a",
+    "expected": null,
+    "id": "034",
+    "spl_sha256": "8a85528dd97bc28a8b339ce571878605a52fcac419720483e753838599e1c1ba",
+    "stdout_sha256": "da079d00aaf7b766842e66e4511c26c4570560335cebeaa5a8c70bac37efcaca",
+    "reference_kind": "C -fwrapv"
+  },
+  {
+    "program": "streams",
+    "category": "B03",
+    "aliases": [
+      "streams",
+      "streams_forensic"
+    ],
+    "families": [
+      "35-program",
+      "32-program-forensic"
+    ],
+    "timed": true,
+    "stdin": "36303030302036330a",
+    "expected": null,
+    "id": "035",
+    "spl_sha256": "8a85528dd97bc28a8b339ce571878605a52fcac419720483e753838599e1c1ba",
+    "stdout_sha256": "6d4be0711ada6946d54919f2ca272a2326f4026e69ba9b76ce6346e12e399f7c",
+    "reference_kind": "C -fwrapv"
+  },
+  {
+    "program": "cube",
+    "category": "B04",
+    "aliases": [
+      "cube",
+      "cube_forensic"
+    ],
+    "families": [
+      "35-program",
+      "32-program-forensic"
+    ],
+    "timed": true,
+    "stdin": "3132303020343039330a",
+    "expected": null,
+    "id": "036",
+    "spl_sha256": "5a3de7030c8fe425dd2aa7e1f1e1ed12386841edf21747109e05ac5efe2a1ec4",
+    "stdout_sha256": "09a05b1275f046e844c652adae1f91ea87b8733be3d8c7ac7d0e55a539fd4954",
+    "reference_kind": "C -fwrapv"
+  },
+  {
+    "program": "cube",
+    "category": "B04",
+    "aliases": [
+      "cube",
+      "cube_forensic"
+    ],
+    "families": [
+      "35-program",
+      "32-program-forensic"
+    ],
+    "timed": true,
+    "stdin": "36303030302036330a",
+    "expected": null,
+    "id": "037",
+    "spl_sha256": "5a3de7030c8fe425dd2aa7e1f1e1ed12386841edf21747109e05ac5efe2a1ec4",
+    "stdout_sha256": "7231a14cba7086c55e42e5e4f628f6a728f138fcbbba9759e53b007ad5f5b8fc",
+    "reference_kind": "C -fwrapv"
+  },
+  {
+    "program": "reverse",
+    "category": "B02",
+    "aliases": [
+      "reverse",
+      "reverse_forensic"
+    ],
+    "families": [
+      "35-program",
+      "32-program-forensic"
+    ],
+    "timed": true,
+    "stdin": "3132303020343039330a",
+    "expected": null,
+    "id": "038",
+    "spl_sha256": "4d354c4ecfc16eaa3a2633ea666c2ab91467d2151a229d5b76d87471528a24ab",
+    "stdout_sha256": "c690449f6380c730e7610284e1fecfe71b34907e1a4cb6ada7758050e3f26f41",
+    "reference_kind": "C -fwrapv"
+  },
+  {
+    "program": "reverse",
+    "category": "B02",
+    "aliases": [
+      "reverse",
+      "reverse_forensic"
+    ],
+    "families": [
+      "35-program",
+      "32-program-forensic"
+    ],
+    "timed": true,
+    "stdin": "36303030302036330a",
+    "expected": null,
+    "id": "039",
+    "spl_sha256": "4d354c4ecfc16eaa3a2633ea666c2ab91467d2151a229d5b76d87471528a24ab",
+    "stdout_sha256": "c1b6e1d8d241d820ae173cfa8f7b28ea9429e6a04be144ed4e46d4c05cb2cf34",
+    "reference_kind": "C -fwrapv"
+  },
+  {
+    "program": "producer",
+    "category": "B04",
+    "aliases": [
+      "producer",
+      "producer_forensic"
+    ],
+    "families": [
+      "35-program",
+      "32-program-forensic"
+    ],
+    "timed": true,
+    "stdin": "3132303020343039330a",
+    "expected": null,
+    "id": "040",
+    "spl_sha256": "5077cb8573451cda8b8cdc1e8c8923c2794654ce141005a2016f02c729a487a5",
+    "stdout_sha256": "c3b211e511101601616d39ac39f5d415ce3a5d74d39758a28f538498d8d9bbb9",
+    "reference_kind": "C -fwrapv"
+  },
+  {
+    "program": "producer",
+    "category": "B04",
+    "aliases": [
+      "producer",
+      "producer_forensic"
+    ],
+    "families": [
+      "35-program",
+      "32-program-forensic"
+    ],
+    "timed": true,
+    "stdin": "36303030302036330a",
+    "expected": null,
+    "id": "041",
+    "spl_sha256": "5077cb8573451cda8b8cdc1e8c8923c2794654ce141005a2016f02c729a487a5",
+    "stdout_sha256": "664ce1f456c2180af4bddf6554680787e4ac9df5c03a174e788bb03acee8f02a",
+    "reference_kind": "C -fwrapv"
+  },
+  {
+    "program": "update",
+    "category": "B04",
+    "aliases": [
+      "update",
+      "update_forensic"
+    ],
+    "families": [
+      "35-program",
+      "32-program-forensic"
+    ],
+    "timed": true,
+    "stdin": "3132303020343039330a",
+    "expected": null,
+    "id": "042",
+    "spl_sha256": "a6df39e16b2d436a9b5498d839b934cdf86182a676bee06d58b4e88b349b2de7",
+    "stdout_sha256": "f69616e3caa93aa689fba159ec58b896a9a9fe3cfa3d3d1e56256d5d4804b6d2",
+    "reference_kind": "C -fwrapv"
+  },
+  {
+    "program": "update",
+    "category": "B04",
+    "aliases": [
+      "update",
+      "update_forensic"
+    ],
+    "families": [
+      "35-program",
+      "32-program-forensic"
+    ],
+    "timed": true,
+    "stdin": "36303030302036330a",
+    "expected": null,
+    "id": "043",
+    "spl_sha256": "a6df39e16b2d436a9b5498d839b934cdf86182a676bee06d58b4e88b349b2de7",
+    "stdout_sha256": "eb4084663b6af48a0000e8cd16aff692f5b3219038b239c8e0d8817ec7e21b3f",
+    "reference_kind": "C -fwrapv"
+  },
+  {
+    "program": "sum",
+    "category": "B02",
+    "aliases": [
+      "sum",
+      "sum_forensic"
+    ],
+    "families": [
+      "35-program",
+      "32-program-forensic"
+    ],
+    "timed": true,
+    "stdin": "3132303020343039330a",
+    "expected": null,
+    "id": "044",
+    "spl_sha256": "07fb4138d443885c7357f4b08195a00c7aaf447df5d8118d6161b5c4e73fa3e2",
+    "stdout_sha256": "c690449f6380c730e7610284e1fecfe71b34907e1a4cb6ada7758050e3f26f41",
+    "reference_kind": "C -fwrapv"
+  },
+  {
+    "program": "sum",
+    "category": "B02",
+    "aliases": [
+      "sum",
+      "sum_forensic"
+    ],
+    "families": [
+      "35-program",
+      "32-program-forensic"
+    ],
+    "timed": true,
+    "stdin": "36303030302036330a",
+    "expected": null,
+    "id": "045",
+    "spl_sha256": "07fb4138d443885c7357f4b08195a00c7aaf447df5d8118d6161b5c4e73fa3e2",
+    "stdout_sha256": "c1b6e1d8d241d820ae173cfa8f7b28ea9429e6a04be144ed4e46d4c05cb2cf34",
+    "reference_kind": "C -fwrapv"
+  },
+  {
+    "program": "transpose",
+    "category": "B04",
+    "aliases": [
+      "transpose",
+      "transpose_forensic"
+    ],
+    "families": [
+      "35-program",
+      "32-program-forensic"
+    ],
+    "timed": true,
+    "stdin": "313032340a",
+    "expected": null,
+    "id": "046",
+    "spl_sha256": "d80f61c6cb972fcef377065c5397da9404fd77c9673c08b63ba78e6ff95b3dc4",
+    "stdout_sha256": "01859b39ae074342936b5553c425233f2edf7b0d534569d541f879ca0eb2cca5",
+    "reference_kind": "C -fwrapv"
+  },
+  {
+    "program": "transpose",
+    "category": "B04",
+    "aliases": [
+      "transpose",
+      "transpose_forensic"
+    ],
+    "families": [
+      "35-program",
+      "32-program-forensic"
+    ],
+    "timed": true,
+    "stdin": "3737350a",
+    "expected": null,
+    "id": "047",
+    "spl_sha256": "d80f61c6cb972fcef377065c5397da9404fd77c9673c08b63ba78e6ff95b3dc4",
+    "stdout_sha256": "fc07881574c756da1ab3eb71d4da5442204d91d3d80102d62818dc0aa7fd667b",
+    "reference_kind": "C -fwrapv"
+  },
+  {
+    "program": "allocation",
+    "category": "B03",
+    "aliases": [
+      "allocation",
+      "allocation_forensic"
+    ],
+    "families": [
+      "35-program",
+      "32-program-forensic"
+    ],
+    "timed": true,
+    "stdin": "323030303030300a",
+    "expected": null,
+    "id": "048",
+    "spl_sha256": "cde4fb694906f4a4ae762905025c7f132221563fb891adb0edf450725f8fc0be",
+    "stdout_sha256": "ef3a27c76fdd403bd5642907e82981c9201429ce55e85f9bd8b9d7f5591fd1b7",
+    "reference_kind": "C -fwrapv"
+  },
+  {
+    "program": "same",
+    "category": "B03",
+    "aliases": [
+      "same",
+      "same_forensic"
+    ],
+    "families": [
+      "35-program",
+      "32-program-forensic"
+    ],
+    "timed": true,
+    "stdin": "3135303020343039360a",
+    "expected": null,
+    "id": "049",
+    "spl_sha256": "9b27988d150582e26cdd593e278a7193c4fa1be53c0d6f235dcc2e7be863b751",
+    "stdout_sha256": "50a6ff51541e289b57b31dac44ef6ed829f7b125e077f3de3eb993c6bf6055f4",
+    "reference_kind": "C -fwrapv"
+  },
+  {
+    "program": "same",
+    "category": "B03",
+    "aliases": [
+      "same",
+      "same_forensic",
+      "alias_same_crosscheck"
+    ],
+    "families": [
+      "35-program",
+      "32-program-forensic",
+      "crosscheck"
+    ],
+    "timed": true,
+    "stdin": "35303030303020370a",
+    "expected": null,
+    "id": "050",
+    "spl_sha256": "9b27988d150582e26cdd593e278a7193c4fa1be53c0d6f235dcc2e7be863b751",
+    "stdout_sha256": "3739b848b4f57fe738f38ea0c84273dc285da4de61916b7a462cf17cae6b6047",
+    "reference_kind": "C -fwrapv"
+  },
+  {
+    "program": "distinct",
+    "category": "B03",
+    "aliases": [
+      "distinct",
+      "distinct_forensic"
+    ],
+    "families": [
+      "35-program",
+      "32-program-forensic"
+    ],
+    "timed": true,
+    "stdin": "3135303020343039360a",
+    "expected": null,
+    "id": "051",
+    "spl_sha256": "31aea198607ddd8b15951ef6343029586a9921a31367ddba22b387e21eaae982",
+    "stdout_sha256": "3c7da9432bfaaff4e7a04f01d5a9f027b011436a5fc4050d47649793666983f8",
+    "reference_kind": "C -fwrapv"
+  },
+  {
+    "program": "distinct",
+    "category": "B03",
+    "aliases": [
+      "distinct",
+      "distinct_forensic",
+      "alias_distinct_crosscheck"
+    ],
+    "families": [
+      "35-program",
+      "32-program-forensic",
+      "crosscheck"
+    ],
+    "timed": true,
+    "stdin": "35303030303020370a",
+    "expected": null,
+    "id": "052",
+    "spl_sha256": "31aea198607ddd8b15951ef6343029586a9921a31367ddba22b387e21eaae982",
+    "stdout_sha256": "3c7da9432bfaaff4e7a04f01d5a9f027b011436a5fc4050d47649793666983f8",
+    "reference_kind": "C -fwrapv"
+  },
+  {
+    "program": "overlap",
+    "category": "B03",
+    "aliases": [
+      "overlap",
+      "overlap_forensic",
+      "overlap_long_crosscheck"
+    ],
+    "families": [
+      "35-program",
+      "32-program-forensic",
+      "crosscheck"
+    ],
+    "timed": true,
+    "stdin": "3135303020343039360a",
+    "expected": null,
+    "id": "053",
+    "spl_sha256": "1959330b0ef4bd6470da958ce5f6c378540c4c9a5bbe71efcf86b7fcc0fd2219",
+    "stdout_sha256": "c7dcc117ccb6add5dad38fe9af05ba6d5d5db5188f24af172b9e0f5b081e168a",
+    "reference_kind": "C -fwrapv"
+  },
+  {
+    "program": "overlap",
+    "category": "B03",
+    "aliases": [
+      "overlap",
+      "overlap_forensic",
+      "overlap_short_crosscheck"
+    ],
+    "families": [
+      "35-program",
+      "32-program-forensic",
+      "crosscheck"
+    ],
+    "timed": true,
+    "stdin": "35303030303020370a",
+    "expected": null,
+    "id": "054",
+    "spl_sha256": "1959330b0ef4bd6470da958ce5f6c378540c4c9a5bbe71efcf86b7fcc0fd2219",
+    "stdout_sha256": "00f709e62c2ee08be3dff594f29db43866591d873d84c5063c768e397f0d728c",
+    "reference_kind": "C -fwrapv"
+  },
+  {
+    "program": "affine_bounds_example",
+    "category": "B03",
+    "aliases": [
+      "affine_bounds_example"
+    ],
+    "families": [
+      "examples"
+    ],
+    "timed": false,
+    "stdin": "323134373438333634360a2d323134373438333634360a2d323134373438333634360a",
+    "expected": "34360a32350a34380a",
+    "id": "055",
+    "spl_sha256": "1ba5e56ec7af30723cadd8a3c8ee884c4ea6c027d4b08326be05b3714f1dd198",
+    "stdout_sha256": "2b8bab0bc81ec759db3e5810710fd453d6006193d69eb0582109ea6fb827b317",
+    "reference_kind": "fixture"
+  },
+  {
+    "program": "aggregate_loop_example",
+    "category": "B03",
+    "aliases": [
+      "aggregate_loop_example"
+    ],
+    "families": [
+      "examples"
+    ],
+    "timed": false,
+    "stdin": "323030303030300a",
+    "expected": "313736333634303036340a343030303030300a",
+    "id": "056",
+    "spl_sha256": "e11957a6e89d8a655fc4fcae175adae141fb41192cfb23418846f931cabb35c3",
+    "stdout_sha256": "7bff183eb44fcb91355e2d950b83779b84e8f5c2b63039fc724dd6b9e77d0ca3",
+    "reference_kind": "fixture"
+  },
+  {
+    "program": "aggregate_return_example",
+    "category": "B03",
+    "aliases": [
+      "aggregate_return_example"
+    ],
+    "families": [
+      "examples"
+    ],
+    "timed": false,
+    "stdin": "350a",
+    "expected": "360a32350a31310a340a",
+    "id": "057",
+    "spl_sha256": "29dadf850186b918d4976455c21259864569a3ea267a0f1ef94370942dfc0268",
+    "stdout_sha256": "2aaffd76c4b5c1db0a22bace2511decfcd431ff13883282530583e153493c084",
+    "reference_kind": "fixture"
+  },
+  {
+    "program": "aggregate_scalar_example",
+    "category": "B03",
+    "aliases": [
+      "aggregate_scalar_example"
+    ],
+    "families": [
+      "examples"
+    ],
+    "timed": false,
+    "stdin": "330a",
+    "expected": "31310a390a",
+    "id": "058",
+    "spl_sha256": "b3010df6a8e7cf94ba329deea076d86f451460f419a76f1550350007bcd3f6fc",
+    "stdout_sha256": "cfbb0b2ac804980a5859eb68448265e2a705929a3ac2ca27d57b56001b7fbf8b",
+    "reference_kind": "fixture"
+  },
+  {
+    "program": "array_alias_version_example",
+    "category": "B03",
+    "aliases": [
+      "array_alias_version_example",
+      "array_alias_version_crosscheck",
+      "array_alias_version_35"
+    ],
+    "families": [
+      "examples",
+      "crosscheck",
+      "35-program"
+    ],
+    "timed": false,
+    "stdin": "33320a",
+    "expected": "320a36340a320a36340a",
+    "id": "059",
+    "spl_sha256": "5481b71c641717186b282811441ac62be815ce1bd8625bc6d223e6fc87fd3b9f",
+    "stdout_sha256": "774fb04d9e28c6a94ed14d50194b57e8b2b78d5284299ca11aad7e6a3ced54b3",
+    "reference_kind": "fixture"
+  },
+  {
+    "program": "array_copy_vector_example",
+    "category": "B03",
+    "aliases": [
+      "array_copy_vector_example"
+    ],
+    "families": [
+      "examples"
+    ],
+    "timed": false,
+    "stdin": "323030300a343039360a",
+    "expected": "343039350a",
+    "id": "060",
+    "spl_sha256": "a9e3000c6a8536df940307a73bbe015be34956b7036980c9f752a4252399bf17",
+    "stdout_sha256": "93acd367386ad3b42a26b3815a580aae055ca2f18ea40258ccaa29f7e6921380",
+    "reference_kind": "fixture"
+  },
+  {
+    "program": "array_transform_vector",
+    "category": "B04",
+    "aliases": [
+      "array_transform_vector_example"
+    ],
+    "families": [
+      "examples"
+    ],
+    "timed": false,
+    "stdin": "323030300a343039360a",
+    "expected": "31323238360a",
+    "id": "061",
+    "spl_sha256": "533e8c3f4538a65dd82b6abf1e47008548c94c9739a61f87af03be1b2e45e02c",
+    "stdout_sha256": "2e19cab9fe6ac147a1d34791003a77fee975275a368218b0267f7ff91c5a7057",
+    "reference_kind": "fixture"
+  },
+  {
+    "program": "array_unaligned_fallback_example",
+    "category": "B03",
+    "aliases": [
+      "array_unaligned_fallback_example"
+    ],
+    "families": [
+      "examples"
+    ],
+    "timed": false,
+    "stdin": "32300a",
+    "expected": "32350a38320a",
+    "id": "062",
+    "spl_sha256": "9803659f70a6d6c503095136a717edd9096bafc5c01b50687702079e44936a00",
+    "stdout_sha256": "1d27ce2cc2e7504ded884ca203a1f9d76fcfe78184f79f4bacd11f54675092b2",
+    "reference_kind": "fixture"
+  },
+  {
+    "program": "block_memory_example",
+    "category": "B03",
+    "aliases": [
+      "block_memory_example"
+    ],
+    "families": [
+      "examples"
+    ],
+    "timed": false,
+    "stdin": "330a",
+    "expected": "34380a350a31320a31320a",
+    "id": "063",
+    "spl_sha256": "151156aa08623442e53a7542e9be245585424bf089fbcaad6c2586dc263d050f",
+    "stdout_sha256": "545585abc5902c18ce69ffc70826272bd6cf79f54a08599287b2a683b8c5fb57",
+    "reference_kind": "fixture"
+  },
+  {
+    "program": "call_chain_example",
+    "category": "B03",
+    "aliases": [
+      "call_chain_example"
+    ],
+    "families": [
+      "examples"
+    ],
+    "timed": false,
+    "stdin": "2d340a",
+    "expected": "31330a310a",
+    "id": "064",
+    "spl_sha256": "f3996b67720bdd993ca29c7db01e08eccf9c40f85125b7a25769f741b55a60fc",
+    "stdout_sha256": "a5e010a547fb046086fa9f0b34f53ee17c5ec017ead1b5cab48a337d97a7426e",
+    "reference_kind": "fixture"
+  },
+  {
+    "program": "call_chain_loop_example",
+    "category": "B03",
+    "aliases": [
+      "call_chain_loop_example"
+    ],
+    "families": [
+      "examples"
+    ],
+    "timed": false,
+    "stdin": "353030303030300a",
+    "expected": "3633383033383632340a",
+    "id": "065",
+    "spl_sha256": "c7b0a3da2ec7de286d60c515f04f856a4d9cf4847a7c52e00e4eb20bdc66a5db",
+    "stdout_sha256": "5e39d32c642561221fc6b5b0a5e26be7bd6949b6f5879768dbd73316bc97c57d",
+    "reference_kind": "fixture"
+  },
+  {
+    "program": "call_effects_example",
+    "category": "B03",
+    "aliases": [
+      "call_effects_example"
+    ],
+    "families": [
+      "examples"
+    ],
+    "timed": false,
+    "stdin": "330a",
+    "expected": "31350a350a370a370a",
+    "id": "066",
+    "spl_sha256": "240912d96e7a4f9ffed656cdc5b2c86b29ada799d3e84fa8bdde934be1ee9756",
+    "stdout_sha256": "4f58b60eb2309beae24fd43ce49c94c6b026ac90ba883be21cb789c2ad372892",
+    "reference_kind": "fixture"
+  },
+  {
+    "program": "cfg_cse_example",
+    "category": "B03",
+    "aliases": [
+      "cfg_cse_example"
+    ],
+    "families": [
+      "examples"
+    ],
+    "timed": false,
+    "stdin": "370a",
+    "expected": "310a39380a300a39380a35300a35310a",
+    "id": "067",
+    "spl_sha256": "31c4b6cd91195d0921b98c01dcdfb3e3a009d3cd9696448c9377f284dc93d617",
+    "stdout_sha256": "b65cf6f0a4f76f4d9594e57bb0181c4d5de359f983fb16fceb343df31f37b58e",
+    "reference_kind": "fixture"
+  },
+  {
+    "program": "constant_remainder_example",
+    "category": "B03",
+    "aliases": [
+      "constant_remainder_example"
+    ],
+    "families": [
+      "examples"
+    ],
+    "timed": false,
+    "stdin": "2d323134373438333634380a3130303030320a",
+    "expected": "2d36360a2d31393232360a2d320a300a300a2d310a3130303030320a39320a39320a3130303030330a39330a3130303030330a31310a320a3130303030330a300a3130303030330a300a300a3130303030330a310a3236383433353435360a2d3731353832373838320a2d313033300a2d350a330a",
+    "id": "068",
+    "spl_sha256": "5373a9ec01f405fa19dbdcf45fc44e2e0f9d33860698aaecdb40bb8b2ce0dee2",
+    "stdout_sha256": "a09824a6e3d7836f5b7b3dd45f47726017293cf584b226a1b8beff36ed16fb16",
+    "reference_kind": "fixture"
+  },
+  {
+    "program": "constant_specialize_example",
+    "category": "B03",
+    "aliases": [
+      "constant_specialize_example"
+    ],
+    "families": [
+      "examples"
+    ],
+    "timed": false,
+    "stdin": "31300a",
+    "expected": "31370a330a31300a",
+    "id": "069",
+    "spl_sha256": "ce348538aa05a24565bc852f0b77c6fb9e48788fd6d76e33ad9a36306ff2b67d",
+    "stdout_sha256": "bcc0cfaa4c4b62b6611c93e54bd21cb86598d0510c54babdccbdf288cbe535df",
+    "reference_kind": "fixture"
+  },
+  {
+    "program": "counted_reduction_example",
+    "category": "B03",
+    "aliases": [
+      "counted_reduction_example"
+    ],
+    "families": [
+      "examples"
+    ],
+    "timed": false,
+    "stdin": "320a350a31300a330a",
+    "expected": "360a",
+    "id": "070",
+    "spl_sha256": "0350ddb8fa3cb947b79f1e8e57820302007b2519869f81faf7da5e8d5b744378",
+    "stdout_sha256": "06e9d52c1720fca412803e3b07c4b228ff113e303f4c7ab94665319d832bbfb7",
+    "reference_kind": "fixture"
+  },
+  {
+    "program": "cross_block_load_example",
+    "category": "B03",
+    "aliases": [
+      "cross_block_load_example",
+      "cross_block_load_crosscheck",
+      "cross_block_load_35"
+    ],
+    "families": [
+      "examples",
+      "crosscheck",
+      "35-program"
+    ],
+    "timed": false,
+    "stdin": "330a",
+    "expected": "32340a390a330a",
+    "id": "071",
+    "spl_sha256": "8b48a7377ca7450515147c51f209c02703cda55f61fe372ddd0cf8826d72466e",
+    "stdout_sha256": "ac1e8001dbb470e3e696c23311cea7608809374966ae51e4100007873436cde2",
+    "reference_kind": "fixture"
+  },
+  {
+    "program": "dot_product",
+    "category": "B04",
+    "aliases": [
+      "dot_product_example"
+    ],
+    "families": [
+      "examples"
+    ],
+    "timed": false,
+    "stdin": "323030300a343039360a",
+    "expected": "2d313032373633373234380a",
+    "id": "072",
+    "spl_sha256": "de2ebbc1a526be0023f53eba2fb4e8bb823b7c6844d4e655f5eb93bb6abe5741",
+    "stdout_sha256": "f9251b4d56a94926aae2e2bac34e57342ca1541c06b68047f3a3d5a8768573e8",
+    "reference_kind": "fixture"
+  },
+  {
+    "program": "dynamic_alias_example",
+    "category": "B03",
+    "aliases": [
+      "dynamic_alias_example",
+      "dynamic_alias_crosscheck",
+      "dynamic_alias_35"
+    ],
+    "families": [
+      "examples",
+      "crosscheck",
+      "35-program"
+    ],
+    "timed": false,
+    "stdin": "350a",
+    "expected": "3132300a31340a31330a",
+    "id": "073",
+    "spl_sha256": "7dca14def05eaadd4d0477861f044526d028c79c6c799569f3a091ba843b3a22",
+    "stdout_sha256": "6072456b5ed1e5827396b199b7dafd2d0a0e7fa449ab62ee9ba233e58332ac0e",
+    "reference_kind": "fixture"
+  },
+  {
+    "program": "fixed_unroll",
+    "category": "B04",
+    "aliases": [
+      "fixed_unroll_example"
+    ],
+    "families": [
+      "examples"
+    ],
+    "timed": false,
+    "stdin": "330a350a",
+    "expected": "39300a370a390a",
+    "id": "074",
+    "spl_sha256": "a37f012a36676a3f6947b8d2abe625aefa0e7b75ff9981085fd0f9427e97cdf3",
+    "stdout_sha256": "e5942b2496f2fb98eb14944c20c92901f259ec591227c0be4dee7d402e22d292",
+    "reference_kind": "fixture"
+  },
+  {
+    "program": "folding_example",
+    "category": "B03",
+    "aliases": [
+      "folding_example"
+    ],
+    "families": [
+      "examples"
+    ],
+    "timed": false,
+    "stdin": "2d330a340a",
+    "expected": "2d330a370a300a380a310a390a300a2d330a2d3234330a310a2d323134373438333634380a320a300a310a38310a",
+    "id": "075",
+    "spl_sha256": "92ef29186c55b38491ec2fdd2bd417dd788fb3179d5d1a3829ba372a09d32921",
+    "stdout_sha256": "a1a3ed2d41cd7d2cd5785a655553ade941ae09c00d9e9fa84383f808bcaffaf8",
+    "reference_kind": "fixture"
+  },
+  {
+    "program": "inlining_example",
+    "category": "B03",
+    "aliases": [
+      "inlining_example"
+    ],
+    "families": [
+      "examples"
+    ],
+    "timed": false,
+    "stdin": "350a",
+    "expected": "33310a31330a34320a",
+    "id": "076",
+    "spl_sha256": "c3092faf1e39dab8224203428687aa60b6578fd221f3169802ee3573ec708e68",
+    "stdout_sha256": "58641a233baaa162b508136dac0cd07d3bdcf3ef633ab88889c2e8e87396b17a",
+    "reference_kind": "fixture"
+  },
+  {
+    "program": "inlining_loop_example",
+    "category": "B03",
+    "aliases": [
+      "inlining_loop_example"
+    ],
+    "families": [
+      "examples"
+    ],
+    "timed": false,
+    "stdin": "31303030303030300a",
+    "expected": "2d313733373831323830300a",
+    "id": "077",
+    "spl_sha256": "67d73ac5584344b29e9850fe45425539ec751682f330f1d0fc64d9b3c6f47e3a",
+    "stdout_sha256": "f7118446f0bc64c1718a1972ec43b53f79a56945d4e88653bd11dbad2c4f79eb",
+    "reference_kind": "fixture"
+  },
+  {
+    "program": "loop_address",
+    "category": "B02",
+    "aliases": [
+      "loop_address_example"
+    ],
+    "families": [
+      "examples"
+    ],
+    "timed": false,
+    "stdin": "340a31300a",
+    "expected": "3330300a31300a31350a33360a33360a",
+    "id": "078",
+    "spl_sha256": "be03c553cf683c3532967791e91d41e8b2aff88da8ee28afa08ba87798a6cbe0",
+    "stdout_sha256": "a1cef4ddd188c05b8e33e6cacbbf6ac62eb72b407d6ac513069786e3061ccd54",
+    "reference_kind": "fixture"
+  },
+  {
+    "program": "loop_alias_example",
+    "category": "B03",
+    "aliases": [
+      "loop_alias_example"
+    ],
+    "families": [
+      "examples"
+    ],
+    "timed": false,
+    "stdin": "330a340a340a",
+    "expected": "300a31350a32380a33310a310a310a310a32310a",
+    "id": "079",
+    "spl_sha256": "b8675b20933a6c10d293a357b550e1ed42248783186d2cde624e86e93be9f62d",
+    "stdout_sha256": "81b572b69266a500549efb2f9a050e545c295717ab797ad79092118635b9d0c6",
+    "reference_kind": "fixture"
+  },
+  {
+    "program": "loop_alias_perf",
+    "category": "B02",
+    "aliases": [
+      "loop_alias_perf_example"
+    ],
+    "families": [
+      "examples"
+    ],
+    "timed": false,
+    "stdin": "3130303030303030300a",
+    "expected": "3530303030303030300a",
+    "id": "080",
+    "spl_sha256": "50d39a726f920939a31e237af3973c2c20c60b46c58f7a18dc3f78f29fc4979f",
+    "stdout_sha256": "f1739db0a7c34062597b5c026929c13399ac42ef7abd7f7457d942802a597cf0",
+    "reference_kind": "fixture"
+  },
+  {
+    "program": "loop_blocking",
+    "category": "B04",
+    "aliases": [
+      "loop_blocking_example"
+    ],
+    "families": [
+      "examples"
+    ],
+    "timed": false,
+    "stdin": "313030303030300a",
+    "expected": "310a310a313030303030300a313939393939390a",
+    "id": "081",
+    "spl_sha256": "5b9fe137a91eec1b34118b5c2f687730f09b8f67111b45f809475731e695dd93",
+    "stdout_sha256": "c2984ce2af2c2e97c1040ada3dc633eb17094e2e0c444d293df1e513207c8ae5",
+    "reference_kind": "fixture"
+  },
+  {
+    "program": "loop_diagonal_example",
+    "category": "B03",
+    "aliases": [
+      "loop_diagonal_example"
+    ],
+    "families": [
+      "examples"
+    ],
+    "timed": false,
+    "stdin": "330a",
+    "expected": "31300a31310a31320a32320a32310a",
+    "id": "082",
+    "spl_sha256": "94e1a830a720d72ade1d5370d6947243eade8c84472de74e6317a4141988460d",
+    "stdout_sha256": "20133a637846e23e69b2f1e747f3cccdca46447795dc7ff8bb1f6703d0746937",
+    "reference_kind": "fixture"
+  },
+  {
+    "program": "loop_fusion",
+    "category": "B04",
+    "aliases": [
+      "loop_fusion_example"
+    ],
+    "families": [
+      "examples"
+    ],
+    "timed": false,
+    "stdin": "313030303030300a",
+    "expected": "310a320a313030303030300a313030303030310a",
+    "id": "083",
+    "spl_sha256": "7630bbcfd9728be45130b7ea8273c6adabb1ef2946d9c090d38a81312733692d",
+    "stdout_sha256": "f42bde5b1a883bb7cc3c3b7debd09500c89a0144a0bd157469c32e44b11337b1",
+    "reference_kind": "fixture"
+  },
+  {
+    "program": "loop_fusion_perf",
+    "category": "B02",
+    "aliases": [
+      "loop_fusion_perf_example"
+    ],
+    "families": [
+      "examples"
+    ],
+    "timed": false,
+    "stdin": "313030303030300a",
+    "expected": "313338313434373432340a",
+    "id": "084",
+    "spl_sha256": "10ad4515d926c074799aac4d21b5cd27d7fc75d89ef681cbe3bdc88a06de5357",
+    "stdout_sha256": "74e052151c90028360cccc27ac3b9d8e74ddb6967130c4c589290fcb607f579a",
+    "reference_kind": "fixture"
+  },
+  {
+    "program": "loop_gep_chain_example",
+    "category": "B03",
+    "aliases": [
+      "loop_gep_chain_example"
+    ],
+    "families": [
+      "examples"
+    ],
+    "timed": false,
+    "stdin": "330a",
+    "expected": "32370a",
+    "id": "085",
+    "spl_sha256": "221719ce81a5ef19bf6b07c057129da21eb07a4e516686720e9d4ad76c545ed6",
+    "stdout_sha256": "932ab0a0e4191d32c0af7b3f565b7b180dbe9869378abc5816f9add54b806e7f",
+    "reference_kind": "fixture"
+  },
+  {
+    "program": "loop_subobjects_example",
+    "category": "B03",
+    "aliases": [
+      "loop_subobjects_example"
+    ],
+    "families": [
+      "examples"
+    ],
+    "timed": false,
+    "stdin": "330a",
+    "expected": "33360a",
+    "id": "086",
+    "spl_sha256": "50c4f332897884197c1395907c688100444e4d07c6e103165657d0b7935a251a",
+    "stdout_sha256": "a4b2c5db15348c29451e18b8307e5ef81625ea638e807935f39ceaa8d9ac7758",
+    "reference_kind": "fixture"
+  },
+  {
+    "program": "loop_vector",
+    "category": "B04",
+    "aliases": [
+      "loop_vector_example"
+    ],
+    "families": [
+      "examples"
+    ],
+    "timed": false,
+    "stdin": "323030300a343039360a",
+    "expected": "2d313232303234373535320a",
+    "id": "087",
+    "spl_sha256": "36b4f8ba6f9aa26a9b726fa0f9cfdc851b17adf33abdde5339142373ce606434",
+    "stdout_sha256": "b1c5bb3f8c7f38b584b4126d615974e3c96d94bf581ba21da498dbc28592155b",
+    "reference_kind": "fixture"
+  },
+  {
+    "program": "matrix_multiply_blocked_example",
+    "category": "B04",
+    "aliases": [
+      "matrix_multiply_blocked_example"
+    ],
+    "families": [
+      "examples"
+    ],
+    "timed": false,
+    "stdin": "32300a",
+    "expected": "323835300a33383537300a3139303139300a",
+    "id": "088",
+    "spl_sha256": "d64fc77c97eee8a262133ef4792b530f2f03f3cd35073926696ecb8719694a48",
+    "stdout_sha256": "5315eab967ed00877e336fc6a1ad60c23444d708bd0cefadb75a9443f4973755",
+    "reference_kind": "fixture"
+  },
+  {
+    "program": "matrix_update_blocked_example",
+    "category": "B04",
+    "aliases": [
+      "matrix_update_blocked_example"
+    ],
+    "families": [
+      "examples"
+    ],
+    "timed": false,
+    "stdin": "32300a",
+    "expected": "300a31390a3139300a3230390a",
+    "id": "089",
+    "spl_sha256": "34b1e497ea57816a3d5cdca26d23c97afcc5b63041d1025b0a8c1918281d4032",
+    "stdout_sha256": "c875e12ab67ca4e69778a6266150045a12a2dcc0017584e57155fce54da8a493",
+    "reference_kind": "fixture"
+  },
+  {
+    "program": "multiblock_inline",
+    "category": "B01",
+    "aliases": [
+      "multiblock_inline_example"
+    ],
+    "families": [
+      "examples"
+    ],
+    "timed": false,
+    "stdin": "330a",
+    "expected": "31360a310a",
+    "id": "090",
+    "spl_sha256": "7155fbdc215fd40843c0a6ca326713f5a21e008e2ce10d6f18617211a5f2047c",
+    "stdout_sha256": "89f6079a98f6e33610734229215d2b5572def9e91d91434bd40201b08a380162",
+    "reference_kind": "fixture"
+  },
+  {
+    "program": "nested_loop",
+    "category": "B04",
+    "aliases": [
+      "nested_loop_example"
+    ],
+    "families": [
+      "examples"
+    ],
+    "timed": false,
+    "stdin": "323030303030300a33320a31370a",
+    "expected": "3734373039383131320a32300a3131370a",
+    "id": "091",
+    "spl_sha256": "1ca542acd502f4dfc6cd9ebfe0a6de4e3c70777ba7a5b3144023dbb33ae71200",
+    "stdout_sha256": "4e736cc77027649df59d22396c565f89a750e8ab3cf814fb2548603a6d6a3ddd",
+    "reference_kind": "fixture"
+  },
+  {
+    "program": "recursive_inline_example",
+    "category": "B03",
+    "aliases": [
+      "recursive_inline_example"
+    ],
+    "families": [
+      "examples"
+    ],
+    "timed": false,
+    "stdin": "350a",
+    "expected": "31360a31310a",
+    "id": "092",
+    "spl_sha256": "4c842869d7f9ee9500f5fdf68f263353824015c523d7beb88e2beddca4b613b0",
+    "stdout_sha256": "360b72f1b91ce195feb108af5d87a75a4f8b70fec75216894d1041c5f2aa816b",
+    "reference_kind": "fixture"
+  },
+  {
+    "program": "sample",
+    "category": "B05",
+    "aliases": [
+      "sample_example"
+    ],
+    "families": [
+      "examples"
+    ],
+    "timed": false,
+    "stdin": "313030303030300a370a",
+    "expected": "35323338360a",
+    "id": "093",
+    "spl_sha256": "ab6178f067ab66870c760d45b893a4ec0993b992686b51490fb82d26dcf4ccbb",
+    "stdout_sha256": "55aff83c073bf4a90943df91bba513932ffa4c3770ca663e1b17fcca97a75c7c",
+    "reference_kind": "fixture"
+  },
+  {
+    "program": "short_circuit_example",
+    "category": "B03",
+    "aliases": [
+      "short_circuit_example"
+    ],
+    "families": [
+      "examples"
+    ],
+    "timed": false,
+    "stdin": "300a",
+    "expected": "32320a33330a35350a320a370a34300a300a310a",
+    "id": "094",
+    "spl_sha256": "8b5cc3e571ecaff1354e662b430afbe0b2e226d6f545684aff966fca4828c60d",
+    "stdout_sha256": "c0d9c5c1c884cc16beecff5959389f98667f61dacf773ecea24bc800b1621f81",
+    "reference_kind": "fixture"
+  },
+  {
+    "program": "specialization_loop",
+    "category": "B01",
+    "aliases": [
+      "specialization_loop_example"
+    ],
+    "families": [
+      "examples"
+    ],
+    "timed": false,
+    "stdin": "353030303030300a",
+    "expected": "313634373636383634300a",
+    "id": "095",
+    "spl_sha256": "f2a3f084c3b43fe95f42d2477e3bb00b1a99de4dcb131df9ba7e99671e4be669",
+    "stdout_sha256": "37a337a58f50e3063eeb2e8ed795d67938fbe6d786a2c4e1b4b23cd111815168",
+    "reference_kind": "fixture"
+  },
+  {
+    "program": "ssa_example",
+    "category": "B03",
+    "aliases": [
+      "ssa_example"
+    ],
+    "families": [
+      "examples"
+    ],
+    "timed": false,
+    "stdin": "330a",
+    "expected": "3132300a3232330a",
+    "id": "096",
+    "spl_sha256": "78639be88abe0cf2f1439538876562d850a41674f401be4496c7bca5173cfbf5",
+    "stdout_sha256": "9002b83131e055f6ce2075abb5ee3c6f2d07380726b6c63501cb403fdaef26c4",
+    "reference_kind": "fixture"
+  },
+  {
+    "program": "ssa_selective_example",
+    "category": "B03",
+    "aliases": [
+      "ssa_selective_example"
+    ],
+    "families": [
+      "examples"
+    ],
+    "timed": false,
+    "stdin": "330a",
+    "expected": "330a320a31310a",
+    "id": "097",
+    "spl_sha256": "7ca119a250d7e1a5d852de982985f13e85a8cdf234b0c50a14f8e70a316812cc",
+    "stdout_sha256": "1f080a16b7fa2c74368a911ae47c9e2f2697c4ffacb9f3c05117611dccf45f0c",
+    "reference_kind": "fixture"
+  },
+  {
+    "program": "stage5_example",
+    "category": "B03",
+    "aliases": [
+      "stage5_example"
+    ],
+    "families": [
+      "examples"
+    ],
+    "timed": false,
+    "stdin": "330a370a",
+    "expected": "3136350a",
+    "id": "098",
+    "spl_sha256": "f03df30bae8ce8565892d723fe124081d5ae87d77a3ece3de6bfa4b44e707472",
+    "stdout_sha256": "167918ace289465acd4dd6ab6587fe10bfe54bc475ad8074b049ac358f98f9e2",
+    "reference_kind": "fixture"
+  },
+  {
+    "program": "tail_recursion_example",
+    "category": "B03",
+    "aliases": [
+      "tail_recursion_example"
+    ],
+    "families": [
+      "examples"
+    ],
+    "timed": false,
+    "stdin": "313030303030300a",
+    "expected": "313738343239333636340a",
+    "id": "099",
+    "spl_sha256": "9cd417845e9df8a295584a9213402d9fe317c3ae843cdd8e402331685320ef28",
+    "stdout_sha256": "a6f79d0e122d26fd64da9f84c6b19f8c7d50dd6f6a56d1607e899e945e5e9eef",
+    "reference_kind": "fixture"
+  },
+  {
+    "program": "vector_offset_example",
+    "category": "B03",
+    "aliases": [
+      "vector_offset_example"
+    ],
+    "families": [
+      "examples"
+    ],
+    "timed": false,
+    "stdin": "310a31370a",
+    "expected": "3430380a330a33330a",
+    "id": "100",
+    "spl_sha256": "15f97d7519a473c38eaf613469ca317e877aeff7f4c28556e4c0b674f98f08f9",
+    "stdout_sha256": "c0a686c9e9266db3d3d3a029b3a23f3b178002afce4edc97a0b18206b267954d",
+    "reference_kind": "fixture"
+  },
+  {
+    "program": "dot_product",
+    "category": "B04",
+    "aliases": [
+      "dot_product_boundary"
+    ],
+    "families": [
+      "22-boundary"
+    ],
+    "timed": false,
+    "stdin": "3120300a",
+    "expected": null,
+    "id": "101",
+    "spl_sha256": "de2ebbc1a526be0023f53eba2fb4e8bb823b7c6844d4e655f5eb93bb6abe5741",
+    "stdout_sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "reference_kind": "C -fwrapv"
+  },
+  {
+    "program": "dot_product",
+    "category": "B04",
+    "aliases": [
+      "dot_product_boundary"
+    ],
+    "families": [
+      "22-boundary"
+    ],
+    "timed": false,
+    "stdin": "3120310a",
+    "expected": null,
+    "id": "102",
+    "spl_sha256": "de2ebbc1a526be0023f53eba2fb4e8bb823b7c6844d4e655f5eb93bb6abe5741",
+    "stdout_sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "reference_kind": "C -fwrapv"
+  },
+  {
+    "program": "dot_product",
+    "category": "B04",
+    "aliases": [
+      "dot_product_boundary"
+    ],
+    "families": [
+      "22-boundary"
+    ],
+    "timed": false,
+    "stdin": "3120320a",
+    "expected": null,
+    "id": "103",
+    "spl_sha256": "de2ebbc1a526be0023f53eba2fb4e8bb823b7c6844d4e655f5eb93bb6abe5741",
+    "stdout_sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+    "reference_kind": "C -fwrapv"
+  },
+  {
+    "program": "dot_product",
+    "category": "B04",
+    "aliases": [
+      "dot_product_boundary"
+    ],
+    "families": [
+      "22-boundary"
+    ],
+    "timed": false,
+    "stdin": "3320330a",
+    "expected": null,
+    "id": "104",
+    "spl_sha256": "de2ebbc1a526be0023f53eba2fb4e8bb823b7c6844d4e655f5eb93bb6abe5741",
+    "stdout_sha256": "238903180cc104ec2c5d8b3f20c5bc61b389ec0a967df8cc208cdc7cd454174f",
+    "reference_kind": "C -fwrapv"
+  },
+  {
+    "program": "dot_product",
+    "category": "B04",
+    "aliases": [
+      "dot_product_boundary"
+    ],
+    "families": [
+      "22-boundary"
+    ],
+    "timed": false,
+    "stdin": "3320340a",
+    "expected": null,
+    "id": "105",
+    "spl_sha256": "de2ebbc1a526be0023f53eba2fb4e8bb823b7c6844d4e655f5eb93bb6abe5741",
+    "stdout_sha256": "084c799cd551dd1d8d5c5f9a5d593b2e931f5e36122ee5c793c1d08a19839cc0",
+    "reference_kind": "C -fwrapv"
+  },
+  {
+    "program": "dot_product",
+    "category": "B04",
+    "aliases": [
+      "dot_product_boundary"
+    ],
+    "families": [
+      "22-boundary"
+    ],
+    "timed": false,
+    "stdin": "31303020370a",
+    "expected": null,
+    "id": "106",
+    "spl_sha256": "de2ebbc1a526be0023f53eba2fb4e8bb823b7c6844d4e655f5eb93bb6abe5741",
+    "stdout_sha256": "c5ee7cfce2e7db80489e656ed5137715a466cabc1c449426eba6ae25db35becb",
+    "reference_kind": "C -fwrapv"
+  },
+  {
+    "program": "dot_product",
+    "category": "B04",
+    "aliases": [
+      "dot_product_boundary"
+    ],
+    "families": [
+      "22-boundary"
+    ],
+    "timed": false,
+    "stdin": "31303020380a",
+    "expected": null,
+    "id": "107",
+    "spl_sha256": "de2ebbc1a526be0023f53eba2fb4e8bb823b7c6844d4e655f5eb93bb6abe5741",
+    "stdout_sha256": "d936d7069514d660be429b4548c7581eb85289d73c130b29338cc78f70ae086d",
+    "reference_kind": "C -fwrapv"
+  },
+  {
+    "program": "dot_product",
+    "category": "B04",
+    "aliases": [
+      "dot_product_boundary"
+    ],
+    "families": [
+      "22-boundary"
+    ],
+    "timed": false,
+    "stdin": "3130302031350a",
+    "expected": null,
+    "id": "108",
+    "spl_sha256": "de2ebbc1a526be0023f53eba2fb4e8bb823b7c6844d4e655f5eb93bb6abe5741",
+    "stdout_sha256": "ac6a439210999a4e61f1a2ff584e3542ce2a4056a3f321d744a4a2fef186e869",
+    "reference_kind": "C -fwrapv"
+  },
+  {
+    "program": "dot_product",
+    "category": "B04",
+    "aliases": [
+      "dot_product_boundary"
+    ],
+    "families": [
+      "22-boundary"
+    ],
+    "timed": false,
+    "stdin": "3130302031360a",
+    "expected": null,
+    "id": "109",
+    "spl_sha256": "de2ebbc1a526be0023f53eba2fb4e8bb823b7c6844d4e655f5eb93bb6abe5741",
+    "stdout_sha256": "59e7bbd1e5f21cea9fa866ee42a949c9d9e774a9ac2ec772f3a8d5c99d6b1d4c",
+    "reference_kind": "C -fwrapv"
+  },
+  {
+    "program": "dot_product",
+    "category": "B04",
+    "aliases": [
+      "dot_product_boundary"
+    ],
+    "families": [
+      "22-boundary"
+    ],
+    "timed": false,
+    "stdin": "3130302031370a",
+    "expected": null,
+    "id": "110",
+    "spl_sha256": "de2ebbc1a526be0023f53eba2fb4e8bb823b7c6844d4e655f5eb93bb6abe5741",
+    "stdout_sha256": "27674984c7e992af9eeb6d40dc1de6c1ef1fdcf8eb7be58c57d449c4c496d742",
+    "reference_kind": "C -fwrapv"
+  },
+  {
+    "program": "dot_product",
+    "category": "B04",
+    "aliases": [
+      "dot_product_boundary"
+    ],
+    "families": [
+      "22-boundary"
+    ],
+    "timed": false,
+    "stdin": "32302036330a",
+    "expected": null,
+    "id": "111",
+    "spl_sha256": "de2ebbc1a526be0023f53eba2fb4e8bb823b7c6844d4e655f5eb93bb6abe5741",
+    "stdout_sha256": "0a6431affb303086a72017e21988b04645d2c918f120a08c10dda1e5c9cec2d5",
+    "reference_kind": "C -fwrapv"
+  },
+  {
+    "program": "sum",
+    "category": "B04",
+    "aliases": [
+      "sum_boundary"
+    ],
+    "families": [
+      "22-boundary"
+    ],
+    "timed": false,
+    "stdin": "3120300a",
+    "expected": null,
+    "id": "112",
+    "spl_sha256": "07fb4138d443885c7357f4b08195a00c7aaf447df5d8118d6161b5c4e73fa3e2",
+    "stdout_sha256": "eba887023fe300ff8ba6ec68b1b216a17b15462e6051bf884f080ce24f985f5c",
+    "reference_kind": "C -fwrapv"
+  },
+  {
+    "program": "sum",
+    "category": "B04",
+    "aliases": [
+      "sum_boundary"
+    ],
+    "families": [
+      "22-boundary"
+    ],
+    "timed": false,
+    "stdin": "3120310a",
+    "expected": null,
+    "id": "113",
+    "spl_sha256": "07fb4138d443885c7357f4b08195a00c7aaf447df5d8118d6161b5c4e73fa3e2",
+    "stdout_sha256": "eba887023fe300ff8ba6ec68b1b216a17b15462e6051bf884f080ce24f985f5c",
+    "reference_kind": "C -fwrapv"
+  },
+  {
+    "program": "sum",
+    "category": "B04",
+    "aliases": [
+      "sum_boundary"
+    ],
+    "families": [
+      "22-boundary"
+    ],
+    "timed": false,
+    "stdin": "3120320a",
+    "expected": null,
+    "id": "114",
+    "spl_sha256": "07fb4138d443885c7357f4b08195a00c7aaf447df5d8118d6161b5c4e73fa3e2",
+    "stdout_sha256": "c1f95a592eb71f7f12927fb1644755e55ec06e0dd9408c691bf1db487ccfeea8",
+    "reference_kind": "C -fwrapv"
+  },
+  {
+    "program": "sum",
+    "category": "B04",
+    "aliases": [
+      "sum_boundary"
+    ],
+    "families": [
+      "22-boundary"
+    ],
+    "timed": false,
+    "stdin": "3320330a",
+    "expected": null,
+    "id": "115",
+    "spl_sha256": "07fb4138d443885c7357f4b08195a00c7aaf447df5d8118d6161b5c4e73fa3e2",
+    "stdout_sha256": "6b94a7aa67fa4645fc654792963136a3b08ba95322ab7bc4f4a125a03a4395ce",
+    "reference_kind": "C -fwrapv"
+  },
+  {
+    "program": "sum",
+    "category": "B04",
+    "aliases": [
+      "sum_boundary"
+    ],
+    "families": [
+      "22-boundary"
+    ],
+    "timed": false,
+    "stdin": "3320340a",
+    "expected": null,
+    "id": "116",
+    "spl_sha256": "07fb4138d443885c7357f4b08195a00c7aaf447df5d8118d6161b5c4e73fa3e2",
+    "stdout_sha256": "e487f3476b8764887bef6f60f090632ba862a3e5b0e067676b95eff79f3ed138",
+    "reference_kind": "C -fwrapv"
+  },
+  {
+    "program": "sum",
+    "category": "B04",
+    "aliases": [
+      "sum_boundary"
+    ],
+    "families": [
+      "22-boundary"
+    ],
+    "timed": false,
+    "stdin": "31303020370a",
+    "expected": null,
+    "id": "117",
+    "spl_sha256": "07fb4138d443885c7357f4b08195a00c7aaf447df5d8118d6161b5c4e73fa3e2",
+    "stdout_sha256": "1a267a6a92b799c3e1fa4821f206291beca764d8d14379f94789ea5b44cafdaa",
+    "reference_kind": "C -fwrapv"
+  },
+  {
+    "program": "sum",
+    "category": "B04",
+    "aliases": [
+      "sum_boundary"
+    ],
+    "families": [
+      "22-boundary"
+    ],
+    "timed": false,
+    "stdin": "31303020380a",
+    "expected": null,
+    "id": "118",
+    "spl_sha256": "07fb4138d443885c7357f4b08195a00c7aaf447df5d8118d6161b5c4e73fa3e2",
+    "stdout_sha256": "831d1423dc33e79d4f8b41e0275e428a476650bb4e38c49853557c03da5cca33",
+    "reference_kind": "C -fwrapv"
+  },
+  {
+    "program": "sum",
+    "category": "B04",
+    "aliases": [
+      "sum_boundary"
+    ],
+    "families": [
+      "22-boundary"
+    ],
+    "timed": false,
+    "stdin": "3130302031350a",
+    "expected": null,
+    "id": "119",
+    "spl_sha256": "07fb4138d443885c7357f4b08195a00c7aaf447df5d8118d6161b5c4e73fa3e2",
+    "stdout_sha256": "b8280f21a3dd2daab1e6107b2f16ee3ce9f95fb4d967665b8ce59d671acbbb37",
+    "reference_kind": "C -fwrapv"
+  },
+  {
+    "program": "sum",
+    "category": "B04",
+    "aliases": [
+      "sum_boundary"
+    ],
+    "families": [
+      "22-boundary"
+    ],
+    "timed": false,
+    "stdin": "3130302031360a",
+    "expected": null,
+    "id": "120",
+    "spl_sha256": "07fb4138d443885c7357f4b08195a00c7aaf447df5d8118d6161b5c4e73fa3e2",
+    "stdout_sha256": "a89572896020dc1dd42883a920941f5fb496bb4d0151f4060e9dd34414053503",
+    "reference_kind": "C -fwrapv"
+  },
+  {
+    "program": "sum",
+    "category": "B04",
+    "aliases": [
+      "sum_boundary"
+    ],
+    "families": [
+      "22-boundary"
+    ],
+    "timed": false,
+    "stdin": "3130302031370a",
+    "expected": null,
+    "id": "121",
+    "spl_sha256": "07fb4138d443885c7357f4b08195a00c7aaf447df5d8118d6161b5c4e73fa3e2",
+    "stdout_sha256": "aa47de354b5b65ae10138d3522f51491eebc9cd11776cf4a232243cc76c42abf",
+    "reference_kind": "C -fwrapv"
+  },
+  {
+    "program": "sum",
+    "category": "B04",
+    "aliases": [
+      "sum_boundary"
+    ],
+    "families": [
+      "22-boundary"
+    ],
+    "timed": false,
+    "stdin": "32302036330a",
+    "expected": null,
+    "id": "122",
+    "spl_sha256": "07fb4138d443885c7357f4b08195a00c7aaf447df5d8118d6161b5c4e73fa3e2",
+    "stdout_sha256": "a7e688f329fdc844d405fbcba7a26f200475ac9dd9e87363664d0494f3e48935",
+    "reference_kind": "C -fwrapv"
+  },
+  {
+    "program": "call_chain_loop_example",
+    "category": "B01",
+    "aliases": [
+      "call_chain_loop"
+    ],
+    "families": [
+      "v3-representative"
+    ],
+    "timed": true,
+    "stdin": "343030303030300a",
+    "expected": null,
+    "id": "123",
+    "spl_sha256": "c7b0a3da2ec7de286d60c515f04f856a4d9cf4847a7c52e00e4eb20bdc66a5db",
+    "stdout_sha256": "57739c30b84e23a64a7f4669f46563d25ded0f724402e274f6b43e771163c425",
+    "reference_kind": "C -fwrapv"
+  },
+  {
+    "program": "call_chain_loop_example",
+    "category": "B01",
+    "aliases": [
+      "call_chain_loop"
+    ],
+    "families": [
+      "v3-representative"
+    ],
+    "timed": false,
+    "stdin": "300a",
+    "expected": null,
+    "id": "124",
+    "spl_sha256": "c7b0a3da2ec7de286d60c515f04f856a4d9cf4847a7c52e00e4eb20bdc66a5db",
+    "stdout_sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "reference_kind": "C -fwrapv"
+  },
+  {
+    "program": "counted",
+    "category": "B02",
+    "aliases": [
+      "counted"
+    ],
+    "families": [
+      "v3-representative"
+    ],
+    "timed": true,
+    "stdin": "31323030303030302031310a",
+    "expected": null,
+    "id": "125",
+    "spl_sha256": "b1d123bb52ea62812c36734e3bd13c5756b301007213a1bfd37835ca85b2f761",
+    "stdout_sha256": "418bbdba7866162e88708643be2946f96549f917c7032b5e9014f8f5e65348c3",
+    "reference_kind": "C -fwrapv"
+  },
+  {
+    "program": "counted",
+    "category": "B02",
+    "aliases": [
+      "counted"
+    ],
+    "families": [
+      "v3-representative"
+    ],
+    "timed": true,
+    "stdin": "3132303030303030202d323134373438333634380a",
+    "expected": null,
+    "id": "126",
+    "spl_sha256": "b1d123bb52ea62812c36734e3bd13c5756b301007213a1bfd37835ca85b2f761",
+    "stdout_sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "reference_kind": "C -fwrapv"
+  },
+  {
+    "program": "counted",
+    "category": "B02",
+    "aliases": [
+      "counted"
+    ],
+    "families": [
+      "v3-representative"
+    ],
+    "timed": false,
+    "stdin": "30202d390a",
+    "expected": null,
+    "id": "127",
+    "spl_sha256": "b1d123bb52ea62812c36734e3bd13c5756b301007213a1bfd37835ca85b2f761",
+    "stdout_sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "reference_kind": "C -fwrapv"
+  },
+  {
+    "program": "join",
+    "category": "B03",
+    "aliases": [
+      "join"
+    ],
+    "families": [
+      "v3-representative"
+    ],
+    "timed": true,
+    "stdin": "383030303030302031310a",
+    "expected": null,
+    "id": "128",
+    "spl_sha256": "01a6c6b9c646ae20910a077b6c8b840b2469f6907deae78a031752696af04842",
+    "stdout_sha256": "a6db50aa9989ccf72bdc11434af3e5c8c576e44280de63cfcdce14d0a73cdd74",
+    "reference_kind": "C -fwrapv"
+  },
+  {
+    "program": "join",
+    "category": "B03",
+    "aliases": [
+      "join"
+    ],
+    "families": [
+      "v3-representative"
+    ],
+    "timed": true,
+    "stdin": "38303030303030202d323134373438333634380a",
+    "expected": null,
+    "id": "129",
+    "spl_sha256": "01a6c6b9c646ae20910a077b6c8b840b2469f6907deae78a031752696af04842",
+    "stdout_sha256": "60d67180fc952ad2c281485ef3e92858403926270e3fae5d8f50c0a30381ccd3",
+    "reference_kind": "C -fwrapv"
+  },
+  {
+    "program": "join",
+    "category": "B03",
+    "aliases": [
+      "join"
+    ],
+    "families": [
+      "v3-representative"
+    ],
+    "timed": false,
+    "stdin": "3020370a",
+    "expected": null,
+    "id": "130",
+    "spl_sha256": "01a6c6b9c646ae20910a077b6c8b840b2469f6907deae78a031752696af04842",
+    "stdout_sha256": "52f96c26a39ed25108a6db43d6e11c6051eba8a498a5baab1891adfa7ac7c262",
+    "reference_kind": "C -fwrapv"
+  },
+  {
+    "program": "power",
+    "category": "B05",
+    "aliases": [
+      "power"
+    ],
+    "families": [
+      "v3-representative"
+    ],
+    "timed": true,
+    "stdin": "3130303030303020370a",
+    "expected": null,
+    "id": "131",
+    "spl_sha256": "ca1cb7a9913c51359ecefa160a556fd13a8d6b35df5c8a2a5a3038f4f352306b",
+    "stdout_sha256": "da04dba148e0effb0c44727c4753a7bfe52845d3a7016a77c2768c0a035226ee",
+    "reference_kind": "C -fwrapv"
+  },
+  {
+    "program": "power",
+    "category": "B05",
+    "aliases": [
+      "power"
+    ],
+    "families": [
+      "v3-representative"
+    ],
+    "timed": true,
+    "stdin": "31303030303030202d323134373438333634380a",
+    "expected": null,
+    "id": "132",
+    "spl_sha256": "ca1cb7a9913c51359ecefa160a556fd13a8d6b35df5c8a2a5a3038f4f352306b",
+    "stdout_sha256": "8b182ec3361d200ed71c7907bb9cd50ebb1cfbad97729991fb24c025928f65d9",
+    "reference_kind": "C -fwrapv"
+  },
+  {
+    "program": "power",
+    "category": "B05",
+    "aliases": [
+      "power"
+    ],
+    "families": [
+      "v3-representative"
+    ],
+    "timed": false,
+    "stdin": "3020370a",
+    "expected": null,
+    "id": "133",
+    "spl_sha256": "ca1cb7a9913c51359ecefa160a556fd13a8d6b35df5c8a2a5a3038f4f352306b",
+    "stdout_sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "reference_kind": "C -fwrapv"
+  },
+  {
+    "program": "recursive_effect",
+    "category": "B01",
+    "aliases": [
+      "recursive_effect"
+    ],
+    "families": [
+      "v5-expanded"
+    ],
+    "timed": true,
+    "stdin": "323430303030202d390a",
+    "expected": null,
+    "id": "134",
+    "spl_sha256": "2b4e6380a66e217bca88e8cc85eb499ab0a737574adca87bd9cf8e3aa5ab8843",
+    "stdout_sha256": "67cc3a05706832174844532db0f7e3ae2eb9fb8fb5f6f9b4a690e16e5bb5143d",
+    "reference_kind": "C -fwrapv"
+  },
+  {
+    "program": "recursive_effect",
+    "category": "B01",
+    "aliases": [
+      "recursive_effect"
+    ],
+    "families": [
+      "v5-expanded"
+    ],
+    "timed": true,
+    "stdin": "3539303030302034370a",
+    "expected": null,
+    "id": "135",
+    "spl_sha256": "2b4e6380a66e217bca88e8cc85eb499ab0a737574adca87bd9cf8e3aa5ab8843",
+    "stdout_sha256": "6600714965cbc8a3fe28c580e3a3883494e245b1282d7a61d1e8415f8a032d41",
+    "reference_kind": "C -fwrapv"
+  },
+  {
+    "program": "recursive_effect",
+    "category": "B01",
+    "aliases": [
+      "recursive_effect"
+    ],
+    "families": [
+      "v5-expanded"
+    ],
+    "timed": false,
+    "stdin": "3020370a",
+    "expected": null,
+    "id": "136",
+    "spl_sha256": "2b4e6380a66e217bca88e8cc85eb499ab0a737574adca87bd9cf8e3aa5ab8843",
+    "stdout_sha256": "52f96c26a39ed25108a6db43d6e11c6051eba8a498a5baab1891adfa7ac7c262",
+    "reference_kind": "C -fwrapv"
+  },
+  {
+    "program": "dynamic_scalar",
+    "category": "B02",
+    "aliases": [
+      "dynamic_scalar"
+    ],
+    "families": [
+      "v5-expanded"
+    ],
+    "timed": true,
+    "stdin": "343530303030302039370a",
+    "expected": null,
+    "id": "137",
+    "spl_sha256": "cf5b5c4777f95fb015a1346357ba82c9860c1d43f94e9defa0e9d36282cefdd3",
+    "stdout_sha256": "86a2229669022f6c57786ba2debfb84d2b8f1aafd9a0b958e7c629c334a1d655",
+    "reference_kind": "C -fwrapv"
+  },
+  {
+    "program": "dynamic_scalar",
+    "category": "B02",
+    "aliases": [
+      "dynamic_scalar"
+    ],
+    "families": [
+      "v5-expanded"
+    ],
+    "timed": true,
+    "stdin": "35333030303031202d323134373438333634380a",
+    "expected": null,
+    "id": "138",
+    "spl_sha256": "cf5b5c4777f95fb015a1346357ba82c9860c1d43f94e9defa0e9d36282cefdd3",
+    "stdout_sha256": "b4f63af8d45b014896a742adef44044b77dc9dfa4549368dc8070d7f87450bb2",
+    "reference_kind": "C -fwrapv"
+  },
+  {
+    "program": "dynamic_scalar",
+    "category": "B02",
+    "aliases": [
+      "dynamic_scalar"
+    ],
+    "families": [
+      "v5-expanded"
+    ],
+    "timed": false,
+    "stdin": "3020340a",
+    "expected": null,
+    "id": "139",
+    "spl_sha256": "cf5b5c4777f95fb015a1346357ba82c9860c1d43f94e9defa0e9d36282cefdd3",
+    "stdout_sha256": "9aa8443f1642a7356954d64e48468c6b0b664a929a8da195f1abb4965574515e",
+    "reference_kind": "C -fwrapv"
+  },
+  {
+    "program": "dynamic_scalar",
+    "category": "B02",
+    "aliases": [
+      "dynamic_scalar"
+    ],
+    "families": [
+      "v5-expanded"
+    ],
+    "timed": false,
+    "stdin": "3120350a",
+    "expected": null,
+    "id": "140",
+    "spl_sha256": "cf5b5c4777f95fb015a1346357ba82c9860c1d43f94e9defa0e9d36282cefdd3",
+    "stdout_sha256": "a8ff1eb0f781dc078c309baf429e1a5caac92af65246e51eac3595c39bf9bbb5",
+    "reference_kind": "C -fwrapv"
+  },
+  {
+    "program": "symbolic_calls",
+    "category": "B03",
+    "aliases": [
+      "symbolic_calls"
+    ],
+    "families": [
+      "v5-expanded"
+    ],
+    "timed": true,
+    "stdin": "3133303030303020300a",
+    "expected": null,
+    "id": "141",
+    "spl_sha256": "b93169f7c3b4b62a8ae7184d0cc29f2fc9aeb83302cdaa4c9dd3d5dce0994f1a",
+    "stdout_sha256": "befec0aff154be6eee042205ab27087a3a2c6136ba3b9ebf3ab16e6f1f6b2102",
+    "reference_kind": "C -fwrapv"
+  },
+  {
+    "program": "symbolic_calls",
+    "category": "B03",
+    "aliases": [
+      "symbolic_calls"
+    ],
+    "families": [
+      "v5-expanded"
+    ],
+    "timed": true,
+    "stdin": "3136303030303120310a",
+    "expected": null,
+    "id": "142",
+    "spl_sha256": "b93169f7c3b4b62a8ae7184d0cc29f2fc9aeb83302cdaa4c9dd3d5dce0994f1a",
+    "stdout_sha256": "f01a33dd76f275faab90654c6bd9b318fd300807112e06c4cbd29eb6f1df9037",
+    "reference_kind": "C -fwrapv"
+  },
+  {
+    "program": "symbolic_calls",
+    "category": "B03",
+    "aliases": [
+      "symbolic_calls"
+    ],
+    "families": [
+      "v5-expanded"
+    ],
+    "timed": false,
+    "stdin": "3020300a",
+    "expected": null,
+    "id": "143",
+    "spl_sha256": "b93169f7c3b4b62a8ae7184d0cc29f2fc9aeb83302cdaa4c9dd3d5dce0994f1a",
+    "stdout_sha256": "f456c1ffc6a33cd5dae1ca90cf499aadeabb167b9e687175a8fc62476833374c",
+    "reference_kind": "C -fwrapv"
+  },
+  {
+    "program": "symbolic_calls",
+    "category": "B03",
+    "aliases": [
+      "symbolic_calls"
+    ],
+    "families": [
+      "v5-expanded"
+    ],
+    "timed": false,
+    "stdin": "3120310a",
+    "expected": null,
+    "id": "144",
+    "spl_sha256": "b93169f7c3b4b62a8ae7184d0cc29f2fc9aeb83302cdaa4c9dd3d5dce0994f1a",
+    "stdout_sha256": "ed8b2669c0444f19baf64db8997f380ff9d72dcedd9fe04054c4d8062e9fb234",
+    "reference_kind": "C -fwrapv"
+  },
+  {
+    "program": "tensor_triangular",
+    "category": "B04",
+    "aliases": [
+      "tensor_triangular"
+    ],
+    "families": [
+      "v5-expanded"
+    ],
+    "timed": true,
+    "stdin": "3335302032332031392039310a",
+    "expected": null,
+    "id": "145",
+    "spl_sha256": "d4b488af0c39b9824f26bb2269e6df144cbec10984b0415e4b9f75d10824abfa",
+    "stdout_sha256": "3ca3dbed43d2e750413976ac7174f59e00cc01b4a2127bb7d788aeaaa7b33a47",
+    "reference_kind": "C -fwrapv"
+  },
+  {
+    "program": "tensor_triangular",
+    "category": "B04",
+    "aliases": [
+      "tensor_triangular"
+    ],
+    "families": [
+      "v5-expanded"
+    ],
+    "timed": true,
+    "stdin": "3132353030203131203720350a",
+    "expected": null,
+    "id": "146",
+    "spl_sha256": "d4b488af0c39b9824f26bb2269e6df144cbec10984b0415e4b9f75d10824abfa",
+    "stdout_sha256": "afc91f11e66462ca8d786aa7d095b4fa4452c07998f0fd146b8053c3c27cc64e",
+    "reference_kind": "C -fwrapv"
+  },
+  {
+    "program": "tensor_triangular",
+    "category": "B04",
+    "aliases": [
+      "tensor_triangular"
+    ],
+    "families": [
+      "v5-expanded"
+    ],
+    "timed": true,
+    "stdin": "31303030203320322039350a",
+    "expected": null,
+    "id": "147",
+    "spl_sha256": "d4b488af0c39b9824f26bb2269e6df144cbec10984b0415e4b9f75d10824abfa",
+    "stdout_sha256": "ae61bc6ffdf4565fdc728e60b9051636c47ddc84b8294f8de82a86e3a3c63f70",
+    "reference_kind": "C -fwrapv"
+  },
+  {
+    "program": "tensor_triangular",
+    "category": "B04",
+    "aliases": [
+      "tensor_triangular"
+    ],
+    "families": [
+      "v5-expanded"
+    ],
+    "timed": false,
+    "stdin": "302031203120310a",
+    "expected": null,
+    "id": "148",
+    "spl_sha256": "d4b488af0c39b9824f26bb2269e6df144cbec10984b0415e4b9f75d10824abfa",
+    "stdout_sha256": "52f96c26a39ed25108a6db43d6e11c6051eba8a498a5baab1891adfa7ac7c262",
+    "reference_kind": "C -fwrapv"
+  },
+  {
+    "program": "stencil_rect",
+    "category": "B04",
+    "aliases": [
+      "stencil_rect"
+    ],
+    "families": [
+      "v5-expanded"
+    ],
+    "timed": true,
+    "stdin": "32303020313230203132330a",
+    "expected": null,
+    "id": "149",
+    "spl_sha256": "2729d4618502d96a1c3784337e53423f632cd4e20ca65c157bacd3ef16fd320c",
+    "stdout_sha256": "a7fa7ffd66e5430c04c11c10e82d8413cc80f9fabbb570bebe1f2f99da83f58c",
+    "reference_kind": "C -fwrapv"
+  },
+  {
+    "program": "stencil_rect",
+    "category": "B04",
+    "aliases": [
+      "stencil_rect"
+    ],
+    "families": [
+      "v5-expanded"
+    ],
+    "timed": true,
+    "stdin": "363030302031313620370a",
+    "expected": null,
+    "id": "150",
+    "spl_sha256": "2729d4618502d96a1c3784337e53423f632cd4e20ca65c157bacd3ef16fd320c",
+    "stdout_sha256": "90798daf9cd3f8aa617524925806c78196378af3e4658f79150a4e9049352016",
+    "reference_kind": "C -fwrapv"
+  },
+  {
+    "program": "stencil_rect",
+    "category": "B04",
+    "aliases": [
+      "stencil_rect"
+    ],
+    "families": [
+      "v5-expanded"
+    ],
+    "timed": true,
+    "stdin": "313730302038203132370a",
+    "expected": null,
+    "id": "151",
+    "spl_sha256": "2729d4618502d96a1c3784337e53423f632cd4e20ca65c157bacd3ef16fd320c",
+    "stdout_sha256": "41f819f6136f212a9c73a9575a6c9ec2af18fb88de2ae44fa251135de692bc52",
+    "reference_kind": "C -fwrapv"
+  },
+  {
+    "program": "stencil_rect",
+    "category": "B04",
+    "aliases": [
+      "stencil_rect"
+    ],
+    "families": [
+      "v5-expanded"
+    ],
+    "timed": false,
+    "stdin": "31203220320a",
+    "expected": null,
+    "id": "152",
+    "spl_sha256": "2729d4618502d96a1c3784337e53423f632cd4e20ca65c157bacd3ef16fd320c",
+    "stdout_sha256": "52f96c26a39ed25108a6db43d6e11c6051eba8a498a5baab1891adfa7ac7c262",
+    "reference_kind": "C -fwrapv"
+  },
+  {
+    "program": "records_stride_call",
+    "category": "B04",
+    "aliases": [
+      "records_stride_call"
+    ],
+    "families": [
+      "v5-expanded"
+    ],
+    "timed": true,
+    "stdin": "31303030203736303320330a",
+    "expected": null,
+    "id": "153",
+    "spl_sha256": "6b41017b44e38da2ed469b3822bafdf644829d934ef329f14a0f92a864d10886",
+    "stdout_sha256": "93845a9fc337fe9ad30793cf1251fe768f43e927d85e5b3978bf38946becdfb1",
+    "reference_kind": "C -fwrapv"
+  },
+  {
+    "program": "records_stride_call",
+    "category": "B04",
+    "aliases": [
+      "records_stride_call"
+    ],
+    "families": [
+      "v5-expanded"
+    ],
+    "timed": true,
+    "stdin": "31373030303020323920340a",
+    "expected": null,
+    "id": "154",
+    "spl_sha256": "6b41017b44e38da2ed469b3822bafdf644829d934ef329f14a0f92a864d10886",
+    "stdout_sha256": "20bad92d92748d2b781a21a5cfa2815765e9cf98d1eb06762bb63099bca5f425",
+    "reference_kind": "C -fwrapv"
+  },
+  {
+    "program": "records_stride_call",
+    "category": "B04",
+    "aliases": [
+      "records_stride_call"
+    ],
+    "families": [
+      "v5-expanded"
+    ],
+    "timed": false,
+    "stdin": "30203120310a",
+    "expected": null,
+    "id": "155",
+    "spl_sha256": "6b41017b44e38da2ed469b3822bafdf644829d934ef329f14a0f92a864d10886",
+    "stdout_sha256": "52f96c26a39ed25108a6db43d6e11c6051eba8a498a5baab1891adfa7ac7c262",
+    "reference_kind": "C -fwrapv"
+  },
+  {
+    "program": "scope_edge",
+    "category": "B04",
+    "aliases": [
+      "scope_edge"
+    ],
+    "families": [
+      "v5-expanded"
+    ],
+    "timed": false,
+    "stdin": "313231202d310a",
+    "expected": null,
+    "id": "156",
+    "spl_sha256": "ff979f68938dca9d891be729860e5c9cd00740d229d674cbed59264e7141ed31",
+    "stdout_sha256": "95cf32708a31caa478a0e9141103ac567d85e5186e697e7e0c81f75589999e31",
+    "reference_kind": "C -fwrapv"
+  },
+  {
+    "program": "scope_edge",
+    "category": "B04",
+    "aliases": [
+      "scope_edge"
+    ],
+    "families": [
+      "v5-expanded"
+    ],
+    "timed": false,
+    "stdin": "3331312036340a",
+    "expected": null,
+    "id": "157",
+    "spl_sha256": "ff979f68938dca9d891be729860e5c9cd00740d229d674cbed59264e7141ed31",
+    "stdout_sha256": "2115cdb6bfcfb008eb2bab2bb79347cb064a48e4e7c4115ccbe4469c787bb6c4",
+    "reference_kind": "C -fwrapv"
+  },
+  {
+    "program": "scope_edge",
+    "category": "B04",
+    "aliases": [
+      "scope_edge"
+    ],
+    "families": [
+      "v5-expanded"
+    ],
+    "timed": false,
+    "stdin": "30202d310a",
+    "expected": null,
+    "id": "158",
+    "spl_sha256": "ff979f68938dca9d891be729860e5c9cd00740d229d674cbed59264e7141ed31",
+    "stdout_sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "reference_kind": "C -fwrapv"
+  },
+  {
+    "program": "scope_edge",
+    "category": "B04",
+    "aliases": [
+      "scope_edge"
+    ],
+    "families": [
+      "v5-expanded"
+    ],
+    "timed": false,
+    "stdin": "3120300a",
+    "expected": null,
+    "id": "159",
+    "spl_sha256": "ff979f68938dca9d891be729860e5c9cd00740d229d674cbed59264e7141ed31",
+    "stdout_sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "reference_kind": "C -fwrapv"
+  },
+  {
+    "program": "offset_wrap",
+    "category": "B04",
+    "aliases": [
+      "offset_wrap"
+    ],
+    "families": [
+      "v5-expanded"
+    ],
+    "timed": false,
+    "stdin": "313720323134373438333634340a",
+    "expected": null,
+    "id": "160",
+    "spl_sha256": "9626086a91797daa4c5ee24d15e12facd835e931515bc912e4dd9001155a317f",
+    "stdout_sha256": "57e4614c0f225dbe2e1d83b76efeb2d588bda686250bf5e5147ec76a12e5d9c3",
+    "reference_kind": "C -fwrapv"
+  },
+  {
+    "program": "offset_wrap",
+    "category": "B04",
+    "aliases": [
+      "offset_wrap"
+    ],
+    "families": [
+      "v5-expanded"
+    ],
+    "timed": false,
+    "stdin": "3020323134373438333634370a",
+    "expected": null,
+    "id": "161",
+    "spl_sha256": "9626086a91797daa4c5ee24d15e12facd835e931515bc912e4dd9001155a317f",
+    "stdout_sha256": "8046ef37ad2d197c135f4c901d50c1da8872c6822d76f1134f0d0a775cba3b6b",
+    "reference_kind": "C -fwrapv"
+  },
+  {
+    "program": "offset_wrap",
+    "category": "B04",
+    "aliases": [
+      "offset_wrap"
+    ],
+    "families": [
+      "v5-expanded"
+    ],
+    "timed": false,
+    "stdin": "3120323134373438333634370a",
+    "expected": null,
+    "id": "162",
+    "spl_sha256": "9626086a91797daa4c5ee24d15e12facd835e931515bc912e4dd9001155a317f",
+    "stdout_sha256": "14acbb1b9222b79d13c365ab022ac844b32168f8c2d25bf04f6e64978d77c5e8",
+    "reference_kind": "C -fwrapv"
+  },
+  {
+    "program": "offset_wrap",
+    "category": "B04",
+    "aliases": [
+      "offset_wrap"
+    ],
+    "families": [
+      "v5-expanded"
+    ],
+    "timed": false,
+    "stdin": "38202d323134373438333634380a",
+    "expected": null,
+    "id": "163",
+    "spl_sha256": "9626086a91797daa4c5ee24d15e12facd835e931515bc912e4dd9001155a317f",
+    "stdout_sha256": "82e3cd3d00f5ca5f98216a299502f12fc98bf8cdec56df460b20adbfc1724a26",
+    "reference_kind": "C -fwrapv"
+  },
+  {
+    "program": "signed_arithmetic",
+    "category": "B05",
+    "aliases": [
+      "signed_arithmetic"
+    ],
+    "families": [
+      "v5-expanded"
+    ],
+    "timed": true,
+    "stdin": "32343030303030202d323134373438333634382031330a",
+    "expected": null,
+    "id": "164",
+    "spl_sha256": "2c3cc55abc4b41c7d6f3333cdb63cf435927b8662b4447207d479d08777c0046",
+    "stdout_sha256": "56f0811719f8cdd49eeb92a6ca0204ddbab7604c18893baa0fc171d3eb1b785f",
+    "reference_kind": "C -fwrapv"
+  },
+  {
+    "program": "signed_arithmetic",
+    "category": "B05",
+    "aliases": [
+      "signed_arithmetic"
+    ],
+    "families": [
+      "v5-expanded"
+    ],
+    "timed": true,
+    "stdin": "333130303030302032313437343833363437202d31370a",
+    "expected": null,
+    "id": "165",
+    "spl_sha256": "2c3cc55abc4b41c7d6f3333cdb63cf435927b8662b4447207d479d08777c0046",
+    "stdout_sha256": "5773954a658b2d0bde9be0ad4e152f4f1f5acdd92ab0a889f82de8fdeb55c974",
+    "reference_kind": "C -fwrapv"
+  },
+  {
+    "program": "signed_arithmetic",
+    "category": "B05",
+    "aliases": [
+      "signed_arithmetic"
+    ],
+    "families": [
+      "v5-expanded"
+    ],
+    "timed": false,
+    "stdin": "31202d3231343734383336343820350a",
+    "expected": null,
+    "id": "166",
+    "spl_sha256": "2c3cc55abc4b41c7d6f3333cdb63cf435927b8662b4447207d479d08777c0046",
+    "stdout_sha256": "470c7143a90ffb61ae84295c76893017f07f19394f24521e9356df46754c7d19",
+    "reference_kind": "C -fwrapv"
+  },
+  {
+    "program": "signed_arithmetic",
+    "category": "B05",
+    "aliases": [
+      "signed_arithmetic"
+    ],
+    "families": [
+      "v5-expanded"
+    ],
+    "timed": false,
+    "stdin": "30203120330a",
+    "expected": null,
+    "id": "167",
+    "spl_sha256": "2c3cc55abc4b41c7d6f3333cdb63cf435927b8662b4447207d479d08777c0046",
+    "stdout_sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "reference_kind": "C -fwrapv"
+  },
+  {
+    "program": "ipo_tail_parameter_swap",
+    "category": "B04",
+    "aliases": [
+      "ipo_tail_parameter_swap"
+    ],
+    "families": [
+      "v5-regression"
+    ],
+    "timed": false,
+    "stdin": "340a",
+    "expected": "3630380a",
+    "id": "168",
+    "spl_sha256": "027d3cf061a51f2ed2a95a68944bf54e486527c420d45d0d8695d44c52982f0e",
+    "stdout_sha256": "8f486466e805c0cb797622e5b8e9a0dcd8bc2d465acdae84850bd91c16c3804e",
+    "reference_kind": "fixture"
+  },
+  {
+    "program": "memory_dse_call_read",
+    "category": "B04",
+    "aliases": [
+      "memory_dse_call_read"
+    ],
+    "families": [
+      "v5-regression"
+    ],
+    "timed": false,
+    "stdin": "330a",
+    "expected": "31350a370a",
+    "id": "169",
+    "spl_sha256": "2a566e0b928f78d871b5515ca82fea567a211c0195137849da315a56f05c44f7",
+    "stdout_sha256": "f836f55f9083825a5ad031641b0cccf37ea39611c94202dd89121cad0d51fa3f",
+    "reference_kind": "fixture"
+  },
+  {
+    "program": "memory_partial_overlap",
+    "category": "B04",
+    "aliases": [
+      "memory_partial_overlap"
+    ],
+    "families": [
+      "v5-regression"
+    ],
+    "timed": false,
+    "stdin": "330a",
+    "expected": "3530350a3731330a",
+    "id": "170",
+    "spl_sha256": "96ca1b4576504dcdb08ffd0c9d6057701e6bb8c8ef572702cbd2d8b4d6e45795",
+    "stdout_sha256": "dbf6f27ca512dd02ca5a2989cc5d27b5f979dcabe75446f6fa0ea3c39ba418d2",
+    "reference_kind": "fixture"
+  },
+  {
+    "program": "licm_zero_trip",
+    "category": "B04",
+    "aliases": [
+      "licm_zero_trip"
+    ],
+    "families": [
+      "v5-regression"
+    ],
+    "timed": false,
+    "stdin": "313037333734313832340a300a",
+    "expected": "300a",
+    "id": "171",
+    "spl_sha256": "51b77a5c73534cb4306073a3e4c121855803059bdc52d5594ffaedcb4e5c3897",
+    "stdout_sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "reference_kind": "fixture"
+  },
+  {
+    "program": "recurrence_index_wrap",
+    "category": "B04",
+    "aliases": [
+      "recurrence_index_wrap"
+    ],
+    "families": [
+      "v5-regression"
+    ],
+    "timed": false,
+    "stdin": "330a",
+    "expected": "36320a2d323134373438333634360a",
+    "id": "172",
+    "spl_sha256": "6281b3fced90a0f5cbf02709c018b7ee85eaf5069dce2607991b5ed04e7851db",
+    "stdout_sha256": "0c62a2436300c24988f0e9e571e6eb55922e2b5b8efaee05388beff73626bd81",
+    "reference_kind": "fixture"
+  },
+  {
+    "program": "recurrence_nested_base",
+    "category": "B04",
+    "aliases": [
+      "recurrence_nested_base"
+    ],
+    "families": [
+      "v5-regression"
+    ],
+    "timed": false,
+    "stdin": "330a",
+    "expected": "360a",
+    "id": "173",
+    "spl_sha256": "946dd0f61b2916f05fcecb56248b0daa57641021c4b2cf3aca5c899e483ee4ce",
+    "stdout_sha256": "06e9d52c1720fca412803e3b07c4b228ff113e303f4c7ab94665319d832bbfb7",
+    "reference_kind": "fixture"
+  },
+  {
+    "program": "scoped_entry_alloca",
+    "category": "B04",
+    "aliases": [
+      "scoped_entry_alloca"
+    ],
+    "families": [
+      "v5-regression"
+    ],
+    "timed": false,
+    "stdin": "370a",
+    "expected": "31370a32330a",
+    "id": "174",
+    "spl_sha256": "fe809f19dbea7dde35d4c19a025f1c6d2805ca45f9d3eafff6dcaaf754b1f44b",
+    "stdout_sha256": "30eecf17fffb5311c17b0b0d6db40d07841e8fc06194d6fff36bcfe157b2a364",
+    "reference_kind": "fixture"
+  },
+  {
+    "program": "sroa_nested_dynamic",
+    "category": "B04",
+    "aliases": [
+      "sroa_nested_dynamic"
+    ],
+    "families": [
+      "v5-regression"
+    ],
+    "timed": false,
+    "stdin": "310a",
+    "expected": "380a",
+    "id": "175",
+    "spl_sha256": "f1cc4251eac55a7f5b6505e1e5176bdd5e5f17fc1a8f0f8841bdda601e34198f",
+    "stdout_sha256": "aa67a169b0bba217aa0aa88a65346920c84c42447c36ba5f7ea65f422c1fe5d8",
+    "reference_kind": "fixture"
+  },
+  {
+    "program": "termination_compare_value",
+    "category": "B04",
+    "aliases": [
+      "termination_compare_value"
+    ],
+    "families": [
+      "v5-regression"
+    ],
+    "timed": false,
+    "stdin": "340a320a",
+    "expected": "310a300a300a300a300a",
+    "id": "176",
+    "spl_sha256": "a17cbaba79688978e8f4b55835488826d051f2c6ad4ac39b528e6b513ab546d1",
+    "stdout_sha256": "1ea89e65d9af7e5e2f6b8ea3dc11b8eea49a7f1c42371644aef9b7d3dacb5612",
+    "reference_kind": "fixture"
+  }
+]

@@ -1,0 +1,26 @@
+int a[4];
+int b[4];
+
+int relay(int src[4], int dst[4], int n) {
+    if (n > 0) { dst[0] = src[0] + n; }
+    return src[0];
+}
+
+int recur(int n) {
+    if (n == 0) { a[0] = 88; return a[0]; }
+    return recur(n - 1) + 1;
+}
+
+int main0() {
+    int n = read();
+    a[0] = 5;
+    b[0] = 11;
+    write(relay(a,b,n));
+    write(a[0]);
+    write(b[0]);
+    write(relay(a,a,n));
+    write(a[0]);
+    write(recur(n));
+    write(a[0]);
+    return 0;
+}

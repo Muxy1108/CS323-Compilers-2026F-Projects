@@ -1,0 +1,19 @@
+--- native/A/constant_specialize_example.s
++++ native/C/constant_specialize_example.s
+@@ -40,14 +40,10 @@
+ 	callq	read@PLT
+ 	movl	%eax, %edi
+ 	movl	%edi, 4(%rsp)                   # 4-byte Spill
+-	movl	$1, %esi
+-	callq	spl.fn.choose@PLT
+-	movl	%eax, %edi
++	addl	$7, %edi
+ 	callq	write@PLT
+ 	movl	4(%rsp), %edi                   # 4-byte Reload
+-	xorl	%esi, %esi
+-	callq	spl.fn.choose@PLT
+-	movl	%eax, %edi
++	subl	$7, %edi
+ 	callq	write@PLT
+ 	movl	4(%rsp), %esi                   # 4-byte Reload
+ 	movl	%esi, %edi

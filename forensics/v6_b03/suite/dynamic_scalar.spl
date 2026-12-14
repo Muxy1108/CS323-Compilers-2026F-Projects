@@ -1,0 +1,4 @@
+
+int main0(){int n=read();int seed=read();int i=0;int j=3;int s=seed;
+while(i<n){if(i%5<2){s=s+j*seed;}else{s=s-j+seed;} i=i+1;j=j+3;}
+write(s);write(j);return 0;}

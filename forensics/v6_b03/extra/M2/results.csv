@@ -1,0 +1,13 @@
+case,outcome,load,store,alloca,phi,ir_lines,asm_lines,binary_bytes
+opaque,PASS,4,7,1,1,68,150,16480
+reordered,PASS,0,2,0,0,14,49,16376
+aggregate,PASS,5,5,1,0,55,70,16272
+indices,PASS,1,3,0,3,56,110,16272
+micro_cross,PASS,7,6,1,0,57,88,16280
+micro_effects,PASS,4,3,0,3,63,114,16352
+micro_fields,PASS,4,4,1,3,42,69,16240
+micro_forward,PASS,6,5,1,2,57,91,16280
+micro_local,PASS,2,8,0,1,44,84,16280
+observe,PASS,6,4,0,0,71,131,16384
+overwrite,PASS,2,4,0,0,53,89,16312
+phi,PASS,1,2,0,3,36,69,16272

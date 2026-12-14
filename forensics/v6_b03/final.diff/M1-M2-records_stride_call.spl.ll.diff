@@ -1,0 +1,18 @@
+--- native/M1/records_stride_call.spl.ll
++++ native/M2/records_stride_call.spl.ll
+@@ -93,8 +93,7 @@
+   %v65 = getelementptr %struct.Cell, ptr %v64, i32 0, i32 2
+   %v66 = load i32, ptr %v65
+   store i32 %v66, ptr %v62
+-  %v70 = load i32, ptr %v62
+-  %v71 = add i32 %merge3, %v70
++  %v71 = add i32 %merge3, %v66
+   %v74 = sub i32 %v61, %v5
+   store i32 %v74, ptr %v11
+   %v76 = icmp sge i32 %v74, 0
+@@ -112,5 +111,4 @@
+   %v88 = load i32, ptr %v87
+   %v89 = call i32 @write(i32 %v88)
+   ret i32 0
+-
+ }

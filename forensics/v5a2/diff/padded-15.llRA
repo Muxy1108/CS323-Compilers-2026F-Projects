@@ -1,0 +1,50 @@
+--- R/padded-15.ll	2026-12-14 18:41:04.937483201 +0800
++++ A/padded-15.ll	2026-12-14 18:41:00.709701798 +0800
+@@ -16,8 +16,7 @@
+   %v10 = icmp slt i32 0, %v1
+   %v67 = add i32 %v3, %v5
+   %v70 = icmp slt i32 1, %v3
+-  %v117 = add i32 %v67, 2
+-  %v127 = sub i32 %v3, 1
++  %v121 = sub i32 %v3, 1
+   br i1 %v10, label %while.body.0, label %while.end.1
+ while.body.0:
+   %merge0 = phi i32 [ 0, %entry ], [ %v100, %while.end.3 ]
+@@ -61,26 +60,27 @@
+   store i32 %v62, ptr %v59
+   %v85 = getelementptr [64 x [131 x i32]], ptr @spl.global.x, i32 0, i32 %v32
+   %v114 = getelementptr [131 x i32], ptr %v34, i32 0, i32 1
+-  %v118 = getelementptr [131 x i32], ptr %v49, i32 0, i32 %v117
+-  %v122 = getelementptr [131 x i32], ptr %v85, i32 0, i32 2
+-  %v125 = getelementptr i32, ptr %v114, i32 %v127
++  %v118 = getelementptr [131 x i32], ptr %v85, i32 0, i32 2
++  %v122 = getelementptr i32, ptr %v114, i32 %v121
+   br i1 %v70, label %while.body.2, label %while.end.3
+ while.body.2:
+   %merge4 = phi i32 [ %merge2, %while.body.0 ], [ %v91, %while.body.2 ]
++  %merge8 = phi i32 [ %v67, %while.body.0 ], [ %v95, %while.body.2 ]
+   %v115 = phi ptr [ %v114, %while.body.0 ], [ %v116, %while.body.2 ]
+   %v119 = phi ptr [ %v118, %while.body.0 ], [ %v120, %while.body.2 ]
+-  %v123 = phi ptr [ %v122, %while.body.0 ], [ %v124, %while.body.2 ]
+   %v76 = load i32, ptr %v115
+   %v77 = add i32 %merge4, %v76
+-  %v83 = load i32, ptr %v119
+-  %v89 = load i32, ptr %v123
++  %v81 = add i32 %merge8, 2
++  %v82 = getelementptr [131 x i32], ptr %v49, i32 0, i32 %v81
++  %v83 = load i32, ptr %v82
++  %v89 = load i32, ptr %v119
+   %v90 = mul i32 %v83, %v89
+   %v91 = add i32 %v77, %v90
++  %v95 = sub i32 %merge8, 1
+   %v116 = getelementptr i32, ptr %v115, i32 1
+-  %v120 = getelementptr i32, ptr %v119, i32 -1
+-  %v124 = getelementptr i32, ptr %v123, i32 1
+-  %v126 = icmp ne ptr %v116, %v125
+-  br i1 %v126, label %while.body.2, label %while.end.3
++  %v120 = getelementptr i32, ptr %v119, i32 1
++  %v123 = icmp ne ptr %v116, %v122
++  br i1 %v123, label %while.body.2, label %while.end.3
+ while.end.3:
+   %merge19 = phi i32 [ %merge2, %while.body.0 ], [ %v91, %while.body.2 ]
+   %v100 = add i32 %merge0, 1

@@ -1,0 +1,4 @@
+name,category,n,vsV5,vsV1,worst_vsV5,worst_id,worst_program
+V5,B04,2,1.0,,1.0,145,tensor_triangular
+M3L,B04,2,1.0045283265430858,,0.974294947121034,145,tensor_triangular
+M5,B04,2,1.0045283265430858,,0.974294947121034,145,tensor_triangular

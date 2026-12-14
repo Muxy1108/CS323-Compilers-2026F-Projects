@@ -1,0 +1,4 @@
+
+int main0(){int n=read(); int x=read(); int s=0; int i=0;
+while(i<n){x=x+1; s=s+(x^32)+(x^17); i=i+1;}
+write(s); return 0;}

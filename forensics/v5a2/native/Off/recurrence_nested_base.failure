@@ -1,0 +1,4 @@
+Instruction does not dominate all uses!
+  %v9 = getelementptr [6 x [6 x i32]], ptr @spl.global.grid, i32 0, i32 %v8
+  %v23 = getelementptr [6 x i32], ptr %v9, i32 0, i32 0
+opt-19: /home/muxy/code/CS323-Compilers-2026F-Projects/forensics/v5a2/native/Off/recurrence_nested_base.spl.ll: error: input module is broken!

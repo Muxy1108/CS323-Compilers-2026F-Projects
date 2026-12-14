@@ -1,0 +1,248 @@
+#sample.spl
+p6.v5 D8 applied=0 legality=1 cost=0
+p6.v5 D8 applied=0 legality=1 cost=0
+#loop_fusion_perf.spl
+p6.v5 D8 applied=0 legality=0 cost=2
+p6.v5 D8 applied=0 legality=0 cost=2
+#loop_blocking.spl
+p6.v5 D8 applied=0 legality=1 cost=0
+p6.v5 D8 applied=0 legality=1 cost=0
+#loop_fusion.spl
+p6.v5 D8 applied=0 legality=0 cost=2
+p6.v5 D8 applied=0 legality=1 cost=1
+#loop_alias_perf.spl
+p6.v5 D8 applied=0 legality=0 cost=1
+p6.v5 D8 applied=0 legality=0 cost=1
+#specialization_loop.spl
+p6.v5 D8 applied=0 legality=0 cost=1
+p6.v5 D8 applied=0 legality=0 cost=1
+#multiblock_inline.spl
+p6.v5 D8 applied=0 legality=0 cost=1
+p6.v5 D8 applied=0 legality=0 cost=1
+#loop_address.spl
+p6.v5 D8 applied=0 legality=1 cost=0
+p6.v5 D8 applied=0 legality=1 cost=0
+p6.v5 D8 applied=0 legality=2 cost=1
+p6.v5 D8 applied=0 legality=1 cost=0
+p6.v5 D8 applied=0 legality=0 cost=1
+p6.v5 D8 applied=0 legality=1 cost=2
+#nested_loop.spl
+p6.v5 D8 applied=0 legality=2 cost=0
+p6.v5 D8 applied=0 legality=2 cost=0
+#dot_product.spl
+p6.v5 D8 applied=0 legality=2 cost=0
+p6.v5 D8 applied=0 legality=2 cost=0
+#loop_vector.spl
+p6.v5 D8 applied=0 legality=1 cost=1
+p6.v5 D8 applied=0 legality=1 cost=1
+#array_transform_vector.spl
+p6.v5 D8 applied=0 legality=1 cost=1
+p6.v5 D8 applied=0 legality=1 cost=1
+#fixed_unroll.spl
+p6.v5 D8 applied=0 legality=1 cost=0
+p6.v5 D8 applied=0 legality=1 cost=0
+#matrix_multiply_blocked.spl
+p6.v5 D8 applied=0 legality=2 cost=1
+p6.v5 D8 applied=0 legality=3 cost=0
+#mixed.spl
+p6.v5 D8 applied=0 legality=2 cost=2
+p6.v5 D8 applied=0 legality=3 cost=1
+#matrix_update_blocked.spl
+p6.v5 D8 applied=0 legality=2 cost=1
+p6.v5 D8 applied=0 legality=3 cost=0
+#offset.spl
+p6.v5 D8 applied=0 legality=2 cost=0
+p6.v5 D8 applied=0 legality=2 cost=0
+#stride.spl
+p6.v5 D8 applied=0 legality=2 cost=0
+p6.v5 D8 applied=0 legality=2 cost=0
+#raw.spl
+p6.v5 D8 applied=0 legality=2 cost=0
+p6.v5 D8 applied=0 legality=2 cost=0
+#war.spl
+p6.v5 D8 applied=0 legality=2 cost=0
+p6.v5 D8 applied=0 legality=2 cost=0
+#waw.spl
+p6.v5 D8 applied=0 legality=2 cost=0
+p6.v5 D8 applied=0 legality=2 cost=0
+#streams.spl
+p6.v5 D8 applied=0 legality=2 cost=0
+p6.v5 D8 applied=0 legality=2 cost=0
+#cube.spl
+p6.v5 D8 applied=0 legality=2 cost=0
+p6.v5 D8 applied=0 legality=1 cost=1
+#reverse.spl
+p6.v5 D8 applied=0 legality=2 cost=0
+p6.v5 D8 applied=0 legality=2 cost=0
+#producer.spl
+p6.v5 D8 applied=0 legality=2 cost=1
+p6.v5 D8 applied=0 legality=3 cost=0
+#update.spl
+p6.v5 D8 applied=0 legality=2 cost=0
+p6.v5 D8 applied=0 legality=2 cost=0
+#sum.spl
+p6.v5 D8 applied=0 legality=2 cost=0
+p6.v5 D8 applied=0 legality=1 cost=1
+#transpose.spl
+p6.v5 D8 applied=0 legality=1 cost=1
+p6.v5 D8 applied=0 legality=2 cost=0
+#allocation.spl
+p6.v5 D8 applied=0 legality=1 cost=0
+p6.v5 D8 applied=0 legality=1 cost=0
+#same.spl
+p6.v5 D8 applied=0 legality=1 cost=0
+p6.v5 D8 applied=0 legality=0 cost=1
+p6.v5 D8 applied=0 legality=1 cost=0
+p6.v5 D8 applied=0 legality=0 cost=1
+#distinct.spl
+p6.v5 D8 applied=0 legality=1 cost=0
+p6.v5 D8 applied=0 legality=0 cost=1
+p6.v5 D8 applied=0 legality=1 cost=0
+p6.v5 D8 applied=0 legality=0 cost=1
+#overlap.spl
+p6.v5 D8 applied=0 legality=1 cost=0
+p6.v5 D8 applied=0 legality=0 cost=1
+p6.v5 D8 applied=0 legality=1 cost=0
+p6.v5 D8 applied=0 legality=0 cost=1
+#affine_bounds_example.spl
+p6.v5 D8 applied=0 legality=1 cost=0
+p6.v5 D8 applied=0 legality=1 cost=0
+p6.v5 D8 applied=0 legality=1 cost=0
+p6.v5 D8 applied=0 legality=1 cost=0
+p6.v5 D8 applied=0 legality=1 cost=0
+p6.v5 D8 applied=0 legality=1 cost=0
+#aggregate_loop_example.spl
+p6.v5 D8 applied=0 legality=1 cost=0
+p6.v5 D8 applied=0 legality=1 cost=0
+p6.v5 D8 applied=0 legality=1 cost=0
+#aggregate_return_example.spl
+#aggregate_scalar_example.spl
+#array_alias_version_example.spl
+p6.v5 D8 applied=0 legality=1 cost=0
+p6.v5 D8 applied=0 legality=1 cost=0
+p6.v5 D8 applied=0 legality=1 cost=0
+p6.v5 D8 applied=0 legality=1 cost=0
+#array_copy_vector_example.spl
+p6.v5 D8 applied=0 legality=1 cost=1
+p6.v5 D8 applied=0 legality=1 cost=1
+#array_unaligned_fallback_example.spl
+p6.v5 D8 applied=0 legality=1 cost=0
+p6.v5 D8 applied=0 legality=1 cost=0
+p6.v5 D8 applied=0 legality=1 cost=0
+p6.v5 D8 applied=0 legality=1 cost=0
+#block_memory_example.spl
+p6.v5 D8 applied=0 legality=1 cost=0
+p6.v5 D8 applied=0 legality=1 cost=0
+p6.v5 D8 applied=0 legality=1 cost=0
+#call_chain_example.spl
+#call_chain_loop_example.spl
+p6.v5 D8 applied=0 legality=0 cost=1
+p6.v5 D8 applied=0 legality=0 cost=1
+p6.v5 D8 applied=0 legality=0 cost=1
+#call_effects_example.spl
+p6.v5 D8 applied=0 legality=1 cost=0
+p6.v5 D8 applied=0 legality=1 cost=0
+#cfg_cse_example.spl
+#constant_remainder_example.spl
+#constant_specialize_example.spl
+#counted_reduction_example.spl
+p6.v5 D8 applied=0 legality=0 cost=1
+p6.v5 D8 applied=0 legality=0 cost=1
+#cross_block_load_example.spl
+#dynamic_alias_example.spl
+p6.v5 D8 applied=0 legality=1 cost=0
+p6.v5 D8 applied=0 legality=1 cost=0
+#folding_example.spl
+p6.v5 E-power applied=0 legality=0 cost=0
+#inlining_example.spl
+#inlining_loop_example.spl
+p6.v5 D8 applied=0 legality=0 cost=1
+p6.v5 D8 applied=0 legality=1 cost=0
+p6.v5 D8 applied=0 legality=1 cost=0
+#loop_alias_example.spl
+p6.v5 D8 applied=0 legality=0 cost=1
+p6.v5 D8 applied=0 legality=1 cost=0
+p6.v5 D8 applied=0 legality=1 cost=0
+p6.v5 D8 applied=0 legality=1 cost=0
+p6.v5 D8 applied=0 legality=0 cost=1
+p6.v5 D8 applied=0 legality=1 cost=0
+p6.v5 D8 applied=0 legality=1 cost=0
+p6.v5 D8 applied=0 legality=1 cost=0
+p6.v5 D8 applied=0 legality=0 cost=1
+p6.v5 D8 applied=0 legality=1 cost=0
+p6.v5 D8 applied=0 legality=1 cost=0
+p6.v5 D8 applied=0 legality=1 cost=0
+#loop_diagonal_example.spl
+p6.v5 D8 applied=0 legality=1 cost=0
+p6.v5 D8 applied=0 legality=1 cost=0
+#loop_gep_chain_example.spl
+p6.v5 D8 applied=0 legality=2 cost=0
+p6.v5 D8 applied=0 legality=2 cost=0
+#loop_subobjects_example.spl
+p6.v5 D8 applied=0 legality=1 cost=0
+p6.v5 D8 applied=0 legality=1 cost=0
+#matrix_multiply_blocked_example.spl
+p6.v5 D8 applied=0 legality=2 cost=1
+p6.v5 D8 applied=0 legality=3 cost=0
+#matrix_update_blocked_example.spl
+p6.v5 D8 applied=0 legality=2 cost=1
+p6.v5 D8 applied=0 legality=3 cost=0
+#recursive_inline_example.spl
+#short_circuit_example.spl
+#ssa_example.spl
+#ssa_selective_example.spl
+#stage5_example.spl
+p6.v5 D8 applied=0 legality=1 cost=0
+p6.v5 D8 applied=0 legality=1 cost=0
+#tail_recursion_example.spl
+#vector_offset_example.spl
+p6.v5 D8 applied=0 legality=2 cost=1
+p6.v5 D8 applied=0 legality=2 cost=1
+#counted.spl
+p6.v5 D8 applied=0 legality=0 cost=1
+p6.v5 D8 applied=0 legality=0 cost=1
+#join.spl
+#power.spl
+p6.v5 E-power applied=1 legality=0 cost=0
+p6.v5 E-power applied=1 legality=0 cost=0
+p6.v5 D8 applied=0 legality=1 cost=0
+p6.v5 D8 applied=0 legality=1 cost=0
+#recursive_effect.spl
+p6.v5 D8 applied=0 legality=1 cost=0
+p6.v5 D8 applied=0 legality=1 cost=0
+#dynamic_scalar.spl
+#symbolic_calls.spl
+p6.v5 D8 applied=0 legality=1 cost=0
+p6.v5 D8 applied=0 legality=1 cost=0
+p6.v5 D8 applied=0 legality=1 cost=0
+#tensor_triangular.spl
+p6.v5 D8 applied=0 legality=1 cost=0
+p6.v5 D8 applied=0 legality=1 cost=0
+#stencil_rect.spl
+#records_stride_call.spl
+#scope_edge.spl
+#offset_wrap.spl
+p6.v5 D8 applied=0 legality=1 cost=0
+p6.v5 D8 applied=0 legality=1 cost=0
+#signed_arithmetic.spl
+p6.v5 D8 applied=0 legality=0 cost=1
+p6.v5 D8 applied=0 legality=1 cost=0
+#ipo_tail_parameter_swap.spl
+#memory_dse_call_read.spl
+p6.v5 D8 applied=0 legality=0 cost=1
+p6.v5 D8 applied=0 legality=0 cost=1
+#memory_partial_overlap.spl
+#licm_zero_trip.spl
+p6.v5 D8 applied=0 legality=0 cost=1
+p6.v5 D8 applied=0 legality=0 cost=1
+#recurrence_index_wrap.spl
+p6.v5 D8 applied=0 legality=1 cost=0
+p6.v5 D8 applied=0 legality=1 cost=0
+#recurrence_nested_base.spl
+p6.v5 D8 applied=0 legality=1 cost=0
+p6.v5 D8 applied=0 legality=1 cost=0
+#scoped_entry_alloca.spl
+#sroa_nested_dynamic.spl
+#termination_compare_value.spl
+p6.v5 D8 applied=0 legality=1 cost=0
+p6.v5 D8 applied=0 legality=1 cost=0

@@ -1,0 +1,8 @@
+combined05 001 sample 1
+combined05 131 power 2
+combined05 132 power 2
+combined05 164 signed_arithmetic 1
+combined05 165 signed_arithmetic 1
+B05 A2 vs A2 5 1.0
+B05 E vs A2 5 2.3351959360828443
+B05 IPO vs A2 5 2.3351959360828443

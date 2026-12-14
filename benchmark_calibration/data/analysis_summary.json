@@ -1,0 +1,149 @@
+{
+  "versions": [
+    "v0",
+    "v1",
+    "v2",
+    "v3",
+    "v4",
+    "v5",
+    "v6.0",
+    "v6.1"
+  ],
+  "groups": {
+    "B01_equal_input": {
+      "branch": "B01",
+      "layer": "standard",
+      "n_inputs": 5,
+      "description": "Equal weight per timed input in the frozen standard suite."
+    },
+    "B02_equal_input": {
+      "branch": "B02",
+      "layer": "standard",
+      "n_inputs": 13,
+      "description": "Equal weight per timed input in the frozen standard suite."
+    },
+    "B03_equal_input": {
+      "branch": "B03",
+      "layer": "standard",
+      "n_inputs": 17,
+      "description": "Equal weight per timed input in the frozen standard suite."
+    },
+    "B05_equal_input": {
+      "branch": "B05",
+      "layer": "standard",
+      "n_inputs": 5,
+      "description": "Equal weight per timed input in the frozen standard suite."
+    },
+    "B04_legacy_equal_input": {
+      "branch": "B04",
+      "layer": "standard_legacy",
+      "n_inputs": 34,
+      "description": "Equal weight per timed input in the legacy 34-input B04 proxy."
+    },
+    "B04_frozen_8_4_3": {
+      "branch": "B04",
+      "layer": "standard_frozen",
+      "n_inputs": 27,
+      "description": "Frozen 27-input B04 anchor with 8:4:3 family weights."
+    },
+    "representative_B01": {
+      "branch": "B01",
+      "layer": "representative",
+      "n_inputs": 5,
+      "description": "Equal program weight over structurally selected combined-behavior programs: call_chain_loop_example, multiblock_inline, recursive_effect, specialization_loop"
+    },
+    "micro_B01": {
+      "branch": "B01",
+      "layer": "micro",
+      "n_inputs": 9,
+      "description": "Equal program weight across isolated mechanism microbenchmarks."
+    },
+    "representative_B02": {
+      "branch": "B02",
+      "layer": "representative",
+      "n_inputs": 10,
+      "description": "Equal program weight over structurally selected combined-behavior programs: counted, dynamic_scalar, loop_address, loop_fusion_perf, reverse, stride"
+    },
+    "micro_B02": {
+      "branch": "B02",
+      "layer": "micro",
+      "n_inputs": 3,
+      "description": "Equal program weight across isolated mechanism microbenchmarks."
+    },
+    "representative_B03": {
+      "branch": "B03",
+      "layer": "representative",
+      "n_inputs": 9,
+      "description": "Equal program weight over structurally selected combined-behavior programs: allocation, join, overlap, same, streams"
+    },
+    "micro_B03": {
+      "branch": "B03",
+      "layer": "micro",
+      "n_inputs": 12,
+      "description": "Equal program weight across isolated mechanism microbenchmarks."
+    },
+    "representative_B04": {
+      "branch": "B04",
+      "layer": "representative",
+      "n_inputs": 27,
+      "description": "Frozen 27-input B04 anchor (matrix_tiles, padded, padded_reverse), which combines all three B04 mechanisms; family weights 8:4:3."
+    },
+    "micro_B04": {
+      "branch": "B04",
+      "layer": "micro",
+      "n_inputs": 9,
+      "description": "Equal program weight across isolated mechanism microbenchmarks."
+    },
+    "representative_B05": {
+      "branch": "B05",
+      "layer": "representative",
+      "n_inputs": 5,
+      "description": "Equal program weight over structurally selected combined-behavior programs: power, sample, signed_arithmetic"
+    },
+    "micro_B05": {
+      "branch": "B05",
+      "layer": "micro",
+      "n_inputs": 6,
+      "description": "Equal program weight across isolated mechanism microbenchmarks."
+    }
+  },
+  "calibration_gamma": {
+    "original": 0.629607,
+    "representative": 0.60363,
+    "recalibrated": 0.606372
+  },
+  "micro_layer_weight": 0.05,
+  "micro_layer_weight_by_branch": {
+    "B01": 0.05,
+    "B02": 0.05,
+    "B03": 0.05,
+    "B04": 0.0,
+    "B05": 0.05
+  },
+  "cv_summary": [
+    {
+      "metric": "original",
+      "n_predictions": 12,
+      "mae_percentage_points": 12.7402,
+      "bias_percentage_points": 11.4847,
+      "max_abs_error_percentage_points": 33.3212,
+      "rmse_percentage_points": 16.9717
+    },
+    {
+      "metric": "representative",
+      "n_predictions": 12,
+      "mae_percentage_points": 13.7132,
+      "bias_percentage_points": 13.1179,
+      "max_abs_error_percentage_points": 34.5468,
+      "rmse_percentage_points": 18.1362
+    },
+    {
+      "metric": "recalibrated",
+      "n_predictions": 12,
+      "mae_percentage_points": 13.706,
+      "bias_percentage_points": 12.9739,
+      "max_abs_error_percentage_points": 34.6206,
+      "rmse_percentage_points": 18.1199
+    }
+  ]
+}

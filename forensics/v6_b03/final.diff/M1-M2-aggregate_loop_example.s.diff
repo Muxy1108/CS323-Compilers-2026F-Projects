@@ -1,0 +1,22 @@
+--- native/M1/aggregate_loop_example.s
++++ native/M2/aggregate_loop_example.s
+@@ -42,16 +42,14 @@
+ 	movl	16(%rsp), %esi                  # 4-byte Reload
+ 	movl	12(%rsp), %edx                  # 4-byte Reload
+ 	movq	spl.global.calls@GOTPCREL(%rip), %rcx
+-	movl	(%rcx), %edi
+-	incl	%edi
+-	movl	%edi, (%rcx)
++	movl	(%rcx), %r8d
++	incl	%r8d
++	movl	%r8d, (%rcx)
+ 	movl	%esi, %edi
+ 	incl	%edi
+ 	movl	%edi, %ecx
+ 	imull	%esi, %esi
+ 	addl	%edi, %eax
+-	movq	spl.global.calls@GOTPCREL(%rip), %rdi
+-	movl	(%rdi), %r8d
+ 	addl	$1, %r8d
+ 	movq	spl.global.calls@GOTPCREL(%rip), %rdi
+ 	movl	%r8d, (%rdi)

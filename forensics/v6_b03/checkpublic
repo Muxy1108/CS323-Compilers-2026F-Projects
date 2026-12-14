@@ -1,0 +1,9 @@
+set -e
+export HOME=/tmp TMPDIR=/tmp
+framework=$(dirname "$PWD")
+if [ ! -f "$framework/SplLexer.g4" ]; then framework=$(dirname "$framework"); fi
+for v in V5 M1 M2 M3L M3 M4 M5;do
+cp -r "$framework"/{testcases,examples,scripts} build/$v/
+make -C build/$v test ANTLR_JAR=/tmp/antlr.jar >build/$v/public.log 2>&1
+grep 'public sample' build/$v/public.log
+done

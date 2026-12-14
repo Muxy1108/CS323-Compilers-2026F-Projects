@@ -1,0 +1,14 @@
+--- native/M4/allocation.s
++++ native/M5/allocation.s
+@@ -30,11 +30,6 @@
+ 	movq	%rsp, %rax
+ 	addq	$-4096, %rax                    # imm = 0xF000
+ 	movq	%rax, %rsp
+-	movq	%rsp, %rdi
+-	addq	$-16, %rdi
+-	movq	%rdi, %rsp
+-	movl	%ecx, (%rdi)
+-	movl	%r8d, 4(%rdi)
+ 	movl	%ecx, %edi
+ 	sarl	$31, %edi
+ 	andl	$1023, %edi                     # imm = 0x3FF

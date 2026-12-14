@@ -1,0 +1,15 @@
+int step(int n, int x, int y) {
+    if (n == 0) {
+        return x * 100 + y;
+    }
+    if (n % 2) {
+        return step(n - 1, y, x + 1);
+    }
+    return step(n - 1, x, y + 2);
+}
+
+int main0() {
+    int n = read();
+    write(step(n, 3, 5));
+    return 0;
+}

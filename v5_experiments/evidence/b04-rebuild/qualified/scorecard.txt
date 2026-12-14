@@ -1,0 +1,19 @@
+subset qualified None None None
+excluded output/verification {}
+profile cases speedup_vs_R4 relative_historical_error
+R0                      18 0.6783 -3.55%
+R1                      18 1.1385 -1.44%
+R2                      18 1.0663 +6.67%
+R3                      18 1.0498 +4.93%
+R4                      18 1.0000 +0.00%
+package-conservative    18 0.9848 -
+package-diagnostic      18 0.9842 -
+package-performance     18 0.9845 -
+historical threshold: FAIL
+omitted program, R0 R1 R2 R3
+padded 6 0.6960 1.1554 1.0826 1.0679
+padded 7 0.6687 1.1496 1.0763 1.0580
+padded 8 0.6704 1.1110 1.0403 1.0238
+padded_reverse 6 0.6798 1.1408 1.0634 1.0391
+padded_reverse 7 0.6728 1.1285 1.0704 1.0456
+padded_reverse 8 0.6823 1.1464 1.0650 1.0647

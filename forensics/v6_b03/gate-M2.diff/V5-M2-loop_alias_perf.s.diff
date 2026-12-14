@@ -1,0 +1,28 @@
+--- native/V5/loop_alias_perf.s
++++ native/M2/loop_alias_perf.s
+@@ -10,12 +10,9 @@
+ 	.cfi_def_cfa_offset 32
+ 	callq	read@PLT
+ 	movl	%eax, %ecx
+-	movl	%ecx, 8(%rsp)                   # 4-byte Spill
++	movl	%ecx, 12(%rsp)                  # 4-byte Spill
+ 	movq	spl.global.data@GOTPCREL(%rip), %rax
+ 	movl	$5, 76(%rax)
+-	movq	spl.global.data@GOTPCREL(%rip), %rax
+-	movl	76(%rax), %eax
+-	movl	%eax, 12(%rsp)                  # 4-byte Spill
+ 	xorl	%eax, %eax
+ 	cmpl	%ecx, %eax
+ 	movl	%eax, %ecx
+@@ -26,9 +23,8 @@
+                                         # =>This Inner Loop Header: Depth=1
+ 	movl	20(%rsp), %eax                  # 4-byte Reload
+ 	movl	16(%rsp), %ecx                  # 4-byte Reload
+-	movl	8(%rsp), %edx                   # 4-byte Reload
+-	movl	12(%rsp), %esi                  # 4-byte Reload
+-	addl	%esi, %eax
++	movl	12(%rsp), %edx                  # 4-byte Reload
++	addl	$5, %eax
+ 	addl	$1, %ecx
+ 	cmpl	%edx, %ecx
+ 	movl	%ecx, 16(%rsp)                  # 4-byte Spill

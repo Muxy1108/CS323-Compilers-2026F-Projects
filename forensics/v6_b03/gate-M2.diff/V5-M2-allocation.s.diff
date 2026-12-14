@@ -1,0 +1,54 @@
+--- native/V5/allocation.s
++++ native/M2/allocation.s
+@@ -23,32 +23,30 @@
+ 	jge	.LBB0_2
+ .LBB0_1:                                # %while.body.0
+                                         # =>This Inner Loop Header: Depth=1
+-	movl	-4(%rbp), %edi                  # 4-byte Reload
++	movl	-4(%rbp), %r9d                  # 4-byte Reload
+ 	movl	-8(%rbp), %ecx                  # 4-byte Reload
+ 	movl	-12(%rbp), %edx                 # 4-byte Reload
+ 	movq	%rsp, %rsi
++	movq	%rsp, %rdi
++	addq	$-4096, %rdi                    # imm = 0xF000
++	movq	%rdi, %rsp
+ 	movq	%rsp, %rax
+-	addq	$-4096, %rax                    # imm = 0xF000
++	addq	$-16, %rax
+ 	movq	%rax, %rsp
+-	movq	%rsp, %r8
+-	addq	$-16, %r8
+-	movq	%r8, %rsp
+-	movl	%ecx, (%r8)
+-	movl	%edi, 4(%r8)
+-	movl	%ecx, %edi
+-	sarl	$31, %edi
+-	andl	$1023, %edi                     # imm = 0x3FF
+-	movl	%ecx, %r9d
+-	addl	%edi, %r9d
+-	andl	$-1024, %r9d                    # imm = 0xFC00
+-	movl	%ecx, %edi
+-	subl	%r9d, %edi
+-	movl	(%r8), %r9d
+-	addl	4(%r8), %r9d
+-	movslq	%edi, %r8
+-	movl	%r9d, (%rax,%r8,4)
+-	movslq	%edi, %rdi
+-	movl	(%rax,%rdi,4), %eax
++	movl	%ecx, (%rax)
++	movl	%r9d, 4(%rax)
++	movl	%ecx, %r8d
++	sarl	$31, %r8d
++	andl	$1023, %r8d                     # imm = 0x3FF
++	movl	%ecx, %eax
++	addl	%r8d, %eax
++	andl	$-1024, %eax                    # imm = 0xFC00
++	movl	%ecx, %r8d
++	subl	%eax, %r8d
++	movl	%ecx, %eax
++	addl	%r9d, %eax
++	movslq	%r8d, %r8
++	movl	%eax, (%rdi,%r8,4)
+ 	addl	$1, %ecx
+ 	movq	%rsi, %rsp
+ 	cmpl	%edx, %ecx

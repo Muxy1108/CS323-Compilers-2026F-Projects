@@ -1,0 +1,7 @@
+a2b01 006 specialization_loop 1
+a2b01 007 multiblock_inline 1
+a2b01 123 call_chain_loop_example 1
+a2b01 134 recursive_effect 1
+a2b01 135 recursive_effect 1
+B01 A vs A 5 1.0
+B01 A2 vs A 5 1.0

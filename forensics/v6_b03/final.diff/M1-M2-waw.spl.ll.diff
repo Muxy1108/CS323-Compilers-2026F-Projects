@@ -1,0 +1,33 @@
+--- native/M1/waw.spl.ll
++++ native/M2/waw.spl.ll
+@@ -57,22 +57,16 @@
+   %merge7 = phi i32 [ %merge23, %while.body.2 ], [ %v56, %while.body.4 ]
+   %v95 = phi ptr [ %v94, %while.body.2 ], [ %v96, %while.body.4 ]
+   %v98 = phi ptr [ %v97, %while.body.2 ], [ %v99, %while.body.4 ]
+-  %v101 = phi ptr [ %v94, %while.body.2 ], [ %v102, %while.body.4 ]
+   %v104 = phi ptr [ %v94, %while.body.2 ], [ %v105, %while.body.4 ]
+-  %v107 = phi ptr [ %v97, %while.body.2 ], [ %v108, %while.body.4 ]
+   store i32 %merge5, ptr %v95
+-  %v46 = load i32, ptr %v101
+-  store i32 %v46, ptr %v98
++  store i32 %merge5, ptr %v98
+   %v51 = add i32 %merge5, %merge22
+   store i32 %v51, ptr %v104
+-  %v55 = load i32, ptr %v107
+-  %v56 = add i32 %merge7, %v55
++  %v56 = add i32 %merge7, %merge5
+   %v58 = add i32 %merge5, 1
+   %v96 = getelementptr i32, ptr %v95, i32 1
+   %v99 = getelementptr i32, ptr %v98, i32 1
+-  %v102 = getelementptr i32, ptr %v101, i32 1
+   %v105 = getelementptr i32, ptr %v104, i32 1
+-  %v108 = getelementptr i32, ptr %v107, i32 1
+   %v111 = icmp ne ptr %v96, %v110
+   br i1 %v111, label %while.body.4, label %while.end.5
+ while.end.5:
+@@ -90,5 +84,4 @@
+   %v78 = load i32, ptr %v77
+   %v79 = call i32 @write(i32 %v78)
+   ret i32 0
+-
+ }

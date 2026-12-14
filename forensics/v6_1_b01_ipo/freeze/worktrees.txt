@@ -1,0 +1,11 @@
+worktree /home/muxy/code/CS323-Compilers-2026F-Projects
+HEAD 96b7dbcf10461e92e09aea630455fe67712a858e
+branch refs/heads/project6
+
+worktree /tmp/v6-b03
+HEAD 96b7dbcf10461e92e09aea630455fe67712a858e
+detached
+
+worktree /tmp/v61-ipo
+HEAD 96b7dbcf10461e92e09aea630455fe67712a858e
+detached

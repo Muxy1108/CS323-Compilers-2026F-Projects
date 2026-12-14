@@ -1,0 +1,1 @@
+int main0(){int x=read();write(x^17);write(x^64);write(x^255);write(3^1000);write(x^(-1));return 0;}

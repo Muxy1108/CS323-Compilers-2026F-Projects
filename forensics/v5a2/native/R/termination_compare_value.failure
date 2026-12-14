@@ -1,0 +1,4 @@
+Instruction does not dominate all uses!
+  %v30 = icmp ne ptr %v28, %v29
+  %v19 = zext i1 %v30 to i32
+opt-19: /home/muxy/code/CS323-Compilers-2026F-Projects/forensics/v5a2/native/R/termination_compare_value.spl.ll: error: input module is broken!

@@ -1,0 +1,7 @@
+int inner(int x){if(x%2==0){return 1;}return 3;}
+int outer(int x){if(x%4==0){return inner(x)+2;}return inner(x);}
+int main0(){
+    int n=read();int i=0;int s=0;
+    while(i<n){s=s+outer(i);i=i+1;}
+    write(s);return 0;
+}

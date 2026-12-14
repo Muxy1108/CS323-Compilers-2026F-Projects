@@ -1,0 +1,33 @@
+--- native/V5/scope_edge.spl.ll
++++ native/M2/scope_edge.spl.ll
+@@ -43,12 +43,10 @@
+   %v34 = icmp eq i32 %v18, %v3
+   br i1 %v34, label %if.then.5, label %if.end.6
+ if.then.5:
+-  %v37 = load i32, ptr %v28
+-  %v38 = call i32 @write(i32 %v37)
++  %v38 = call i32 @write(i32 %v31)
+   ret i32 0
+ if.end.6:
+-  %v41 = load i32, ptr %v28
+-  store i32 %v41, ptr %v5
++  store i32 %v31, ptr %v5
+   call void @llvm.stackrestore.p0(ptr %v15)
+   br label %if.end.3
+ if.else.4:
+@@ -67,8 +65,7 @@
+   %v56 = load i32, ptr %v5
+   %v58 = sub i32 %v56, %v45
+   store i32 %v58, ptr %v55
+-  %v61 = load i32, ptr %v55
+-  store i32 %v61, ptr %v5
++  store i32 %v58, ptr %v5
+   call void @llvm.stackrestore.p0(ptr %v42)
+   br label %if.end.3
+ if.end.3:
+@@ -81,5 +78,4 @@
+   %v67 = load i32, ptr %v5
+   %v68 = call i32 @write(i32 %v67)
+   ret i32 0
+-
+ }

@@ -1,0 +1,13 @@
+name,category,n,vsV5,vsV1,worst_vsV5,worst_id,worst_program
+V5,B01,5,1.0,,1.0,006,specialization_loop
+V5,B02,13,1.0,,1.0,002,loop_fusion_perf
+V5,B03,19,1.0,,1.0,028,raw
+V5,B04,34,1.0,,1.0,003,loop_blocking
+V5,B05,5,1.0,,1.0,001,sample
+V5,frozen,27,1.0,1.001370328932877,1.0,f-matrix_tiles-6-4,matrix_tiles-6
+M1,B01,5,1.0,,1.0,006,specialization_loop
+M1,B02,13,1.0,,1.0,002,loop_fusion_perf
+M1,B03,19,1.0,,1.0,028,raw
+M1,B04,34,1.0,,1.0,003,loop_blocking
+M1,B05,5,1.0,,1.0,001,sample
+M1,frozen,27,1.0,1.001370328932877,1.0,f-matrix_tiles-6-4,matrix_tiles-6

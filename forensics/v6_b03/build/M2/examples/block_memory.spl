@@ -1,0 +1,28 @@
+int data[4];
+
+int mutate(int values[4], int other[4]) {
+    int before = values[0];
+    other[0] = before + 7;
+    return values[0];
+}
+
+int main0() {
+    int n = read();
+    int i = 0;
+    int sum = 0;
+    data[0] = 5;
+    while (i < n) {
+        int first = data[0];
+        data[1] = i + 2;
+        int second = data[0];
+        sum = sum + first + second + data[1] + data[1];
+        i = i + 1;
+    }
+    int before = data[0];
+    int result = mutate(data, data);
+    write(sum);
+    write(before);
+    write(result);
+    write(data[0]);
+    return 0;
+}

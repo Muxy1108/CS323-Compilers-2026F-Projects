@@ -1,0 +1,16 @@
+branch,metric,local_v6_1_vs_v5_pct,local_v6_1_vs_v6_0_pct,reported_oj_v6_1_vs_v5_pct,reported_note
+B01,original,38.697,36.9133,0.0065,v6.1 OJ result versus prior official v5 score
+B01,representative,38.1345,37.0215,0.0065,v6.1 OJ result versus prior official v5 score
+B01,recalibrated,37.7129,36.6586,0.0065,v6.1 OJ result versus prior official v5 score
+B02,original,0.0,0.0,,Not reported
+B02,representative,0.0,0.0,,Not reported
+B02,recalibrated,0.0,0.0,,Not reported
+B03,original,9.6517,0.0,0.027,v6.1 OJ result (carrying v6.0 M3L) versus prior official v5 score
+B03,representative,0.7516,0.0,0.027,v6.1 OJ result (carrying v6.0 M3L) versus prior official v5 score
+B03,recalibrated,1.0327,0.0,0.027,v6.1 OJ result (carrying v6.0 M3L) versus prior official v5 score
+B04,original,0.0,0.0,,Reported as largely consistent with local results
+B04,representative,0.0,0.0,,Reported as largely consistent with local results
+B04,recalibrated,0.0,0.0,,Reported as largely consistent with local results
+B05,original,0.0,0.0,-1.11,v6.1 OJ result versus prior official v5 score
+B05,representative,0.0,0.0,-1.11,v6.1 OJ result versus prior official v5 score
+B05,recalibrated,0.0,0.0,-1.11,v6.1 OJ result versus prior official v5 score

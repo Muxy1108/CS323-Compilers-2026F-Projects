@@ -1,0 +1,21 @@
+int g;
+
+int consume(int n) {
+    int i = 0;
+    int s = 0;
+    while (i < n) {
+        s = s + g;
+        i = i + 1;
+    }
+    return s;
+}
+
+int main0() {
+    int n = read();
+    g = 7;
+    int a = consume(n);
+    int b = g;
+    write(a);
+    write(b);
+    return 0;
+}

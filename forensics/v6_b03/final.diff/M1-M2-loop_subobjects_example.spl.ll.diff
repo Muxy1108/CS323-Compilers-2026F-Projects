@@ -1,0 +1,21 @@
+--- native/M1/loop_subobjects_example.spl.ll
++++ native/M2/loop_subobjects_example.spl.ll
+@@ -33,10 +33,8 @@
+   %v20 = add i32 %merge0, %v19
+   %v22 = load i32, ptr %v5
+   %v23 = add i32 %v20, %v22
+-  %v25 = load i32, ptr %v9
+-  %v26 = add i32 %v23, %v25
+-  %v28 = load i32, ptr %v13
+-  %v29 = add i32 %v26, %v28
++  %v26 = add i32 %v23, %v12
++  %v29 = add i32 %v26, %v16
+   %v31 = add i32 %merge1, 1
+   %v34 = icmp slt i32 %v31, %v1
+   br i1 %v34, label %while.body.0, label %while.end.1
+@@ -44,5 +42,4 @@
+   %merge3 = phi i32 [ 0, %entry ], [ %v29, %while.body.0 ]
+   %v36 = call i32 @write(i32 %merge3)
+   ret i32 0
+-
+ }

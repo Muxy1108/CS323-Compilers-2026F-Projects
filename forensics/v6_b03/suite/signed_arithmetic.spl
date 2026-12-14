@@ -1,0 +1,5 @@
+
+int main0(){int n=read();int x=read();int d=read();int s=0;int i=0;
+while(i<n){int u=x+(i*37);int w=(u*9+11)-(u*7-5);
+s=s+(u/7)+(u%11)+(u/d)+(u%d)+(w*5+u)-(u*2);i=i+1;}
+write(s);return 0;}

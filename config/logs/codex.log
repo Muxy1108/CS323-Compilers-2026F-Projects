@@ -1,0 +1,51 @@
+2026-12-14 10:19:08 | INFO     | Starting Codex v2.8.5
+2026-12-14 10:19:08 | INFO     | Ensuring database is correct and up to date...
+2026-12-14 10:19:16 | INFO     | Skipping non-comic Comic-row cleanup: no comic-suffix paths in the database to use as a stat sentinel.
+2026-12-14 10:19:16 | INFO     | Skipping phantom Comic-as-folder cleanup: no comic-suffix paths in the database to use as a stat sentinel.
+2026-12-14 10:19:20 | SUCCESS  | Database ready.
+2026-12-14 10:19:32 | SUCCESS  | Created admin user.
+2026-12-14 10:19:32 | INFO     | Created AdminFlag: Auto Update = True
+2026-12-14 10:19:32 | INFO     | Created AdminFlag: Banner Text = True
+2026-12-14 10:19:32 | INFO     | Created AdminFlag: Folder View = True
+2026-12-14 10:19:32 | INFO     | Created AdminFlag: Import Metadata = True
+2026-12-14 10:19:32 | INFO     | Created AdminFlag: Koreader Sync = False
+2026-12-14 10:19:32 | INFO     | Created AdminFlag: Lazy Import Metadata = True
+2026-12-14 10:19:32 | INFO     | Created AdminFlag: Non Users = True
+2026-12-14 10:19:32 | INFO     | Created AdminFlag: Opds = True
+2026-12-14 10:19:32 | INFO     | Created AdminFlag: Registration = True
+2026-12-14 10:19:32 | INFO     | Created AdminFlag: Register Verification = False
+2026-12-14 10:19:32 | INFO     | Created AdminFlag: Stats Api = True
+2026-12-14 10:19:32 | INFO     | Created AdminFlag: Send Telemetry = True
+2026-12-14 10:19:32 | INFO     | Codex is being served without a url path prefix.
+2026-12-14 10:19:23 | WARNING  | doctor: CBR MISCONFIGURED: bsdtar can't extract RAR: 'unrar' not on path Fix: apt install unrar (Debian: enable non-free)
+2026-12-14 10:19:23 | WARNING  | The doctor found 1 problem. See the Admin Doctor tab.
+2026-12-14 10:19:23 | SUCCESS  | Running Codex v2.8.5
+2026-12-14 10:19:23 | SUCCESS  | BroadcastListener started.
+2026-12-14 10:19:23 | INFO     | LibrarianDaemon started all threads.
+2026-12-14 10:19:23 | SUCCESS  | LibrarianDaemon ready for tasks.
+2026-12-14 10:19:23 | INFO     | Looking for search entries to update since the fracturing of the multiverse...
+2026-12-14 10:19:23 | INFO     | Looking for missing search entries to create...
+2026-12-14 10:19:23 | SUCCESS  | Search index found to be already synced in a moment.
+2026-12-14 10:19:32 | INFO     | Asking granian to shut down gracefully. Could take 10 seconds...
+2026-12-14 10:19:32 | INFO     | LibrarianDaemon joined all threads.
+2026-12-14 10:19:32 | SUCCESS  | LibrarianDaemon finished.
+2026-12-14 10:19:32 | INFO     | BroadcastListener shutdown
+2026-12-14 10:19:32 | SUCCESS  | Goodbye.
+2026-12-14 10:19:47 | INFO     | Starting Codex v2.8.5
+2026-12-14 10:19:47 | INFO     | Ensuring database is correct and up to date...
+2026-12-14 10:19:48 | SUCCESS  | Database ready.
+2026-12-14 10:19:36 | INFO     | Codex is being served without a url path prefix.
+2026-12-14 10:19:36 | WARNING  | doctor: CBR MISCONFIGURED: bsdtar can't extract RAR: 'unrar' not on path Fix: apt install unrar (Debian: enable non-free)
+2026-12-14 10:19:36 | WARNING  | The doctor found 1 problem. See the Admin Doctor tab.
+2026-12-14 10:19:36 | SUCCESS  | Running Codex v2.8.5
+2026-12-14 10:19:36 | SUCCESS  | BroadcastListener started.
+2026-12-14 10:19:36 | INFO     | LibrarianDaemon started all threads.
+2026-12-14 10:19:36 | SUCCESS  | LibrarianDaemon ready for tasks.
+2026-12-14 10:19:36 | INFO     | Looking for search entries to update since the fracturing of the multiverse...
+2026-12-14 10:19:36 | INFO     | Looking for missing search entries to create...
+2026-12-14 10:19:36 | SUCCESS  | Search index found to be already synced in a moment.
+2026-12-14 10:21:33 | INFO     | Asking granian to shut down gracefully. Could take 10 seconds...
+2026-12-14 10:21:33 | INFO     | BroadcastListener shutdown
+2026-12-14 10:21:33 | INFO     | LibrarianDaemon joined all threads.
+2026-12-14 10:21:33 | SUCCESS  | LibrarianDaemon finished.
+2026-12-14 10:21:33 | SUCCESS  | Goodbye.

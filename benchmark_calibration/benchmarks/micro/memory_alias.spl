@@ -1,0 +1,18 @@
+int a[64];
+int b[64];
+
+int main0() {
+    int n = read();
+    int i = 0;
+    int sum = 0;
+    while (i < n) {
+        a[i % 64] = i * 3;
+        b[(i + 7) % 64] = i * 2 + 1;
+        sum = sum + a[i % 64] + b[(i + 3) % 64];
+        i = i + 1;
+    }
+    write(sum);
+    write(a[(n - 1) % 64]);
+    write(b[(n + 6) % 64]);
+    return 0;
+}

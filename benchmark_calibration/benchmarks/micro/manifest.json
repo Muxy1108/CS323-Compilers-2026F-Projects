@@ -1,0 +1,145 @@
+[
+  {
+    "program": "ipo_specialization",
+    "branch": "B01",
+    "mechanism": "constant-argument-specialization",
+    "inputs": [
+      {"stdin": "1000000"},
+      {"stdin": "4000000"},
+      {"stdin": "9000000"}
+    ],
+    "reference_c": "int adjust(int x,int mode){if(mode==0)return x+3;if(mode==1)return x*3+1;if(mode==2)return x-7;if(mode==3)return x*5-2;return x;}\nint main0(void){int n=read();int i=0;int s=0;while(i<n){s=s+adjust(i,2);i=i+1;}write(s);return 0;}"
+  },
+  {
+    "program": "ipo_multiblock",
+    "branch": "B01",
+    "mechanism": "multi-block-leaf-inlining",
+    "inputs": [
+      {"stdin": "300000"},
+      {"stdin": "1000000"},
+      {"stdin": "2500000"}
+    ],
+    "reference_c": "int classify(int x){if(x%3==0)return x-5;else{if(x%2==0)return x+11;else return x*2+1;}}\nint main0(void){int n=read();int i=0;int s=0;while(i<n){s=s+classify(i)+classify(i+1);i=i+1;}write(s);return 0;}"
+  },
+  {
+    "program": "ipo_callchain",
+    "branch": "B01",
+    "mechanism": "bounded-call-chain-inlining",
+    "inputs": [
+      {"stdin": "200000"},
+      {"stdin": "800000"},
+      {"stdin": "2000000"}
+    ],
+    "reference_c": "int leaf(int x){return x*3+1;}\nint middle(int x){return leaf(x)+leaf(x+2);}\nint outer(int x){return middle(x)-x;}\nint main0(void){int n=read();int i=0;int s=0;while(i<n){s=s+outer(i);i=i+1;}write(s);return 0;}"
+  },
+  {
+    "program": "memory_forward",
+    "branch": "B03",
+    "mechanism": "same-iteration-store-forwarding",
+    "inputs": [
+      {"stdin": "1000000"},
+      {"stdin": "4000000"},
+      {"stdin": "8000000"}
+    ],
+    "reference_c": "int a[64];\nint main0(void){int n=read();int i=0;int s=0;while(i<n){int k=i%64;a[k]=i*3+1;s=s+a[k]+a[k];i=i+1;}write(s);write(a[(n-1)%64]);return 0;}"
+  },
+  {
+    "program": "memory_join",
+    "branch": "B03",
+    "mechanism": "cross-block-load-forwarding",
+    "inputs": [
+      {"stdin": "1000000"},
+      {"stdin": "4000000"},
+      {"stdin": "8000000"}
+    ],
+    "reference_c": "int a[16];\nint main0(void){int n=read();int i=0;int s=0;while(i<n){if(i%2==0){a[0]=i*3;}else{a[0]=i*5+1;}s=s+a[0];i=i+1;}write(s);write(a[0]);return 0;}"
+  },
+  {
+    "program": "memory_dse",
+    "branch": "B03",
+    "mechanism": "local-dead-store-elimination",
+    "inputs": [
+      {"stdin": "1000000"},
+      {"stdin": "4000000"},
+      {"stdin": "8000000"}
+    ],
+    "reference_c": "int a[8];\nint main0(void){int n=read();int i=0;int s=0;while(i<n){a[0]=i;a[0]=i*3+1;s=s+a[0];i=i+1;}write(s);write(a[0]);return 0;}"
+  },
+  {
+    "program": "memory_alias",
+    "branch": "B03",
+    "mechanism": "dynamic-alias-conservatism",
+    "inputs": [
+      {"stdin": "500000"},
+      {"stdin": "2000000"},
+      {"stdin": "5000000"}
+    ],
+    "reference_c": "int a[64];int b[64];\nint main0(void){int n=read();int i=0;int s=0;while(i<n){a[i%64]=i*3;b[(i+7)%64]=i*2+1;s=s+a[i%64]+b[(i+3)%64];i=i+1;}write(s);write(a[(n-1)%64]);write(b[(n+6)%64]);return 0;}"
+  },
+  {
+    "program": "loop_affine",
+    "branch": "B04",
+    "mechanism": "affine-pointer-induction",
+    "inputs": [
+      {"stdin": "4000 500"},
+      {"stdin": "4000 1500"},
+      {"stdin": "4000 4000"}
+    ],
+    "reference_c": "int a[4096];\nint main0(void){int n=read();int rounds=read();int i=0;while(i<4096){a[i]=i*7+3;i=i+1;}int s=0;int r=0;while(r<rounds){i=0;while(i<n){s=s+a[i];i=i+1;}r=r+1;}write(s);write(a[n-1]);return 0;}"
+  },
+  {
+    "program": "loop_offset",
+    "branch": "B04",
+    "mechanism": "two-offset-loop-versioning",
+    "inputs": [
+      {"stdin": "4000 500"},
+      {"stdin": "4000 1500"},
+      {"stdin": "4000 4000"}
+    ],
+    "reference_c": "int a[4100];\nint main0(void){int n=read();int rounds=read();int i=0;while(i<4096){a[i]=i*5-11;i=i+1;}int s=0;int r=0;while(r<rounds){i=1;while(i<n){s=s+a[i+2]+a[i-1];i=i+1;}r=r+1;}write(s);write(a[n]);return 0;}"
+  },
+  {
+    "program": "loop_matrix",
+    "branch": "B04",
+    "mechanism": "small-matrix-kernel",
+    "inputs": [
+      {"stdin": "8 5000"},
+      {"stdin": "12 1500"},
+      {"stdin": "16 800"}
+    ],
+    "reference_c": "int left[20][20];int right[20][20];int result[20][20];\nint main0(void){int n=read();int reps=read();int i=0;while(i<n){int j=0;while(j<n){left[i][j]=i*3+j*2+1;right[i][j]=i+j*5+7;j=j+1;}i=i+1;}int r=0;while(r<reps){i=0;while(i<n){int j=0;while(j<n){int k=0;int sum=0;while(k<n){sum=sum+left[i][k]*right[k][j];k=k+1;}result[i][j]=sum;j=j+1;}i=i+1;}r=r+1;}write(result[0][0]);write(result[n-1][n-1]);return 0;}"
+  },
+  {
+    "program": "scalar_power",
+    "branch": "B05",
+    "mechanism": "constant-exponent-expansion",
+    "inputs": [
+      {"stdin": "250000 7"},
+      {"stdin": "750000 7"},
+      {"stdin": "1500000 7"}
+    ],
+    "reference_c": "int main0(void){int n=read();int x=read();int i=0;int s=0;while(i<n){x=x+1;s=s+__spl_pow(x,32)+__spl_pow(x,17);i=i+1;}write(s);write(x);return 0;}"
+  },
+  {
+    "program": "scalar_counted",
+    "branch": "B02",
+    "mechanism": "counted-reduction-folding",
+    "inputs": [
+      {"stdin": "3000000 11"},
+      {"stdin": "8000000 11"},
+      {"stdin": "15000000 11"}
+    ],
+    "reference_c": "int main0(void){int n=read();int d=read();int i=0;int s=0;while(i<n){s=s+d;i=i+1;}write(s);write(i);return 0;}"
+  },
+  {
+    "program": "scalar_arithmetic",
+    "branch": "B05",
+    "mechanism": "division-modulo-arithmetic",
+    "inputs": [
+      {"stdin": "300000 -12345 13"},
+      {"stdin": "1000000 -12345 13"},
+      {"stdin": "2500000 -12345 13"}
+    ],
+    "reference_c": "int main0(void){int n=read();int x=read();int d=read();int i=0;int s=0;while(i<n){int u=x+i*37;int w=(u*9+11)-(u*7-5);s=s+(u/7)+(u%11)+(u/d)+(u%d)+(w*5+u)-(u*2);i=i+1;}write(s);return 0;}"
+  }
+]

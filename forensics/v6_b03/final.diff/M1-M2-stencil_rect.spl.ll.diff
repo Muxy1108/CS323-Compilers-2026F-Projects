@@ -1,0 +1,18 @@
+--- native/M1/stencil_rect.spl.ll
++++ native/M2/stencil_rect.spl.ll
+@@ -59,8 +59,7 @@
+   %v52 = getelementptr [134 x i32], ptr %v50, i32 0, i32 %v20
+   store i32 %v48, ptr %v52
+   %v57 = getelementptr [134 x i32], ptr %v55, i32 0, i32 %v23
+-  %v62 = load i32, ptr %v52
+-  %v63 = mul i32 %v62, 3
++  %v63 = mul i32 %v48, 3
+   store i32 %v63, ptr %v57
+   %v66 = add i32 %v20, %v23
+   %v67 = sext i32 %v66 to i64
+@@ -123,5 +122,4 @@
+   %v124 = load i32, ptr %v123
+   %v125 = call i32 @write(i32 %v124)
+   ret i32 0
+-
+ }

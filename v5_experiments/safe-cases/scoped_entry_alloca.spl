@@ -1,0 +1,18 @@
+int main0() {
+    int index = read();
+    {
+        int data[4096];
+        data[index] = 17;
+        if (index == 0) {
+            write(data[0]);
+            return 0;
+        }
+        write(data[index]);
+    }
+    {
+        int data[4096];
+        data[index] = 23;
+        write(data[index]);
+    }
+    return 0;
+}

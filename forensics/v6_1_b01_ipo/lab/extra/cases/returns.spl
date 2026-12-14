@@ -1,0 +1,10 @@
+int choose(int a, int b) {
+    if (a < b) { return a*2+b; }
+    return a-b*2;
+}
+int main0() {
+    int x=read(); int y=read();
+    write(choose(x,y)); write(choose(y,x));
+    write(choose(choose(x,y),choose(y,x)));
+    return 0;
+}

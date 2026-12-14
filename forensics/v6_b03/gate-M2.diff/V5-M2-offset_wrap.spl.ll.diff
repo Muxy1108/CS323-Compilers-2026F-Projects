@@ -1,0 +1,18 @@
+--- native/V5/offset_wrap.spl.ll
++++ native/M2/offset_wrap.spl.ll
+@@ -21,8 +21,7 @@
+   %v16 = getelementptr [128 x i32], ptr @spl.global.a, i32 0, i32 %v14
+   %v18 = mul i32 %merge2, 3
+   store i32 %v18, ptr %v16
+-  %v22 = load i32, ptr %v16
+-  %v23 = add i32 %merge3, %v22
++  %v23 = add i32 %merge3, %v18
+   %v25 = add i32 %merge0, 1
+   %v27 = add i32 %merge2, 1
+   %v30 = icmp slt i32 %v27, %v1
+@@ -33,5 +32,4 @@
+   %v32 = call i32 @write(i32 %merge5)
+   %v34 = call i32 @write(i32 %merge6)
+   ret i32 0
+-
+ }

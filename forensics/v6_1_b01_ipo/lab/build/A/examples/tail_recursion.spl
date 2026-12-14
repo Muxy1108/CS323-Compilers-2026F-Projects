@@ -1,0 +1,12 @@
+int sumTail(int value, int accumulator) {
+    if (value == 0) {
+        return accumulator;
+    }
+    return sumTail(value - 1, accumulator + value);
+}
+
+int main0() {
+    int value = read();
+    write(sumTail(value, 0));
+    return 0;
+}

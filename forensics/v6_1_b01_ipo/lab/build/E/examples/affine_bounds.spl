@@ -1,0 +1,50 @@
+int data[8];
+
+int ascending(int limit) {
+    if (limit > 2147483646) {
+        return 99;
+    }
+    int i = 2147483643;
+    int sum = 0;
+    while (i < limit) {
+        sum = sum + data[i - 2147483643] + data[i - 2147483642];
+        i = i + 2;
+    }
+    return sum;
+}
+
+int descending(int limit) {
+    if (limit < -2147483646) {
+        return 88;
+    }
+    int minimum = -2147483647 - 1;
+    int i = -2147483645;
+    int sum = 0;
+    while (i >= limit) {
+        sum = sum + data[i - minimum] + data[i - (-2147483647)];
+        i = i - 2;
+    }
+    return sum;
+}
+
+int wrapping(int limit) {
+    int i = -2147483647 - 1;
+    int sum = 0;
+    while (i < limit) {
+        sum = sum + data[i - 2147483647] + data[i - 2147483646];
+        i = i + 1;
+    }
+    return sum;
+}
+
+int main0() {
+    data[0] = 10;
+    data[1] = 11;
+    data[2] = 12;
+    data[3] = 13;
+    data[4] = 14;
+    write(ascending(read()));
+    write(descending(read()));
+    write(wrapping(read()));
+    return 0;
+}

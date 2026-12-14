@@ -1,0 +1,15 @@
+int data[8];
+
+int main0() {
+    int end = read();
+    int threshold = read();
+    int i = 0;
+    int total = 0;
+    while (i != end) {
+        total = total + data[i];
+        i = i + 1;
+        write(i < threshold);
+    }
+    write(total);
+    return 0;
+}

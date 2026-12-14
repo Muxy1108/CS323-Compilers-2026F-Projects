@@ -1,0 +1,32 @@
+subset ['blend-rows-recheck', 'blend-matrix-recheck'] None None None
+excluded output/verification {}
+profile cases speedup_vs_R4 relative_historical_error
+R0                      27 0.7938 +12.88%
+R1                      27 1.1848 +2.56%
+R2                      27 1.0613 +6.17%
+R3                      27 1.0536 +5.32%
+R4                      27 1.0000 +0.00%
+package-conservative    27 1.0439 -
+package-diagnostic      27 0.9950 -
+package-performance     27 0.9906 -
+historical threshold: FAIL
+profile cases absolute_speedup_vs_C relative_historical_error
+R0                      27 1.2180 +11.02%
+R1                      27 1.8181 +0.88%
+R2                      27 1.6285 +4.43%
+R3                      27 1.6168 +3.59%
+R4                      27 1.5345 -1.64%
+package-conservative    27 1.6019 -
+package-diagnostic      27 1.5269 -
+package-performance     27 1.5200 -
+absolute threshold: PASS
+omitted program, R0 R1 R2 R3
+matrix_tiles 6 0.7956 1.1877 1.0606 1.0533
+matrix_tiles 7 0.7827 1.1687 1.0615 1.0534
+matrix_tiles 8 0.8031 1.1982 1.0618 1.0542
+padded 15 0.8081 1.1971 1.0697 1.0610
+padded 16 0.7758 1.1733 1.0577 1.0502
+padded 17 0.7978 1.1841 1.0565 1.0498
+padded_reverse 15 0.7945 1.1851 1.0620 1.0604
+padded_reverse 16 0.7896 1.1795 1.0620 1.0504
+padded_reverse 17 0.7972 1.1899 1.0599 1.0501

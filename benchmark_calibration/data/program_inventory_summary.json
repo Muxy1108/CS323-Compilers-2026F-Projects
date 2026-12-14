@@ -1,0 +1,12 @@
+{
+  "canonical_benchmark_programs": 108,
+  "canonical_by_branch": {
+    "B03": 45,
+    "B04": 43,
+    "B02": 9,
+    "B01": 6,
+    "B05": 5
+  },
+  "extra_validation_programs": 36,
+  "total_unique_programs": 144
+}

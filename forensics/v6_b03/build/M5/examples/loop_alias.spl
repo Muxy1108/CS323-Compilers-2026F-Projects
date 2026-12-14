@@ -1,0 +1,70 @@
+int data[4][8];
+
+int readonly(int row, int count) {
+    int i = 0;
+    int sum = 0;
+    while (i < count) {
+        sum = sum + data[row][3];
+        i = i + 1;
+    }
+    return sum;
+}
+
+int independent(int count) {
+    int a[2];
+    int b[2];
+    a[0] = 7;
+    b[0] = read();
+    int i = 0;
+    int sum = 0;
+    while (i < count) {
+        b[0] = b[0] + 1;
+        sum = sum + a[0];
+        i = i + 1;
+    }
+    return sum + b[0];
+}
+
+int aliasing(int count) {
+    int a[2];
+    a[0] = 9;
+    a[1] = 3;
+    int i = 0;
+    int sum = 0;
+    while (i < count) {
+        a[i % 2] = a[i % 2] + 1;
+        sum = sum + a[0];
+        i = i + 1;
+    }
+    return sum;
+}
+
+int observe(int value) {
+    write(value);
+    return value;
+}
+
+int call_barrier(int count) {
+    int a[2];
+    a[0] = 7;
+    int i = 0;
+    int sum = 0;
+    while (i < count) {
+        sum = sum + a[0];
+        observe(1);
+        i = i + 1;
+    }
+    return sum;
+}
+
+int main0() {
+    data[2][3] = 5;
+    int count = read();
+    int seed = read();
+    write(readonly(2, 0));
+    write(readonly(2, count));
+    write(independent(count));
+    write(aliasing(count));
+    write(call_barrier(count));
+    return 0;
+}

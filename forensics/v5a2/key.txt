@@ -1,0 +1,22 @@
+matrix_tiles-7-4 5611[5250,10675] 5713[5366,9724] 5771[5439,11168]
+padded-15-22 4467[3982,17695] 4907[4505,11360] 4664[3990,11984]
+padded_reverse-15-22 4072[3871,6556] 5218[4928,10464] 4141[3929,9326]
+padded_reverse-16-22 4396[4102,8038] 5686[5324,10479] 4534[4088,9669]
+matrix_tiles-7 R 1.0 1.0182 (1.0, 'matrix_tiles-7')
+matrix_tiles-7 A 0.9821 1.0 (0.9821, 'matrix_tiles-7')
+matrix_tiles-7 IPO 0.9723 0.9899 (0.9723, 'matrix_tiles-7')
+padded-15 R 1.0 1.0985 (1.0, 'padded-15')
+padded-15 A 0.9103 1.0 (0.9103, 'padded-15')
+padded-15 IPO 0.9578 1.0521 (0.9578, 'padded-15')
+padded_reverse-15 R 1.0 1.2814 (1.0, 'padded_reverse-15')
+padded_reverse-15 A 0.7804 1.0 (0.7804, 'padded_reverse-15')
+padded_reverse-15 IPO 0.9833 1.2601 (0.9833, 'padded_reverse-15')
+padded_reverse-16 R 1.0 1.2934 (1.0, 'padded_reverse-16')
+padded_reverse-16 A 0.7731 1.0 (0.7731, 'padded_reverse-16')
+padded_reverse-16 IPO 0.9696 1.2541 (0.9696, 'padded_reverse-16')
+equal R 1.0 1.1669 (1.0, 'matrix_tiles-7')
+equal A 0.857 1.0 (0.7731, 'padded_reverse-16')
+equal IPO 0.9707 1.1327 (0.9578, 'padded-15')
+weighted R 1.0 1.1604 (1.0, 'matrix_tiles-7')
+weighted A 0.8618 1.0 (0.7731, 'padded_reverse-16')
+weighted IPO 0.9679 1.1231 (0.9578, 'padded-15')

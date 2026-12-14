@@ -1,0 +1,44 @@
+{
+  "origin": "R1",
+  "modules": [
+    "A",
+    "E",
+    "B",
+    "C",
+    "D1",
+    "D34",
+    "D9",
+    "EnableStore",
+    "DisableStorePolicy"
+  ],
+  "patch_sha256": {
+    "A": "b86e946c0bf5990e78c8d6cc673dd2c75003ada220f2041df6a54508e5e65e5e",
+    "E": "99b1e14388db3f89cab35c0ad79615ecb9ec149b6ce323cd7e7b9e0005ef4b6b",
+    "B": "50852af7eff03796a45c852d8b1e795097ff0c58384e1f9e0769b870634be609",
+    "C": "f8467b81ef939d5b58eb5a376b85258976324918f80dc2f5b666c454825d1435",
+    "D1": "c84b19ba3a04c8696dbc9c4d8e06975a055b9ff6f4c7f2206dd043e9a1246d0c",
+    "D34": "75825edb373c26a3c076368e4ee4b23be5bff974f09619f00a0c05a759a8f117",
+    "D9": "d2e9559b5368b0bb45522802e7385933c004a03c86ebed35d746f4547eb14673",
+    "EnableStore": "d45a2377d2b713b9b7a639b6e0a548b6176fd5b44f1fdf1a626301f9a105cd4f",
+    "DisableStorePolicy": "023e2327bb45ca3781bce07fc41d5809ae1733de8d74cc96b4653066bebaa774"
+  },
+  "origin_sha256": "9c26b62476b194a74c7de775a9a9e0f96112f8d0f92f3e98caa7fa42aca25fc4",
+  "source_sha256": {
+    "Splc.g4": "2d223c44a2f31667e3e6790875fbc7e5be5661a59b3632f82e312def8273eb60",
+    "src/main/java/impl/FunctionEffects.java": "e9b59056b8da36ccdfe3b951b5e7724a8a3c132655991f77dcbfead64bf7d26e",
+    "src/main/java/impl/FunctionIR.java": "19b7d2ac3e364d2fb64d141bc2029ed9d7c2bc25d40762d708844a3bc4fe0a93",
+    "src/main/java/impl/FunctionInliner.java": "bcee4e77a15224fa0b8c8abf4af8122542bb88bb968d78b4f0a92ca147dc3094",
+    "src/main/java/impl/IRGenerator.java": "b795f1820ce0743803860b2e9c52d9563529d54882583a284040beafd499f295",
+    "src/main/java/impl/IrInstruction.java": "308f6d9f8ab792d00265f5c63856597f3a1438024968817e55c74dc2f19fbd1b",
+    "src/main/java/impl/ScalarOptimizer.java": "5ac9a626f6aa98f349f4d295c16a4d1b3e8a464f2ef1df6b8a4db7ac0631a87e",
+    "src/main/java/impl/TailRecursionConverter.java": "ed0f0ddc09311a6726511b863c56237343d0dcabd5dffa01c6120faebf0b4578",
+    "src/main/java/impl/V5MemoryOptimizer.java": "ba25bd1c5a2d009e3832d0ce804a9586f297e13b3db334176dd18358007ad267",
+    "src/main/java/impl/V5StaticUnroll.java": "0be60651d1f0cbd099043bb886fcfecbca6d47e5de84c1e7721bf49aa85cf8d7",
+    "src/main/java/impl/V5Vectorize.java": "d6b25985989e3bf7eb979e4b0f01d40db085558fd7c9e4d8a5bb077d3e288dc4"
+  },
+  "options_source": null,
+  "measured_as": "ABCED149off",
+  "sha256": "81b158ac3d45acbde6eb9e4e37b5742d2f618256e29a3a35c6ee16c317cd176c",
+  "oj_emitted_ir_identical_programs": 86,
+  "tail_recursion_smoke_stack_bytes": 8388608
+}

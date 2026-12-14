@@ -1,0 +1,17 @@
+int choose(int value, int mode) {
+    if (mode == 1) {
+        return value + 7;
+    }
+    if (mode == 0) {
+        return value - 7;
+    }
+    return value;
+}
+
+int main0() {
+    int value = read();
+    write(choose(value, 1));
+    write(choose(value, 0));
+    write(choose(value, value));
+    return 0;
+}

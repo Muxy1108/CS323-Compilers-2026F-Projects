@@ -1,0 +1,10 @@
+--- native/M2/aggregate_loop_example.s
++++ native/M3L/aggregate_loop_example.s
+@@ -44,7 +44,6 @@
+ 	movq	spl.global.calls@GOTPCREL(%rip), %rcx
+ 	movl	(%rcx), %r8d
+ 	incl	%r8d
+-	movl	%r8d, (%rcx)
+ 	movl	%esi, %edi
+ 	incl	%edi
+ 	movl	%edi, %ecx

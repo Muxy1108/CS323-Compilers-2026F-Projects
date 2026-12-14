@@ -1,0 +1,18 @@
+int count(int i, int limit) {
+    int s = 0;
+    while (i < limit) {
+        s = s + i * 3 + 1;
+        i = i + 1;
+    }
+    return s;
+}
+
+int main0() {
+    int n = read();
+    write(count(n, n));
+    write(count(n - 1, n));
+    write(count(n - 2, n));
+    write(count(n - 3, n));
+    write(count(n - 8, n));
+    return 0;
+}

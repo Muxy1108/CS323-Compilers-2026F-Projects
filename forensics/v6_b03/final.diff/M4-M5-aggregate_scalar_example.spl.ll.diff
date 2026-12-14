@@ -1,0 +1,12 @@
+--- native/M4/aggregate_scalar_example.spl.ll
++++ native/M5/aggregate_scalar_example.spl.ll
+@@ -78,9 +78,7 @@
+   store i32 %v27, ptr %v25
+   br label %if.end.6
+ if.end.6:
+-  %v28 = getelementptr %struct.Pair, ptr %v14, i32 0, i32 1
+   %v31 = load i32, ptr %v30
+-  store i32 %v31, ptr %v28
+   %v32 = getelementptr [2 x i32], ptr %v15, i32 0, i32 0
+   %v33 = getelementptr %struct.Pair, ptr %v14, i32 0, i32 0
+   %v34 = load i32, ptr %v33

@@ -1,0 +1,24 @@
+--- native/V5/symbolic_calls.spl.ll
++++ native/M2/symbolic_calls.spl.ll
+@@ -90,11 +90,9 @@
+   store i32 %v59, ptr %v52
+   %v63 = load i32, ptr %v30
+   %v64 = add i32 %merge20, %v63
+-  %v67 = load i32, ptr %v52
+-  %v68 = add i32 %v64, %v67
++  %v68 = add i32 %v64, %v59
+   store i32 %v68, ptr %v30
+-  %v75 = load i32, ptr %v30
+-  %v76 = add i32 %v68, %v75
++  %v76 = add i32 %v68, %v68
+   %v77 = load i32, ptr %v2
+   %v78 = add i32 %v77, 1
+   store i32 %v78, ptr %v2
+@@ -103,7 +101,6 @@
+ while.end.1:
+   %merge13 = phi i32 [ 0, %entry ], [ %v76, %if.end.3 ]
+   ret i32 %merge13
+-
+ }
+ 
+ define i32 @main0() {

@@ -1,0 +1,22 @@
+int g;
+
+int read_g(int n) {
+    int i = 0;
+    int s = 0;
+    while (i < n) {
+        s = s + g;
+        i = i + 1;
+    }
+    return s;
+}
+
+int main0() {
+    int n = read();
+    g = 1;
+    int x = read_g(n);
+    g = 2;
+    int y = g;
+    write(x);
+    write(y);
+    return 0;
+}

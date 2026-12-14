@@ -1,0 +1,24 @@
+--- native/B/call_effects_example.s
++++ native/C/call_effects_example.s
+@@ -148,15 +148,12 @@
+ 	jl	.LBB3_1
+ .LBB3_5:                                # %while.end.1
+ 	movq	24(%rsp), %rax                  # 8-byte Reload
+-	movl	36(%rsp), %ecx                  # 4-byte Reload
+-	movl	%ecx, (%rsp)                    # 4-byte Spill
+-	movl	(%rax), %eax
+-	movl	%eax, 4(%rsp)                   # 4-byte Spill
+-	movq	spl.global.a@GOTPCREL(%rip), %rsi
+-	movl	$2, %edx
+-	movq	%rsi, %rdi
+-	callq	spl.fn.relay@PLT
+-	movl	(%rsp), %edi                    # 4-byte Reload
++	movl	36(%rsp), %edi                  # 4-byte Reload
++	movl	(%rax), %ecx
++	movl	%ecx, 4(%rsp)                   # 4-byte Spill
++	movl	(%rax), %ecx
++	addl	$2, %ecx
++	movl	%ecx, (%rax)
+ 	callq	write@PLT
+ 	movl	4(%rsp), %edi                   # 4-byte Reload
+ 	callq	write@PLT

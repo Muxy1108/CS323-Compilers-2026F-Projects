@@ -1,0 +1,129 @@
+group,branch,layer,version,n_inputs,geomean_us,speedup_C,speedup_v1,median_relative_iqr,max_relative_iqr,description,actual_oj_speedup,oj_evidence
+B01_equal_input,B01,standard,v0,5,6401.488,0.877929,0.737633,0.033837,0.05096,Equal weight per timed input in the frozen standard suite.,,
+B01_equal_input,B01,standard,v1,5,4721.95,1.190197,1.0,0.033837,0.05063,Equal weight per timed input in the frozen standard suite.,1.5357,BRANCH_OPTIMIZATION_REPORT.md
+B01_equal_input,B01,standard,v2,5,2939.937,1.911622,1.60614,0.025895,0.065093,Equal weight per timed input in the frozen standard suite.,1.6948,BRANCH_OPTIMIZATION_REPORT.md
+B01_equal_input,B01,standard,v3,5,2939.937,1.911622,1.60614,0.025895,0.065093,Equal weight per timed input in the frozen standard suite.,,
+B01_equal_input,B01,standard,v4,5,2953.077,1.903116,1.598993,0.030844,0.065093,Equal weight per timed input in the frozen standard suite.,1.7002,V5_INCREMENTAL_RECONSTRUCTION_REPORT.md; V6_1_B01_IPO_RECOVERY_REPORT.md
+B01_equal_input,B01,standard,v5,5,4457.028,1.260941,1.059439,0.037087,0.05063,Equal weight per timed input in the frozen standard suite.,,
+B01_equal_input,B01,standard,v6.0,5,4399.709,1.277368,1.073241,0.031164,0.05063,Equal weight per timed input in the frozen standard suite.,,
+B01_equal_input,B01,standard,v6.1,5,3213.5,1.748887,1.46941,0.039223,0.223599,Equal weight per timed input in the frozen standard suite.,,
+B02_equal_input,B02,standard,v0,13,3228.899,1.093311,0.983461,0.041113,0.160975,Equal weight per timed input in the frozen standard suite.,,
+B02_equal_input,B02,standard,v1,13,3175.497,1.111697,1.0,0.059314,0.173976,Equal weight per timed input in the frozen standard suite.,1.8701,BRANCH_OPTIMIZATION_REPORT.md
+B02_equal_input,B02,standard,v2,13,2760.792,1.278688,1.150212,0.052434,0.141446,Equal weight per timed input in the frozen standard suite.,1.8582,BRANCH_OPTIMIZATION_REPORT.md
+B02_equal_input,B02,standard,v3,13,1547.445,2.281304,2.052091,0.087873,0.158576,Equal weight per timed input in the frozen standard suite.,,
+B02_equal_input,B02,standard,v4,13,1541.633,2.289904,2.059827,0.080153,0.158576,Equal weight per timed input in the frozen standard suite.,,
+B02_equal_input,B02,standard,v5,13,3177.66,1.110941,0.999319,0.059314,0.173976,Equal weight per timed input in the frozen standard suite.,,
+B02_equal_input,B02,standard,v6.0,13,3177.66,1.110941,0.999319,0.059314,0.173976,Equal weight per timed input in the frozen standard suite.,,
+B02_equal_input,B02,standard,v6.1,13,3177.66,1.110941,0.999319,0.059314,0.173976,Equal weight per timed input in the frozen standard suite.,,
+B03_equal_input,B03,standard,v0,17,4852.369,1.227521,0.908484,0.027872,0.079172,Equal weight per timed input in the frozen standard suite.,,
+B03_equal_input,B03,standard,v1,17,4408.3,1.351175,1.0,0.045427,0.346485,Equal weight per timed input in the frozen standard suite.,1.4802,BRANCH_OPTIMIZATION_REPORT.md; V6_B03_MEMORY_RECOVERY_REPORT.md
+B03_equal_input,B03,standard,v2,17,4724.263,1.260807,0.933119,0.032074,0.190796,Equal weight per timed input in the frozen standard suite.,1.5897,BRANCH_OPTIMIZATION_REPORT.md; V6_B03_MEMORY_RECOVERY_REPORT.md
+B03_equal_input,B03,standard,v3,17,3399.604,1.752082,1.29671,0.038132,0.242731,Equal weight per timed input in the frozen standard suite.,1.5889,V6_B03_MEMORY_RECOVERY_REPORT.md
+B03_equal_input,B03,standard,v4,17,3273.945,1.81933,1.34648,0.032729,0.226614,Equal weight per timed input in the frozen standard suite.,1.5893,V5_INCREMENTAL_RECONSTRUCTION_REPORT.md; V6_B03_MEMORY_RECOVERY_REPORT.md
+B03_equal_input,B03,standard,v5,17,4408.3,1.351175,1.0,0.045427,0.346485,Equal weight per timed input in the frozen standard suite.,1.4801,V6_B03_MEMORY_RECOVERY_REPORT.md
+B03_equal_input,B03,standard,v6.0,17,4020.277,1.481586,1.096517,0.065972,0.346485,Equal weight per timed input in the frozen standard suite.,,
+B03_equal_input,B03,standard,v6.1,17,4020.277,1.481586,1.096517,0.065972,0.346485,Equal weight per timed input in the frozen standard suite.,,
+B05_equal_input,B05,standard,v0,5,8882.165,1.319638,1.0,0.035015,0.060045,Equal weight per timed input in the frozen standard suite.,,
+B05_equal_input,B05,standard,v1,5,8882.165,1.319638,1.0,0.035015,0.060045,Equal weight per timed input in the frozen standard suite.,2.0909,BRANCH_OPTIMIZATION_REPORT.md
+B05_equal_input,B05,standard,v2,5,8771.961,1.336217,1.012563,0.024593,0.045142,Equal weight per timed input in the frozen standard suite.,2.0876,BRANCH_OPTIMIZATION_REPORT.md
+B05_equal_input,B05,standard,v3,5,3804.395,3.080975,2.334712,0.024593,0.053814,Equal weight per timed input in the frozen standard suite.,,
+B05_equal_input,B05,standard,v4,5,3804.395,3.080975,2.334712,0.024593,0.053814,Equal weight per timed input in the frozen standard suite.,,
+B05_equal_input,B05,standard,v5,5,3838.407,3.053674,2.314023,0.027926,0.069565,Equal weight per timed input in the frozen standard suite.,,
+B05_equal_input,B05,standard,v6.0,5,3838.407,3.053674,2.314023,0.027926,0.069565,Equal weight per timed input in the frozen standard suite.,,
+B05_equal_input,B05,standard,v6.1,5,3838.407,3.053674,2.314023,0.027926,0.069565,Equal weight per timed input in the frozen standard suite.,,
+B04_legacy_equal_input,B04,standard_legacy,v0,34,5509.736,1.130647,0.745865,0.033587,0.116333,Equal weight per timed input in the legacy 34-input B04 proxy.,1.0971,v5_experiments/b04_scorecard.py; v5_experiments/B04_PROXY_REBUILD.md
+B04_legacy_equal_input,B04,standard_legacy,v1,34,4109.522,1.515887,1.0,0.049575,0.450523,Equal weight per timed input in the legacy 34-input B04 proxy.,1.8022,BRANCH_OPTIMIZATION_REPORT.md; v5_experiments/B04_PROXY_REBUILD.md
+B04_legacy_equal_input,B04,standard_legacy,v2,34,3525.133,1.767187,1.165778,0.039894,0.193109,Equal weight per timed input in the legacy 34-input B04 proxy.,1.5595,BRANCH_OPTIMIZATION_REPORT.md; v5_experiments/B04_PROXY_REBUILD.md
+B04_legacy_equal_input,B04,standard_legacy,v3,34,2982.966,2.088381,1.377663,0.044763,0.193109,Equal weight per timed input in the legacy 34-input B04 proxy.,1.5608,B04_V31_REGRESSION_FIX_REPORT.md; v5_experiments/b04_scorecard.py
+B04_legacy_equal_input,B04,standard_legacy,v4,34,2918.064,2.13483,1.408304,0.044933,0.193109,Equal weight per timed input in the legacy 34-input B04 proxy.,1.5601,V5_INCREMENTAL_RECONSTRUCTION_REPORT.md; v5_experiments/B04_PROXY_REBUILD.md
+B04_legacy_equal_input,B04,standard_legacy,v5,34,4138.38,1.505316,0.993027,0.043591,0.173317,Equal weight per timed input in the legacy 34-input B04 proxy.,,
+B04_legacy_equal_input,B04,standard_legacy,v6.0,34,4030.313,1.545679,1.019653,0.043823,0.210741,Equal weight per timed input in the legacy 34-input B04 proxy.,,
+B04_legacy_equal_input,B04,standard_legacy,v6.1,34,4017.595,1.550572,1.022881,0.045748,0.210741,Equal weight per timed input in the legacy 34-input B04 proxy.,,
+B04_frozen_8_4_3,B04,standard_frozen,v0,27,4636.197,1.210918,0.674938,0.064975,0.339684,Frozen 27-input B04 anchor with 8:4:3 family weights.,1.0971,v5_experiments/b04_scorecard.py; v5_experiments/B04_PROXY_REBUILD.md
+B04_frozen_8_4_3,B04,standard_frozen,v1,27,3129.145,1.794118,1.0,0.100078,0.365103,Frozen 27-input B04 anchor with 8:4:3 family weights.,1.8022,BRANCH_OPTIMIZATION_REPORT.md; v5_experiments/B04_PROXY_REBUILD.md
+B04_frozen_8_4_3,B04,standard_frozen,v2,27,3473.619,1.616198,0.900831,0.070113,0.455368,Frozen 27-input B04 anchor with 8:4:3 family weights.,1.5595,BRANCH_OPTIMIZATION_REPORT.md; v5_experiments/B04_PROXY_REBUILD.md
+B04_frozen_8_4_3,B04,standard_frozen,v3,27,3500.813,1.603643,0.893834,0.074983,0.455368,Frozen 27-input B04 anchor with 8:4:3 family weights.,1.5608,B04_V31_REGRESSION_FIX_REPORT.md; v5_experiments/b04_scorecard.py
+B04_frozen_8_4_3,B04,standard_frozen,v4,27,3698.896,1.517765,0.845967,0.082061,0.543042,Frozen 27-input B04 anchor with 8:4:3 family weights.,1.5601,V5_INCREMENTAL_RECONSTRUCTION_REPORT.md; v5_experiments/B04_PROXY_REBUILD.md
+B04_frozen_8_4_3,B04,standard_frozen,v5,27,3157.268,1.778137,0.991093,0.102955,0.487392,Frozen 27-input B04 anchor with 8:4:3 family weights.,,
+B04_frozen_8_4_3,B04,standard_frozen,v6.0,27,3157.268,1.778137,0.991093,0.102955,0.487392,Frozen 27-input B04 anchor with 8:4:3 family weights.,,
+B04_frozen_8_4_3,B04,standard_frozen,v6.1,27,3157.268,1.778137,0.991093,0.102955,0.487392,Frozen 27-input B04 anchor with 8:4:3 family weights.,,
+representative_B01,B01,representative,v0,5,6348.269,0.854771,0.683598,0.033837,0.05096,"Equal program weight over structurally selected combined-behavior programs: call_chain_loop_example, multiblock_inline, recursive_effect, specialization_loop",,
+representative_B01,B01,representative,v1,5,4339.662,1.250401,1.0,0.033837,0.05063,"Equal program weight over structurally selected combined-behavior programs: call_chain_loop_example, multiblock_inline, recursive_effect, specialization_loop",1.5357,BRANCH_OPTIMIZATION_REPORT.md
+representative_B01,B01,representative,v2,5,2715.779,1.99807,1.597943,0.025895,0.065093,"Equal program weight over structurally selected combined-behavior programs: call_chain_loop_example, multiblock_inline, recursive_effect, specialization_loop",1.6948,BRANCH_OPTIMIZATION_REPORT.md
+representative_B01,B01,representative,v3,5,2715.779,1.99807,1.597943,0.025895,0.065093,"Equal program weight over structurally selected combined-behavior programs: call_chain_loop_example, multiblock_inline, recursive_effect, specialization_loop",,
+representative_B01,B01,representative,v4,5,2723.359,1.992509,1.593496,0.030844,0.065093,"Equal program weight over structurally selected combined-behavior programs: call_chain_loop_example, multiblock_inline, recursive_effect, specialization_loop",1.7002,V5_INCREMENTAL_RECONSTRUCTION_REPORT.md; V6_1_B01_IPO_RECOVERY_REPORT.md
+representative_B01,B01,representative,v5,5,4185.847,1.296349,1.036746,0.037087,0.05063,"Equal program weight over structurally selected combined-behavior programs: call_chain_loop_example, multiblock_inline, recursive_effect, specialization_loop",,
+representative_B01,B01,representative,v6.0,5,4152.121,1.306879,1.045168,0.031164,0.05063,"Equal program weight over structurally selected combined-behavior programs: call_chain_loop_example, multiblock_inline, recursive_effect, specialization_loop",,
+representative_B01,B01,representative,v6.1,5,3030.269,1.790705,1.432104,0.039223,0.223599,"Equal program weight over structurally selected combined-behavior programs: call_chain_loop_example, multiblock_inline, recursive_effect, specialization_loop",,
+micro_B01,B01,micro,v0,9,3932.376,1.326382,0.605293,0.213952,0.9174,Equal program weight across isolated mechanism microbenchmarks.,,
+micro_B01,B01,micro,v1,9,2380.241,2.191304,1.0,0.270906,0.9174,Equal program weight across isolated mechanism microbenchmarks.,1.5357,BRANCH_OPTIMIZATION_REPORT.md
+micro_B01,B01,micro,v2,9,1519.732,3.432073,1.566224,0.061224,0.562879,Equal program weight across isolated mechanism microbenchmarks.,1.6948,BRANCH_OPTIMIZATION_REPORT.md
+micro_B01,B01,micro,v3,9,1519.732,3.432073,1.566224,0.061224,0.562879,Equal program weight across isolated mechanism microbenchmarks.,,
+micro_B01,B01,micro,v4,9,1519.732,3.432073,1.566224,0.061224,0.562879,Equal program weight across isolated mechanism microbenchmarks.,1.7002,V5_INCREMENTAL_RECONSTRUCTION_REPORT.md; V6_1_B01_IPO_RECOVERY_REPORT.md
+micro_B01,B01,micro,v5,9,2380.241,2.191304,1.0,0.270906,0.9174,Equal program weight across isolated mechanism microbenchmarks.,,
+micro_B01,B01,micro,v6.0,9,2380.241,2.191304,1.0,0.270906,0.9174,Equal program weight across isolated mechanism microbenchmarks.,,
+micro_B01,B01,micro,v6.1,9,1831.747,2.847463,1.299438,0.215969,0.477466,Equal program weight across isolated mechanism microbenchmarks.,,
+representative_B02,B02,representative,v0,10,3584.812,1.104191,0.985548,0.049892,0.160975,"Equal program weight over structurally selected combined-behavior programs: counted, dynamic_scalar, loop_address, loop_fusion_perf, reverse, stride",,
+representative_B02,B02,representative,v1,10,3533.004,1.120383,1.0,0.073646,0.173976,"Equal program weight over structurally selected combined-behavior programs: counted, dynamic_scalar, loop_address, loop_fusion_perf, reverse, stride",1.8701,BRANCH_OPTIMIZATION_REPORT.md
+representative_B02,B02,representative,v2,10,2747.62,1.440635,1.285841,0.047872,0.141446,"Equal program weight over structurally selected combined-behavior programs: counted, dynamic_scalar, loop_address, loop_fusion_perf, reverse, stride",1.8582,BRANCH_OPTIMIZATION_REPORT.md
+representative_B02,B02,representative,v3,10,1739.216,2.275921,2.031377,0.114656,0.158576,"Equal program weight over structurally selected combined-behavior programs: counted, dynamic_scalar, loop_address, loop_fusion_perf, reverse, stride",,
+representative_B02,B02,representative,v4,10,1739.216,2.275921,2.031377,0.114656,0.158576,"Equal program weight over structurally selected combined-behavior programs: counted, dynamic_scalar, loop_address, loop_fusion_perf, reverse, stride",,
+representative_B02,B02,representative,v5,10,3538.219,1.118732,0.998526,0.073646,0.173976,"Equal program weight over structurally selected combined-behavior programs: counted, dynamic_scalar, loop_address, loop_fusion_perf, reverse, stride",,
+representative_B02,B02,representative,v6.0,10,3538.219,1.118732,0.998526,0.073646,0.173976,"Equal program weight over structurally selected combined-behavior programs: counted, dynamic_scalar, loop_address, loop_fusion_perf, reverse, stride",,
+representative_B02,B02,representative,v6.1,10,3538.219,1.118732,0.998526,0.073646,0.173976,"Equal program weight over structurally selected combined-behavior programs: counted, dynamic_scalar, loop_address, loop_fusion_perf, reverse, stride",,
+micro_B02,B02,micro,v0,3,3638.324,0.889635,1.0,0.044074,0.052052,Equal program weight across isolated mechanism microbenchmarks.,,
+micro_B02,B02,micro,v1,3,3638.324,0.889635,1.0,0.044074,0.052052,Equal program weight across isolated mechanism microbenchmarks.,1.8701,BRANCH_OPTIMIZATION_REPORT.md
+micro_B02,B02,micro,v2,3,2986.602,1.083767,1.218215,0.068019,0.102699,Equal program weight across isolated mechanism microbenchmarks.,1.8582,BRANCH_OPTIMIZATION_REPORT.md
+micro_B02,B02,micro,v3,3,316.911,10.213531,11.480581,0.08,0.094044,Equal program weight across isolated mechanism microbenchmarks.,,
+micro_B02,B02,micro,v4,3,316.911,10.213531,11.480581,0.08,0.094044,Equal program weight across isolated mechanism microbenchmarks.,,
+micro_B02,B02,micro,v5,3,3638.324,0.889635,1.0,0.044074,0.052052,Equal program weight across isolated mechanism microbenchmarks.,,
+micro_B02,B02,micro,v6.0,3,3638.324,0.889635,1.0,0.044074,0.052052,Equal program weight across isolated mechanism microbenchmarks.,,
+micro_B02,B02,micro,v6.1,3,3638.324,0.889635,1.0,0.044074,0.052052,Equal program weight across isolated mechanism microbenchmarks.,,
+representative_B03,B03,representative,v0,9,5363.593,1.271702,0.842855,0.02494,0.063991,"Equal program weight over structurally selected combined-behavior programs: allocation, join, overlap, same, streams",,
+representative_B03,B03,representative,v1,9,4520.73,1.508803,1.0,0.068008,0.209768,"Equal program weight over structurally selected combined-behavior programs: allocation, join, overlap, same, streams",1.4802,BRANCH_OPTIMIZATION_REPORT.md; V6_B03_MEMORY_RECOVERY_REPORT.md
+representative_B03,B03,representative,v2,9,4439.548,1.536394,1.018286,0.028111,0.098147,"Equal program weight over structurally selected combined-behavior programs: allocation, join, overlap, same, streams",1.5897,BRANCH_OPTIMIZATION_REPORT.md; V6_B03_MEMORY_RECOVERY_REPORT.md
+representative_B03,B03,representative,v3,9,3722.131,1.832524,1.214554,0.03048,0.242731,"Equal program weight over structurally selected combined-behavior programs: allocation, join, overlap, same, streams",1.5889,V6_B03_MEMORY_RECOVERY_REPORT.md
+representative_B03,B03,representative,v4,9,3601.406,1.893953,1.255268,0.032139,0.085841,"Equal program weight over structurally selected combined-behavior programs: allocation, join, overlap, same, streams",1.5893,V5_INCREMENTAL_RECONSTRUCTION_REPORT.md; V6_B03_MEMORY_RECOVERY_REPORT.md
+representative_B03,B03,representative,v5,9,4520.73,1.508803,1.0,0.068008,0.209768,"Equal program weight over structurally selected combined-behavior programs: allocation, join, overlap, same, streams",1.4801,V6_B03_MEMORY_RECOVERY_REPORT.md
+representative_B03,B03,representative,v6.0,9,4487.008,1.520143,1.007515,0.068008,0.209768,"Equal program weight over structurally selected combined-behavior programs: allocation, join, overlap, same, streams",,
+representative_B03,B03,representative,v6.1,9,4487.008,1.520143,1.007515,0.068008,0.209768,"Equal program weight over structurally selected combined-behavior programs: allocation, join, overlap, same, streams",,
+micro_B03,B03,micro,v0,12,3687.32,1.477972,0.904316,0.066364,0.236132,Equal program weight across isolated mechanism microbenchmarks.,,
+micro_B03,B03,micro,v1,12,3334.504,1.634352,1.0,0.066399,0.230886,Equal program weight across isolated mechanism microbenchmarks.,1.4802,BRANCH_OPTIMIZATION_REPORT.md; V6_B03_MEMORY_RECOVERY_REPORT.md
+micro_B03,B03,micro,v2,12,4615.057,1.180864,0.722527,0.070674,0.367411,Equal program weight across isolated mechanism microbenchmarks.,1.5897,BRANCH_OPTIMIZATION_REPORT.md; V6_B03_MEMORY_RECOVERY_REPORT.md
+micro_B03,B03,micro,v3,12,3109.513,1.752607,1.072356,0.052602,0.367411,Equal program weight across isolated mechanism microbenchmarks.,1.5889,V6_B03_MEMORY_RECOVERY_REPORT.md
+micro_B03,B03,micro,v4,12,3109.513,1.752607,1.072356,0.052602,0.367411,Equal program weight across isolated mechanism microbenchmarks.,1.5893,V5_INCREMENTAL_RECONSTRUCTION_REPORT.md; V6_B03_MEMORY_RECOVERY_REPORT.md
+micro_B03,B03,micro,v5,12,3334.504,1.634352,1.0,0.066399,0.230886,Equal program weight across isolated mechanism microbenchmarks.,1.4801,V6_B03_MEMORY_RECOVERY_REPORT.md
+micro_B03,B03,micro,v6.0,12,3130.218,1.741015,1.065263,0.048043,0.230886,Equal program weight across isolated mechanism microbenchmarks.,,
+micro_B03,B03,micro,v6.1,12,3130.218,1.741015,1.065263,0.048043,0.230886,Equal program weight across isolated mechanism microbenchmarks.,,
+representative_B04,B04,representative,v0,27,4636.197,1.210918,0.674938,0.064975,0.339684,"Frozen 27-input B04 anchor (matrix_tiles, padded, padded_reverse), which combines all three B04 mechanisms; family weights 8:4:3.",1.0971,v5_experiments/b04_scorecard.py; v5_experiments/B04_PROXY_REBUILD.md
+representative_B04,B04,representative,v1,27,3129.145,1.794118,1.0,0.100078,0.365103,"Frozen 27-input B04 anchor (matrix_tiles, padded, padded_reverse), which combines all three B04 mechanisms; family weights 8:4:3.",1.8022,BRANCH_OPTIMIZATION_REPORT.md; v5_experiments/B04_PROXY_REBUILD.md
+representative_B04,B04,representative,v2,27,3473.619,1.616198,0.900831,0.070113,0.455368,"Frozen 27-input B04 anchor (matrix_tiles, padded, padded_reverse), which combines all three B04 mechanisms; family weights 8:4:3.",1.5595,BRANCH_OPTIMIZATION_REPORT.md; v5_experiments/B04_PROXY_REBUILD.md
+representative_B04,B04,representative,v3,27,3500.813,1.603643,0.893834,0.074983,0.455368,"Frozen 27-input B04 anchor (matrix_tiles, padded, padded_reverse), which combines all three B04 mechanisms; family weights 8:4:3.",1.5608,B04_V31_REGRESSION_FIX_REPORT.md; v5_experiments/b04_scorecard.py
+representative_B04,B04,representative,v4,27,3698.896,1.517765,0.845967,0.082061,0.543042,"Frozen 27-input B04 anchor (matrix_tiles, padded, padded_reverse), which combines all three B04 mechanisms; family weights 8:4:3.",1.5601,V5_INCREMENTAL_RECONSTRUCTION_REPORT.md; v5_experiments/B04_PROXY_REBUILD.md
+representative_B04,B04,representative,v5,27,3157.268,1.778137,0.991093,0.102955,0.487392,"Frozen 27-input B04 anchor (matrix_tiles, padded, padded_reverse), which combines all three B04 mechanisms; family weights 8:4:3.",,
+representative_B04,B04,representative,v6.0,27,3157.268,1.778137,0.991093,0.102955,0.487392,"Frozen 27-input B04 anchor (matrix_tiles, padded, padded_reverse), which combines all three B04 mechanisms; family weights 8:4:3.",,
+representative_B04,B04,representative,v6.1,27,3157.268,1.778137,0.991093,0.102955,0.487392,"Frozen 27-input B04 anchor (matrix_tiles, padded, padded_reverse), which combines all three B04 mechanisms; family weights 8:4:3.",,
+micro_B04,B04,micro,v0,9,3929.576,1.014499,0.8269,0.046707,0.375442,Equal program weight across isolated mechanism microbenchmarks.,1.0971,v5_experiments/b04_scorecard.py; v5_experiments/B04_PROXY_REBUILD.md
+micro_B04,B04,micro,v1,9,3249.367,1.22687,1.0,0.041977,0.33056,Equal program weight across isolated mechanism microbenchmarks.,1.8022,BRANCH_OPTIMIZATION_REPORT.md; v5_experiments/B04_PROXY_REBUILD.md
+micro_B04,B04,micro,v2,9,3624.948,1.099754,0.89639,0.038983,0.259267,Equal program weight across isolated mechanism microbenchmarks.,1.5595,BRANCH_OPTIMIZATION_REPORT.md; v5_experiments/B04_PROXY_REBUILD.md
+micro_B04,B04,micro,v3,9,3297.647,1.208908,0.985359,0.033213,0.404614,Equal program weight across isolated mechanism microbenchmarks.,1.5608,B04_V31_REGRESSION_FIX_REPORT.md; v5_experiments/b04_scorecard.py
+micro_B04,B04,micro,v4,9,3193.001,1.248528,1.017653,0.045561,0.290441,Equal program weight across isolated mechanism microbenchmarks.,1.5601,V5_INCREMENTAL_RECONSTRUCTION_REPORT.md; v5_experiments/B04_PROXY_REBUILD.md
+micro_B04,B04,micro,v5,9,3523.651,1.131369,0.922159,0.042874,0.290441,Equal program weight across isolated mechanism microbenchmarks.,,
+micro_B04,B04,micro,v6.0,9,3523.651,1.131369,0.922159,0.042874,0.290441,Equal program weight across isolated mechanism microbenchmarks.,,
+micro_B04,B04,micro,v6.1,9,3523.651,1.131369,0.922159,0.042874,0.290441,Equal program weight across isolated mechanism microbenchmarks.,,
+representative_B05,B05,representative,v0,5,7376.026,1.371858,1.0,0.035015,0.060045,"Equal program weight over structurally selected combined-behavior programs: power, sample, signed_arithmetic",,
+representative_B05,B05,representative,v1,5,7376.026,1.371858,1.0,0.035015,0.060045,"Equal program weight over structurally selected combined-behavior programs: power, sample, signed_arithmetic",2.0909,BRANCH_OPTIMIZATION_REPORT.md
+representative_B05,B05,representative,v2,5,7288.783,1.388278,1.011969,0.024593,0.045142,"Equal program weight over structurally selected combined-behavior programs: power, sample, signed_arithmetic",2.0876,BRANCH_OPTIMIZATION_REPORT.md
+representative_B05,B05,representative,v3,5,3633.393,2.784961,2.030065,0.024593,0.053814,"Equal program weight over structurally selected combined-behavior programs: power, sample, signed_arithmetic",,
+representative_B05,B05,representative,v4,5,3633.393,2.784961,2.030065,0.024593,0.053814,"Equal program weight over structurally selected combined-behavior programs: power, sample, signed_arithmetic",,
+representative_B05,B05,representative,v5,5,3665.917,2.760253,2.012055,0.027926,0.069565,"Equal program weight over structurally selected combined-behavior programs: power, sample, signed_arithmetic",,
+representative_B05,B05,representative,v6.0,5,3665.917,2.760253,2.012055,0.027926,0.069565,"Equal program weight over structurally selected combined-behavior programs: power, sample, signed_arithmetic",,
+representative_B05,B05,representative,v6.1,5,3665.917,2.760253,2.012055,0.027926,0.069565,"Equal program weight over structurally selected combined-behavior programs: power, sample, signed_arithmetic",,
+micro_B05,B05,micro,v0,6,5839.628,1.229165,1.0,0.039017,0.113243,Equal program weight across isolated mechanism microbenchmarks.,,
+micro_B05,B05,micro,v1,6,5839.628,1.229165,1.0,0.039017,0.113243,Equal program weight across isolated mechanism microbenchmarks.,2.0909,BRANCH_OPTIMIZATION_REPORT.md
+micro_B05,B05,micro,v2,6,5783.39,1.241117,1.009724,0.040623,0.100963,Equal program weight across isolated mechanism microbenchmarks.,2.0876,BRANCH_OPTIMIZATION_REPORT.md
+micro_B05,B05,micro,v3,6,2160.69,3.322025,2.702668,0.033871,0.069277,Equal program weight across isolated mechanism microbenchmarks.,,
+micro_B05,B05,micro,v4,6,2160.69,3.322025,2.702668,0.033871,0.069277,Equal program weight across isolated mechanism microbenchmarks.,,
+micro_B05,B05,micro,v5,6,2168.413,3.310193,2.693042,0.027297,0.145115,Equal program weight across isolated mechanism microbenchmarks.,,
+micro_B05,B05,micro,v6.0,6,2168.413,3.310193,2.693042,0.027297,0.145115,Equal program weight across isolated mechanism microbenchmarks.,,
+micro_B05,B05,micro,v6.1,6,2168.413,3.310193,2.693042,0.027297,0.145115,Equal program weight across isolated mechanism microbenchmarks.,,

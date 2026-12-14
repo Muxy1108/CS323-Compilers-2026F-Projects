@@ -1,0 +1,30 @@
+--- native/A/cross_block_load_example.s
++++ native/B/cross_block_load_example.s
+@@ -86,13 +86,15 @@
+ .LBB1_5:                                # %while.end.1
+ 	movl	32(%rsp), %edi                  # 4-byte Reload
+ 	callq	write@PLT
+-	movl	$1, %edi
+-	callq	spl.fn.choose@PLT
+-	movl	%eax, %edi
++                                        # kill: def $ecx killed $eax
++	movq	24(%rsp), %rax                  # 8-byte Reload
++	movl	$9, (%rax)
++	movl	$9, %edi
+ 	callq	write@PLT
+-	xorl	%edi, %edi
+-	callq	spl.fn.choose@PLT
+-	movl	%eax, %edi
++                                        # kill: def $ecx killed $eax
++	movq	24(%rsp), %rax                  # 8-byte Reload
++	movl	$3, (%rax)
++	movl	$3, %edi
+ 	callq	write@PLT
+ 	xorl	%eax, %eax
+ 	addq	$40, %rsp
+@@ -114,5 +116,4 @@
+ 	.addrsig
+ 	.addrsig_sym read
+ 	.addrsig_sym write
+-	.addrsig_sym spl.fn.choose
+ 	.addrsig_sym spl.global.data

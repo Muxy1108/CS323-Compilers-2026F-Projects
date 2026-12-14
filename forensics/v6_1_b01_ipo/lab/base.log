@@ -1,0 +1,4 @@
+V1 {'PASS': 27}
+A {'PASS': 203}
+[PASS] public sample (all executions)
+A B01/A=1.00000 B02/A=1.00000 B03/A=1.00000 B04/A=1.00000 B05/A=1.00000 frozen/A=1.00000 frozen/V1=1.00482 

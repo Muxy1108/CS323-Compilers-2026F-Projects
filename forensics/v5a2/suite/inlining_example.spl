@@ -1,0 +1,16 @@
+int extra(int value) {
+    return value * 3 + 1;
+}
+
+int constant() {
+    return 40 + 2;
+}
+
+int main0() {
+    int value = read();
+    int scaled = value * 3;
+    write(scaled + extra(value));
+    write(extra(4));
+    write(constant());
+    return 0;
+}

@@ -1,0 +1,11 @@
+int ticks;
+int visitor(int n){
+    ticks=ticks+1;
+    if(n==0){write(ticks); return 17;}
+    write(n*10); return read();
+}
+int main0(){
+    int k=read();
+    visitor(k);visitor(0);write(visitor(k));write(ticks);
+    return 0;
+}
