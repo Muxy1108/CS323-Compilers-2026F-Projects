@@ -1,8 +1,0 @@
-
-int main0(){int n=read();int m=read();int i=0;int s=0;
-while(i<n){
- if(i%2==0){int tmp[350000];int x=i%31;tmp[x]=s+i;
-   if(i==m){write(tmp[x]);return 0;}s=tmp[x];}
- else {int other[131072];int y=i%53;other[y]=s-i;s=other[y];}
- i=i+1;
-}write(s);return 0;}

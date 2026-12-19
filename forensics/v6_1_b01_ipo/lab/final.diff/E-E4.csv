@@ -1,4 +1,0 @@
-program,category,binary_changed,gm,inputs,ir_instructions,asm_instructions,text_bytes,exe_bytes,loads,stores,geps,loop_loads,loop_stores,spill,reload,ptr_phi
-call_effects_example,untimed,1,,,-13,-12,-48,0,-3,-2,-3,-3,-2,-1,-4,0
-cfg_cse_example,untimed,1,,,-1,1,0,0,0,0,0,0,0,0,-1,0
-recursive_effect,B01,1,0.8865868063361988,134=0.87496 135=0.89837,-39,-66,-240,0,-2,-2,-2,-2,-2,-10,-14,0

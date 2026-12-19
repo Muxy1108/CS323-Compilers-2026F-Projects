@@ -1,5 +1,0 @@
-entry:
-  mul i32 %arg0, %arg0
-  call i32 @write(i32 1)
-  add i32 %v5, %v5
-  ret i32 %v15

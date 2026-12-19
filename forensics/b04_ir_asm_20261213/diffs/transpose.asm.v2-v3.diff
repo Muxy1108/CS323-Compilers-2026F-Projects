@@ -1,9 +1,0 @@
---- asm/v2-transpose.s
-+++ asm/v3-transpose.s
-@@ -1,5 +1,5 @@
- 	.text
--	.file	"v2-transpose.spl.ll"
-+	.file	"v3-transpose.spl.ll"
- 	.globl	main0                           # -- Begin function main0
- 	.p2align	4, 0x90
- 	.type	main0,@function

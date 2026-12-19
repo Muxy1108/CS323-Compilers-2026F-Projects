@@ -1,6 +1,0 @@
-
-struct Pair {int x; int y;};
-int main0(){int r=0; int s=0; int n=read();
- while(r<n){int temp[1024]; struct Pair p; p.x=r; p.y=s;
- temp[r%1024]=p.x+p.y; s=temp[r%1024]; r=r+1;}
- write(s);return 0;}

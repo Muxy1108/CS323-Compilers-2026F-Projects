@@ -1,7 +1,0 @@
-name,category,n,vsA,vsV1,worst_vsA,worst_id,worst_program
-A,B01,5,1.0,,1.0,006,specialization_loop
-B,B01,5,1.1219213741996574,,1.0,006,specialization_loop
-C,B01,5,1.2967747899661637,,1.041504854368932,007,multiblock_inline
-D,B01,5,1.3555422961277062,,1.041504854368932,007,multiblock_inline
-E,B01,5,1.3555422961277062,,1.041504854368932,007,multiblock_inline
-E4,B01,5,1.2967747899661637,,1.041504854368932,007,multiblock_inline

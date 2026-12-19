@@ -1,5 +1,0 @@
-
-int a[128];
-int main0(){int n=read();int starting=read();int i=starting;int j=0;int s=0;
-while(j<n){int k=i-starting; a[k]=j*3;s=s+a[k];i=i+1;j=j+1;}
-write(s);write(i);return 0;}

@@ -1,5 +1,0 @@
-Loop info for function 'main0':
-Loop at depth 1 containing: %while.body.2<header>,%while.body.4,%while.end.5<latch><exiting>,%block.inner.80,%block.body.81
-    Loop at depth 2 containing: %while.body.4<header><exiting>,%block.inner.80<latch>,%block.body.81
-        Loop at depth 3 containing: %block.inner.80<header><exiting>,%block.body.81<latch>
-Loop at depth 1 containing: %while.body.0<header><latch><exiting>

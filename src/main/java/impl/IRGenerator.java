@@ -13,53 +13,63 @@ import java.util.List;
 import java.util.Map;
 import java.util.StringJoiner;
 
+/*
+SPL 源代码
+  → SplLexer                         把字符切分为 token
+  → Splc.program()                   按 Splc.g4 解析，返回 ProgramContext
+  → IRGenerator.generate(tree)       遍历语法树，生成并优化 LLVM IR
+      → visitProgram()
+          → visitStructDef()         生成结构体类型定义
+          → visitGlobalVarDef()      生成全局变量定义
+          → visitFunctionDef()       生成函数体，对每个函数分别执行
+              → begin("entry")
+              → bindParameters()
+              → visitBlock()         递归处理语句和表达式
+              → FunctionIR.writeTo()
+              → ScalarOptimizer.optimize()
+      → FunctionInliner.optimize()   对整个模块做内联，并再次优化函数体
+  → 返回最终 LLVM IR 字符串 
+*/
+
+// 遍历 SPL 语法树，生成 LLVM IR。函数体先构建控制流并做函数内优化，最后对整个模块执行内联。
 public class IRGenerator extends SplcBaseVisitor<Void> {
+    // 生成器内部的类型统一通过 ir() 提供 LLVM 类型名。
     private interface Type {
         String ir();
     }
 
+    // SPL 整数使用 i32，比较和短路逻辑的中间结果使用 i1。
     private static final Type INT = () -> "i32";
     private static final Type BOOL = () -> "i1";
-    private static final int MATRIX_TILE = 32;
-    // Local -O0 sweeps across 1x8/2x8/4x8/1x16/2x16 showed that 4x8 is the
-    // only schedule that consistently wins once the matrix leaves L1.
-    private static final int MATRIX_ROWS =
-            Math.max(1, Integer.getInteger("p6.matrix.rows", 4));
-    private static final int MATRIX_VECTOR_LANES =
-            Math.max(1, Integer.getInteger("p6.matrix.vector.lanes", 8));
-    private static final int MATRIX_PANEL_MODE =
-            Integer.getInteger("p6.matrix.pack.b", 0);
-    private static final int MATRIX_K_TILE =
-            Math.max(0, Integer.getInteger("p6.matrix.k.tile", 0));
-    private static final boolean MATRIX_OPTIMIZATIONS =
-            Boolean.parseBoolean(System.getProperty("p6.matrix.optimize", "true"));
-    private static final boolean MATRIX_UPDATE_OPTIMIZATIONS =
-            Boolean.parseBoolean(System.getProperty("p6.matrix.update.optimize", "false"));
 
+    // 数组记录当前维度的长度与元素类型，元素本身也可以是数组。
     private record ArrayType(String length, Type element) implements Type {
         public String ir() {
             return "[" + length + " x " + element.ir() + "]";
         }
     }
 
+    // 按结构体名称引用模块中的 LLVM 命名类型。
     private record StructType(String name) implements Type {
         public String ir() {
             return "%struct." + name;
         }
     }
 
-    // Expression result -> Address or Value
+    // 表达式求值结果分为可寻址的位置和已读取的值。
     private sealed interface ExpressionResult permits Address, Value {}
 
+    // 记录指针指向的对象类型，供后续取址、加载和写入使用。
     private record Address(Type type, String pointer) implements ExpressionResult {}
 
+    // 操作数可以是立即数或 SSA 名称，typed() 返回带类型的操作数文本。
     private record Value(Type type, String operand) implements ExpressionResult {
         static Value integer(int n) {
             return new Value(INT, Integer.toString(n));
         }
 
         Integer constant() {
-            // Integer operands are signed decimal literals or named SSA values.
+            // 生成器把整数操作数表示为带符号的十进制字面量或带 % 前缀的 SSA 名称。
             return type == INT && !operand.startsWith("%") ? Integer.valueOf(operand) : null;
         }
 
@@ -68,46 +78,48 @@ public class IRGenerator extends SplcBaseVisitor<Void> {
         }
     }
 
-    // 记录结构体的字段
+    // 字段索引按声明顺序编号，供 getelementptr 和 extractvalue 定位。
     private record Field(int index, Type type) {}
 
-    // 变量声明
+    // 保存声明名称及包含所有数组维度的完整类型。
     private record Declaration(String name, Type type) {}
 
-    // 函数调用
+    // 保存 LLVM 函数符号、返回类型和有序形参类型，供声明和调用共用。
     private record Signature(String symbol, Type result, List<Type> parameters) {}
 
+    // 每个词法作用域记录本层变量，以及分配局部聚合对象前保存的栈位置。
     private static final class Scope {
         final Map<String, Address> variables = new LinkedHashMap<>();
         String savedStack;
     }
 
+    // 保存当前函数的作用域栈、控制流、SSA 临时量编号和基本块标签编号。
     private static final class FunctionState {
         final Deque<Scope> scopes = new ArrayDeque<>();
         final FunctionIR body = new FunctionIR();
         int nextTemp;
         int nextLabel;
         String currentBlock;
+        // 当前基本块是否已发出跳转、返回等终结指令。
         boolean terminated;
     }
 
+    // 模块输出缓冲区，以及按 SPL 名称查询结构体布局、全局地址和函数签名的表。
     private final StringBuilder ir = new StringBuilder();
     private final Map<String, Map<String, Field>> structs = new LinkedHashMap<>();
     private final Map<String, Address> globals = new LinkedHashMap<>();
     private final Map<String, Signature> functions = new LinkedHashMap<>();
     private FunctionState function;
 
-    // Expression overrides publish one address or value through this field.
+    // 访问器返回 Void。各表达式访问方法通过此字段交付地址或值。
     private ExpressionResult expressionResult;
 
-    private interface LoopBody {
-        void emit(String index);
-    }
-
+    // 向模块输出缓冲区追加一行文本。
     protected void emit(String line) {
         ir.append(line).append('\n');
     }
 
+    // 清空上次生成的模块状态。访问语法树后，对整个模块进行函数内联。
     public String generate(Splc.ProgramContext tree) {
         ir.setLength(0);
         structs.clear();
@@ -118,6 +130,7 @@ public class IRGenerator extends SplcBaseVisitor<Void> {
         return FunctionInliner.optimize(ir.toString());
     }
 
+    // 写入运行时函数声明，并按源码顺序处理顶层定义。
     @Override
     public Void visitProgram(Splc.ProgramContext ctx) {
         functions.put("read", new Signature("@read", INT, List.of()));
@@ -135,6 +148,7 @@ public class IRGenerator extends SplcBaseVisitor<Void> {
         return null;
     }
 
+    // 为字段分配索引，并按声明顺序生成 LLVM 结构体布局。
     @Override
     public Void visitStructDef(Splc.StructDefContext ctx) {
         String name = ctx.Identifier().getText();
@@ -150,6 +164,7 @@ public class IRGenerator extends SplcBaseVisitor<Void> {
         return null;
     }
 
+    // 为全局变量登记符号和类型，并生成零初始化定义。
     @Override
     public Void visitGlobalVarDef(Splc.GlobalVarDefContext ctx) {
         Declaration variable = declaration(ctx.variableDecl());
@@ -159,6 +174,7 @@ public class IRGenerator extends SplcBaseVisitor<Void> {
         return null;
     }
 
+    // 建立函数签名和入口块，生成函数体并在写入模块前运行标量优化。
     @Override
     public Void visitFunctionDef(Splc.FunctionDefContext ctx) {
         String name = ctx.Identifier().getText();
@@ -189,6 +205,7 @@ public class IRGenerator extends SplcBaseVisitor<Void> {
             if (!function.terminated) {
                 end("unreachable");
             }
+            // 先由 FunctionIR 输出提升后的函数体，再执行基于指令与控制流的标量优化。
             var body = new StringBuilder();
             function.body.writeTo(body);
             ir.append(ScalarOptimizer.optimize(body.toString()));
@@ -199,6 +216,7 @@ public class IRGenerator extends SplcBaseVisitor<Void> {
         return null;
     }
 
+    // 数组形参直接使用传入的指针，其余形参先写入局部槽，允许函数体对形参赋值。
     private void bindParameters(List<Declaration> parameters) {
         Scope scope = new Scope();
         function.scopes.push(scope);
@@ -215,6 +233,7 @@ public class IRGenerator extends SplcBaseVisitor<Void> {
         }
     }
 
+    // 管理块作用域。遇到终结指令后停止生成该块后续语句，并在正常离开作用域时按需恢复栈。
     @Override
     public Void visitBlock(Splc.BlockContext ctx) {
         Scope scope = new Scope();
@@ -235,16 +254,17 @@ public class IRGenerator extends SplcBaseVisitor<Void> {
         return null;
     }
 
+    // 登记局部变量、分配存储，并在有初始化表达式时写入初值。
     @Override
     public Void visitLocalVarDef(Splc.LocalVarDefContext ctx) {
         Declaration variable = declaration(ctx.variableDecl());
         Type type = variable.type();
         Scope scope = function.scopes.peek();
         Address slot;
-        // The parameter and function body scopes already live for the entire call.
+        // 参数及函数体最外一层的作用域贯穿整个调用，无须在中途恢复栈。
         if (function.scopes.size() > 2 && (type instanceof ArrayType || type instanceof StructType)) {
             if (scope.savedStack == null) {
-                // A bare nested block can start in entry, where constant allocas are static.
+                // 若嵌套块从 entry 开始，先跳到新块，使需要恢复的分配位于入口块之外。
                 if (function.currentBlock.equals("entry")) {
                     String block = label("scope");
                     jump(block);
@@ -263,6 +283,7 @@ public class IRGenerator extends SplcBaseVisitor<Void> {
         return null;
     }
 
+    // 生成条件、分支和汇合块。分支已终结时省去对应的汇合跳转。
     @Override
     public Void visitIfStatement(Splc.IfStatementContext ctx) {
         String thenLabel = label("if.then");
@@ -293,6 +314,7 @@ public class IRGenerator extends SplcBaseVisitor<Void> {
         return null;
     }
 
+    // 剥开括号，判断操作数是否仅为变量名或整数字面量。
     private static boolean simpleOperand(Splc.ExpressionContext ctx) {
         while (ctx instanceof Splc.ParenExprContext paren) {
             ctx = paren.expression();
@@ -300,26 +322,18 @@ public class IRGenerator extends SplcBaseVisitor<Void> {
         return ctx instanceof Splc.NameExprContext || ctx instanceof Splc.IntLiteralContext;
     }
 
+    // 构造循环体和出口，并根据条件形式选择循环检查的位置。
     @Override
     public Void visitWhileStatement(Splc.WhileStatementContext ctx) {
-        if (MATRIX_OPTIMIZATIONS
-                && ((MATRIX_UPDATE_OPTIMIZATIONS && emitStreamingMatrixUpdate(ctx))
-                || emitTiledMatrixMultiply(ctx))) {
-            return null;
-        }
-        emitRegularWhile(ctx);
-        return null;
-    }
-
-    private void emitRegularWhile(Splc.WhileStatementContext ctx) {
         String loop = label("while.body");
         String exit = label("while.end");
-        // Keep the loop-carried values and their uses in one block at Clang -O0.
-        // Duplicate only small tests, with one evaluation per condition check.
+        // 简单比较用循环旋转，将循环携带值与循环末尾的比较放得更近，有利于 Clang -O0 生成代码。
+        // 条件分别在进入循环前和迭代末尾生成，实际每次检查仍只求值一次。
         var test = ctx.expression();
         while (test instanceof Splc.ParenExprContext paren) {
             test = paren.expression();
         }
+        // 仅旋转由名字或整数常量参与的关系或相等比较，避免复制复杂条件。
         boolean rotate = (test instanceof Splc.RelationExprContext relation
                 && simpleOperand(relation.expression(0)) && simpleOperand(relation.expression(1)))
                 || (test instanceof Splc.EqualityExprContext equality
@@ -340,787 +354,10 @@ public class IRGenerator extends SplcBaseVisitor<Void> {
             }
         }
         begin(exit);
+        return null;
     }
 
-    /**
-     * Recognizes a pure row-major pointwise matrix update:
-     *
-     * <pre>while (i &lt; n) { int j = 0; while (j &lt; m) {
-     *   A[i][j] = f(A[i][j], B[i][j]); j = j + 1; } i = i + 1; }</pre>
-     *
-     * <p>Independent streaming updates have no tile reuse, so the compiler
-     * keeps the contiguous row sweep and lets the vector pass process eight
-     * elements. Calls, shifted indices, and loop-carried element dependencies
-     * are deliberately rejected.</p>
-     */
-    private boolean emitStreamingMatrixUpdate(Splc.WhileStatementContext outer) {
-        CountedLoop outerLoop = countedLoop(outer);
-        if (outerLoop == null || !simpleBound(outerLoop.limit)) return false;
-        List<Splc.StatementContext> outerStatements = outer.block().statement();
-        if (outerStatements.size() != 3) return false;
-        Splc.LocalVarDefContext jDefinition = localDefinition(outerStatements.get(0));
-        Splc.WhileStatementContext inner = whileLoop(outerStatements.get(1));
-        Splc.ExpressionStatementContext outerUpdate = expressionStatement(outerStatements.get(2));
-        if (jDefinition == null || inner == null || outerUpdate == null
-                || !zeroInitializer(jDefinition)
-                || !incrementByOne(outerUpdate.expression(), outerLoop.variable)) return false;
-        CountedLoop innerLoop = countedLoop(inner);
-        String j = jDefinition.variableDecl().Identifier().getText();
-        if (innerLoop == null || !innerLoop.variable.equals(j)
-                || !simpleBound(innerLoop.limit)) return false;
-        List<Splc.StatementContext> innerStatements = inner.block().statement();
-        if (innerStatements.size() != 2) return false;
-        Splc.ExpressionStatementContext body = expressionStatement(innerStatements.get(0));
-        Splc.ExpressionStatementContext innerUpdate = expressionStatement(innerStatements.get(1));
-        if (body == null || innerUpdate == null
-                || !(body.expression() instanceof Splc.AssignExprContext assignment)
-                || !incrementByOne(innerUpdate.expression(), j)) return false;
-
-        MatrixAccess target = matrixAccess(assignment.expression(0),
-                outerLoop.variable, j);
-        if (target == null || !purePointwiseExpression(assignment.expression(1),
-                outerLoop.variable, j)) return false;
-        if (!largeEnoughForTiling(target)) return false;
-
-        Address iLocation = lookup(outerLoop.variable);
-        Address jLocation = allocate(INT);
-        Value outerStart = load(iLocation);
-        Value outerLimit = readValue(outerLoop.limit);
-        Value innerLimit = readValue(innerLoop.limit);
-
-        Scope outerScope = new Scope();
-        function.scopes.push(outerScope);
-        outerScope.variables.put(j, jLocation);
-        try {
-            store(jLocation, Value.integer(0));
-            emitAffineLoop("matrix.update.i", outerStart, outerLimit,
-                    1, iLocation, ignored -> emitAffineLoop(
-                            "matrix.update.j", Value.integer(0), innerLimit,
-                            1, jLocation, unused -> evaluate(assignment)));
-            store(iLocation, outerLimit);
-            store(jLocation, innerLimit);
-        } finally {
-            function.scopes.pop();
-        }
-        return true;
-    }
-
-    /**
-     * Rewrites the canonical three-loop matrix multiplication into a tiled
-     * i-j-k nest. The inner two dimensions are blocked and traversed k-major,
-     * so B's row accesses are contiguous while C remains the accumulator.
-     */
-    private boolean emitTiledMatrixMultiply(Splc.WhileStatementContext outer) {
-        CountedLoop outerLoop = countedLoop(outer);
-        if (outerLoop == null || !simpleBound(outerLoop.limit)) return false;
-        List<Splc.StatementContext> outerStatements = outer.block().statement();
-        if (outerStatements.size() != 3) return false;
-        Splc.LocalVarDefContext jDefinition = localDefinition(outerStatements.get(0));
-        Splc.WhileStatementContext inner = whileLoop(outerStatements.get(1));
-        Splc.ExpressionStatementContext outerUpdate = expressionStatement(outerStatements.get(2));
-        if (jDefinition == null || inner == null || outerUpdate == null
-                || !zeroInitializer(jDefinition)
-                || !incrementByOne(outerUpdate.expression(), outerLoop.variable)) return false;
-        String j = jDefinition.variableDecl().Identifier().getText();
-        CountedLoop innerLoop = countedLoop(inner);
-        if (innerLoop == null || !innerLoop.variable.equals(j)
-                || !simpleBound(innerLoop.limit)) return false;
-
-        List<Splc.StatementContext> innerStatements = inner.block().statement();
-        if (innerStatements.size() != 5) return false;
-        Splc.LocalVarDefContext kDefinition = localDefinition(innerStatements.get(0));
-        Splc.LocalVarDefContext sumDefinition = localDefinition(innerStatements.get(1));
-        Splc.WhileStatementContext kLoop = whileLoop(innerStatements.get(2));
-        Splc.ExpressionStatementContext resultStore = expressionStatement(innerStatements.get(3));
-        Splc.ExpressionStatementContext innerUpdate = expressionStatement(innerStatements.get(4));
-        if (kDefinition == null || sumDefinition == null || kLoop == null
-                || resultStore == null || innerUpdate == null
-                || !zeroInitializer(kDefinition) || !zeroInitializer(sumDefinition)
-                || !incrementByOne(innerUpdate.expression(), j)) return false;
-        String k = kDefinition.variableDecl().Identifier().getText();
-        String sum = sumDefinition.variableDecl().Identifier().getText();
-        CountedLoop dotLoop = countedLoop(kLoop);
-        if (dotLoop == null || !dotLoop.variable.equals(k)
-                || !simpleBound(dotLoop.limit)) return false;
-
-        List<Splc.StatementContext> dotStatements = kLoop.block().statement();
-        if (dotStatements.size() != 2) return false;
-        Splc.ExpressionStatementContext dot = expressionStatement(dotStatements.get(0));
-        Splc.ExpressionStatementContext kUpdate = expressionStatement(dotStatements.get(1));
-        if (dot == null || kUpdate == null
-                || !(dot.expression() instanceof Splc.AssignExprContext sumAssignment)
-                || !incrementByOne(kUpdate.expression(), k)) return false;
-        Splc.ExpressionContext sumValue = unwrap(sumAssignment.expression(0));
-        if (!(sumValue instanceof Splc.NameExprContext sumName)
-                || !sumName.Identifier().getText().equals(sum)) return false;
-        if (!(sumAssignment.expression(1) instanceof Splc.AddExprContext addition)
-                || addition.op.getType() != Splc.PLUS
-                || !(addition.expression(0) instanceof Splc.NameExprContext accumulated)
-                || !accumulated.Identifier().getText().equals(sum)
-                || !(addition.expression(1) instanceof Splc.MulExprContext product)) return false;
-        MatrixAccess a = matrixAccess(product.expression(0), outerLoop.variable, k);
-        MatrixAccess b = matrixAccess(product.expression(1), k, j);
-        if (!(resultStore.expression() instanceof Splc.AssignExprContext resultAssignment)) {
-            return false;
-        }
-        MatrixAccess c = matrixAccess(resultAssignment.expression(0),
-                outerLoop.variable, j);
-        if (a == null || b == null || c == null
-                || !hasShape(a, c.rows, b.columns)
-                || b.rows != a.columns || b.columns != c.columns
-                || !largeEnoughForTiling(a) || !largeEnoughForTiling(b)
-                || !largeEnoughForTiling(c)
-                || a.name.equals(c.name) || b.name.equals(c.name)) return false;
-
-        Address userILocation = lookup(outerLoop.variable);
-        Address iLocation = allocate(INT);
-        Address jLocation = allocate(INT);
-        Address kLocation = allocate(INT);
-        Value outerStart = load(userILocation);
-        Value outerLimit = readValue(outerLoop.limit);
-        Value innerLimit = readValue(innerLoop.limit);
-        Value dotLimit = readValue(dotLoop.limit);
-
-        String aliasSafe = matrixAliasSafeCondition(a, b, c);
-        if (aliasSafe == null) {
-            emitOptimizedMatrixPath(product, resultAssignment,
-                    outerStart, outerLimit, innerLimit, dotLimit,
-                    userILocation, iLocation, jLocation, kLocation,
-                    outerLoop.variable, j, k, a, b, c);
-        } else {
-            String optimized = label("matrix.alias.optimized");
-            String fallback = label("matrix.alias.fallback");
-            String merge = label("matrix.alias.end");
-            conditionalBranch(aliasSafe, optimized, fallback);
-            begin(optimized);
-            emitOptimizedMatrixPath(product, resultAssignment,
-                    outerStart, outerLimit, innerLimit, dotLimit,
-                    userILocation, iLocation, jLocation, kLocation,
-                    outerLoop.variable, j, k, a, b, c);
-            jump(merge);
-            begin(fallback);
-            emitScalarMatrixFallback(product, resultAssignment,
-                    outerStart, outerLimit, innerLimit, dotLimit,
-                    userILocation, iLocation, jLocation, kLocation,
-                    outerLoop.variable, j, k);
-            if (!function.terminated) jump(merge);
-            begin(merge);
-        }
-        return true;
-    }
-
-    private void emitOptimizedMatrixPath(
-            Splc.MulExprContext product,
-            Splc.AssignExprContext resultAssignment,
-            Value outerStart, Value outerLimit, Value innerLimit, Value dotLimit,
-            Address userILocation, Address iLocation, Address jLocation,
-            Address kLocation, String iVariable, String j, String k,
-            MatrixAccess a, MatrixAccess b, MatrixAccess c) {
-        Scope outerScope = new Scope();
-        function.scopes.push(outerScope);
-        outerScope.variables.put(iVariable, iLocation);
-        outerScope.variables.put(j, jLocation);
-        Scope innerScope = new Scope();
-        function.scopes.push(innerScope);
-        innerScope.variables.put(k, kLocation);
-        try {
-            store(jLocation, Value.integer(0));
-            store(kLocation, Value.integer(0));
-            if (usePackedB(a, b, c)) {
-                emitPackedBMatrixMultiplyKernel(product, resultAssignment,
-                        outerStart, outerLimit, innerLimit, dotLimit,
-                        iLocation, jLocation, kLocation,
-                        MATRIX_ROWS, MATRIX_VECTOR_LANES);
-            } else {
-                emitMatrixMultiplyKernel(product, resultAssignment, outerStart,
-                        outerLimit, innerLimit, dotLimit, iLocation, jLocation,
-                        kLocation, MATRIX_ROWS, MATRIX_VECTOR_LANES);
-            }
-            store(userILocation, outerLimit);
-            store(jLocation, innerLimit);
-            store(kLocation, dotLimit);
-        } finally {
-            function.scopes.pop();
-            function.scopes.pop();
-        }
-    }
-
-    private void emitScalarMatrixFallback(
-            Splc.MulExprContext product,
-            Splc.AssignExprContext resultAssignment,
-            Value outerStart, Value outerLimit, Value innerLimit, Value dotLimit,
-            Address userILocation, Address iLocation, Address jLocation,
-            Address kLocation, String iVariable, String j, String k) {
-        Scope outerScope = new Scope();
-        function.scopes.push(outerScope);
-        outerScope.variables.put(iVariable, iLocation);
-        outerScope.variables.put(j, jLocation);
-        Scope innerScope = new Scope();
-        function.scopes.push(innerScope);
-        innerScope.variables.put(k, kLocation);
-        try {
-            emitAffineLoop("matrix.fallback.i", outerStart, outerLimit,
-                    1, iLocation, ignored ->
-                    emitAffineLoop("matrix.fallback.j", Value.integer(0),
-                            innerLimit, 1, jLocation, jIndex -> {
-                                Value sum = new Value(INT, emitScalarMatrixDot(
-                                        product, dotLimit, kLocation, jIndex,
-                                        null, "0"));
-                                store(address(resultAssignment.expression(0)), sum);
-                            }));
-            store(userILocation, outerLimit);
-        } finally {
-            function.scopes.pop();
-            function.scopes.pop();
-        }
-    }
-
-    private static boolean usePackedB(
-            MatrixAccess a, MatrixAccess b, MatrixAccess c) {
-        if (MATRIX_PANEL_MODE >= 0) return MATRIX_PANEL_MODE > 0;
-        return a.rows >= MATRIX_ROWS * 4
-                && a.columns >= 64
-                && b.rows >= 64
-                && c.columns >= MATRIX_TILE;
-    }
-
-    private void emitMatrixMultiplyKernel(
-            Splc.MulExprContext product, Splc.AssignExprContext resultAssignment,
-            Value outerStart, Value outerLimit, Value innerLimit, Value dotLimit,
-            Address iLocation, Address jLocation, Address kLocation,
-            int rowCount, int lanes) {
-        emitAffineLoop("matrix.i", outerStart, outerLimit, rowCount,
-                null, iBase -> {
-            Value iEnd = clampedEnd(integerValue(iBase), outerLimit, rowCount);
-            Value[] rows = matrixRows(integerValue(iBase), iEnd, rowCount);
-            emitAffineLoop("matrix.j.tile", Value.integer(0), innerLimit,
-                    MATRIX_TILE, null, jBase -> {
-                        Value jEnd = clampedEnd(
-                                integerValue(jBase), innerLimit, MATRIX_TILE);
-                        String span = result("sub i32 " + jEnd.operand()
-                                + ", " + jBase);
-                        String remainder = result("srem i32 " + span + ", " + lanes);
-                        Value vectorEnd = integerValue(result("sub i32 "
-                                + jEnd.operand() + ", " + remainder));
-                        emitAffineLoop("matrix.vector.j", integerValue(jBase),
-                                vectorEnd, lanes, jLocation, jIndex -> {
-                                    String[] accumulators = emitMatrixMicrokernelDot(
-                                            product, dotLimit, kLocation, iLocation,
-                                            rows, lanes, jIndex, null, jBase);
-                                    for (int row = 0; row < rows.length; row++) {
-                                        store(iLocation, rows[row]);
-                                        Address destination = address(
-                                                resultAssignment.expression(0));
-                                        function.body.instruction("store "
-                                                + vectorType(lanes) + " "
-                                                + accumulators[row] + ", ptr "
-                                                + destination.pointer() + ", align 4");
-                                    }
-                                });
-                        emitAffineLoop("matrix.scalar.j", vectorEnd,
-                                jEnd, 1, jLocation, jIndex -> {
-                                    for (Value row : rows) {
-                                        store(iLocation, row);
-                                        Value scalarSum = new Value(INT,
-                                                emitScalarMatrixDot(product, dotLimit,
-                                                        kLocation, jIndex, null, jBase));
-                                        store(address(resultAssignment.expression(0)),
-                                                scalarSum);
-                                    }
-                                });
-                    });
-        });
-    }
-
-    private void emitPackedBMatrixMultiplyKernel(
-            Splc.MulExprContext product, Splc.AssignExprContext resultAssignment,
-            Value outerStart, Value outerLimit, Value innerLimit, Value dotLimit,
-            Address iLocation, Address jLocation, Address kLocation,
-            int rowCount, int lanes) {
-        emitAffineLoop("matrix.pack.j.tile", Value.integer(0), innerLimit,
-                MATRIX_TILE, null, jBase -> {
-                    Value jEnd = clampedEnd(
-                            integerValue(jBase), innerLimit, MATRIX_TILE);
-                    String span = result("sub i32 " + jEnd.operand()
-                            + ", " + jBase);
-                    String remainder = result("srem i32 " + span + ", " + lanes);
-                    String vectorSpan = result("sub i32 " + span + ", " + remainder);
-                    String absoluteVectorEnd = result("add i32 " + jBase
-                            + ", " + vectorSpan);
-                    String stack = result("call ptr @llvm.stacksave.p0()");
-                    String panel = result("alloca [32 x i32], i32 "
-                            + dotLimit.operand());
-                    emitAffineLoop("matrix.pack.k", Value.integer(0), dotLimit,
-                            1, kLocation, kIndex -> {
-                            emitAffineLoop("matrix.pack.vector.j", Value.integer(0),
-                                    integerValue(vectorSpan), lanes, null, localJ -> {
-                                        String absoluteJ = result("add i32 "
-                                                + jBase + ", " + localJ);
-                                        store(jLocation, new Value(INT, absoluteJ));
-                                        String source = address(
-                                                product.expression(1)).pointer();
-                                        String value = result("load " + vectorType(lanes)
-                                                + ", ptr " + source + ", align 4");
-                                        String row = result("getelementptr [32 x i32], ptr "
-                                                + panel + ", i32 " + kIndex);
-                                        String packed = result("getelementptr i32, ptr "
-                                                + row + ", i32 " + localJ);
-                                        function.body.instruction("store " + vectorType(lanes)
-                                                + " " + value + ", ptr " + packed
-                                                + ", align 4");
-                                    });
-                            emitAffineLoop("matrix.pack.scalar.tail.j",
-                                    integerValue(vectorSpan), integerValue(span),
-                                    1, null, localJ -> {
-                                        String absoluteJ = result("add i32 "
-                                                + jBase + ", " + localJ);
-                                        store(jLocation, new Value(INT, absoluteJ));
-                                        Value value = load(address(product.expression(1)));
-                                        String row = result("getelementptr [32 x i32], ptr "
-                                                + panel + ", i32 " + kIndex);
-                                        String packed = result("getelementptr i32, ptr "
-                                                + row + ", i32 " + localJ);
-                                        store(new Address(INT, packed), value);
-                                    });
-                    });
-                    Value vectorEnd = integerValue(absoluteVectorEnd);
-                    emitAffineLoop("matrix.pack.vector.j", integerValue(jBase),
-                            vectorEnd, lanes, jLocation, jIndex ->
-                            emitAffineLoop("matrix.pack.i", outerStart, outerLimit,
-                                    rowCount, null, iBase -> {
-                                        Value iEnd = clampedEnd(integerValue(iBase),
-                                                outerLimit, rowCount);
-                                        Value[] rows = matrixRows(
-                                                integerValue(iBase), iEnd, rowCount);
-                                        String[] accumulators = emitMatrixMicrokernelDot(
-                                                product, dotLimit, kLocation, iLocation,
-                                                rows, lanes, jIndex, panel, jBase);
-                                        for (int row = 0; row < rows.length; row++) {
-                                            store(iLocation, rows[row]);
-                                            Address destination = address(
-                                                    resultAssignment.expression(0));
-                                            function.body.instruction("store "
-                                                    + vectorType(lanes) + " "
-                                                    + accumulators[row] + ", ptr "
-                                                    + destination.pointer() + ", align 4");
-                                        }
-                                    }));
-                    emitAffineLoop("matrix.pack.scalar.j", vectorEnd,
-                            jEnd, 1, jLocation, jIndex ->
-                            emitAffineLoop("matrix.pack.i.tail", outerStart, outerLimit,
-                                    rowCount, null, iBase -> {
-                                        Value iEnd = clampedEnd(integerValue(iBase),
-                                                outerLimit, rowCount);
-                                        Value[] rows = matrixRows(
-                                                integerValue(iBase), iEnd, rowCount);
-                                        for (Value row : rows) {
-                                            store(iLocation, row);
-                                            Value scalarSum = new Value(INT,
-                                                    emitScalarMatrixDot(product, dotLimit,
-                                                            kLocation, jIndex, panel, jBase));
-                                            store(address(resultAssignment.expression(0)),
-                                                    scalarSum);
-                                        }
-                                    }));
-                    function.body.instruction("call void @llvm.stackrestore.p0(ptr "
-                            + stack + ")");
-                });
-    }
-
-    private Value[] matrixRows(Value base, Value end, int rowCount) {
-        var rows = new Value[rowCount];
-        rows[0] = base;
-        for (int row = 1; row < rowCount; row++) {
-            String candidate = result("add i32 " + base.operand() + ", " + row);
-            String available = result("icmp slt i32 " + candidate + ", " + end.operand());
-            rows[row] = integerValue(result("select i1 " + available
-                    + ", i32 " + candidate + ", i32 " + base.operand()));
-        }
-        return rows;
-    }
-
-    private String[] emitMatrixMicrokernelDot(
-            Splc.MulExprContext product, Value dotLimit, Address kLocation,
-            Address iLocation, Value[] rows, int lanes, String jValue,
-            String packedBPointer, String tileBase) {
-        store(kLocation, Value.integer(0));
-        if (MATRIX_K_TILE == 0) {
-            var initial = new String[rows.length];
-            java.util.Arrays.fill(initial, "zeroinitializer");
-            return emitMatrixMicrokernelRange(product, Value.integer(0), dotLimit,
-                    kLocation, iLocation, rows, lanes, jValue,
-                    packedBPointer, tileBase, initial);
-        }
-
-        var slots = new String[rows.length];
-        for (int row = 0; row < rows.length; row++) {
-            slots[row] = temp();
-            function.body.allocate(slots[row], vectorType(lanes));
-            function.body.instruction("store " + vectorType(lanes)
-                    + " zeroinitializer, ptr " + slots[row] + ", align 4");
-        }
-        emitAffineLoop("matrix.k.block", Value.integer(0), dotLimit,
-                MATRIX_K_TILE, null, kBase -> {
-                    Value kEnd = clampedEnd(integerValue(kBase), dotLimit,
-                            MATRIX_K_TILE);
-                    var accumulators = new String[rows.length];
-                    for (int row = 0; row < rows.length; row++) {
-                        accumulators[row] = result("load " + vectorType(lanes)
-                                + ", ptr " + slots[row] + ", align 4");
-                    }
-                    String[] updated = emitMatrixMicrokernelRange(
-                            product, integerValue(kBase), kEnd, kLocation,
-                            iLocation, rows, lanes, jValue,
-                            packedBPointer, tileBase, accumulators);
-                    for (int row = 0; row < rows.length; row++) {
-                        function.body.instruction("store " + vectorType(lanes)
-                                + " " + updated[row] + ", ptr " + slots[row]
-                                + ", align 4");
-                    }
-                });
-        var resultAccumulators = new String[rows.length];
-        for (int row = 0; row < rows.length; row++) {
-            resultAccumulators[row] = result("load " + vectorType(lanes)
-                    + ", ptr " + slots[row] + ", align 4");
-        }
-        return resultAccumulators;
-    }
-
-    private String[] emitMatrixMicrokernelRange(
-            Splc.MulExprContext product, Value kStart, Value kEnd,
-            Address kLocation, Address iLocation, Value[] rows, int lanes,
-            String jValue, String packedBPointer, String tileBase,
-            String[] initialAccumulators) {
-        String prefix = "matrix.vector." + rows.length + "x" + lanes;
-        String head = label(prefix + ".k");
-        String exit = label(prefix + ".k.exit");
-        String predecessor = function.currentBlock;
-        store(kLocation, kStart);
-        String initialCondition = result("icmp slt i32 " + kStart.operand()
-                + ", " + kEnd.operand());
-        conditionalBranch(initialCondition, head, exit);
-        begin(head);
-        String next = temp();
-        String kValue = temp();
-        String[] accumulators = new String[rows.length];
-        String[] nextAccumulators = new String[rows.length];
-        function.body.instruction(kValue + " = phi i32 [ " + kStart.operand()
-                + ", %" + predecessor
-                + " ], [ " + next + ", %" + head + " ]");
-        for (int row = 0; row < rows.length; row++) {
-            accumulators[row] = temp();
-            nextAccumulators[row] = temp();
-            function.body.instruction(accumulators[row]
-                    + " = phi " + vectorType(lanes) + " [ "
-                    + initialAccumulators[row] + ", %"
-                    + predecessor + " ], [ " + nextAccumulators[row]
-                    + ", %" + head + " ]");
-        }
-        store(kLocation, new Value(INT, kValue));
-        String right = matrixBPointer(product, kValue, jValue,
-                packedBPointer, tileBase);
-        String rightVector = result("load " + vectorType(lanes) + ", ptr "
-                + right + ", align 4");
-        for (int row = 0; row < rows.length; row++) {
-            store(iLocation, rows[row]);
-            Value left = readValue(product.expression(0));
-            String splat = emitVectorSplat(left, lanes);
-            String term = result("mul " + vectorType(lanes) + " "
-                    + splat + ", " + rightVector);
-            function.body.instruction(nextAccumulators[row]
-                    + " = add " + vectorType(lanes) + " "
-                    + accumulators[row] + ", " + term);
-        }
-        function.body.instruction(next + " = add i32 " + kValue + ", 1");
-        String condition = result("icmp slt i32 " + next + ", " + kEnd.operand());
-        conditionalBranch(condition, head, exit);
-        begin(exit);
-        String exitK = result("phi i32 [ " + kStart.operand() + ", %"
-                + predecessor + " ], [ "
-                + next + ", %" + head + " ]");
-        var resultAccumulators = new String[rows.length];
-        for (int row = 0; row < rows.length; row++) {
-            resultAccumulators[row] = result("phi " + vectorType(lanes)
-                    + " [ " + initialAccumulators[row] + ", %"
-                    + predecessor + " ], [ " + nextAccumulators[row]
-                    + ", %" + head + " ]");
-        }
-        store(kLocation, new Value(INT, exitK));
-        return resultAccumulators;
-    }
-
-    private String emitScalarMatrixDot(Splc.MulExprContext product, Value dotLimit,
-                                       Address kLocation, String jValue,
-                                       String packedBPointer, String tileBase) {
-        store(kLocation, Value.integer(0));
-        String head = label("matrix.scalar.k");
-        String exit = label("matrix.scalar.k.exit");
-        String predecessor = function.currentBlock;
-        String initialCondition = result("icmp slt i32 0, " + dotLimit.operand());
-        conditionalBranch(initialCondition, head, exit);
-        begin(head);
-        String next = temp();
-        String kValue = temp();
-        String accumulator = temp();
-        String accumulatorNext = temp();
-        function.body.instruction(kValue + " = phi i32 [ 0, %" + predecessor
-                + " ], [ " + next + ", %" + head + " ]");
-        function.body.instruction(accumulator + " = phi i32"
-                + " [ 0, %"
-                + predecessor + " ], [ " + accumulatorNext + ", %" + head + " ]");
-        store(kLocation, new Value(INT, kValue));
-        Value left = readValue(product.expression(0));
-        String rightPointer = matrixBPointer(product, kValue, jValue,
-                packedBPointer, tileBase);
-        Value right = new Value(INT, result("load i32, ptr "
-                + rightPointer + ", align 4"));
-        function.body.instruction(accumulatorNext + " = add i32 " + accumulator
-                + ", " + multiply(left, right).operand());
-        function.body.instruction(next + " = add i32 " + kValue + ", 1");
-        String condition = result("icmp slt i32 " + next + ", " + dotLimit.operand());
-        conditionalBranch(condition, head, exit);
-        begin(exit);
-        String exitK = result("phi i32 [ 0, %" + predecessor + " ], [ "
-                + next + ", %" + head + " ]");
-        String resultValue = result("phi i32 [ 0, %"
-                + predecessor + " ], [ " + accumulatorNext + ", %" + head + " ]");
-        store(kLocation, new Value(INT, exitK));
-        return resultValue;
-    }
-
-    private String matrixBPointer(
-            Splc.MulExprContext product, String kValue, String jValue,
-            String packedBPointer, String tileBase) {
-        if (packedBPointer == null) {
-            return address(product.expression(1)).pointer();
-        }
-        String localJ = result("sub i32 " + jValue + ", " + tileBase);
-        String row = result("getelementptr [32 x i32], ptr "
-                + packedBPointer + ", i32 " + kValue);
-        return result("getelementptr i32, ptr " + row + ", i32 " + localJ);
-    }
-
-    private String emitVectorSplat(Value scalar, int lanes) {
-        String firstLane = result("insertelement " + vectorType(lanes)
-                + " poison, i32 "
-                + scalar.operand() + ", i32 0");
-        return result("shufflevector " + vectorType(lanes) + " " + firstLane
-                + ", " + vectorType(lanes) + " poison, "
-                + vectorType(lanes) + " zeroinitializer");
-    }
-
-    private static String vectorType(int lanes) {
-        return "<" + lanes + " x i32>";
-    }
-
-    private Value clampedEnd(Value base, Value limit, int step) {
-        String candidate = result("add i32 " + base.operand() + ", " + step);
-        String full = result("icmp slt i32 " + candidate + ", " + limit.operand());
-        return new Value(INT, result("select i1 " + full + ", i32 " + candidate
-                + ", i32 " + limit.operand()));
-    }
-
-    private void emitAffineLoop(String prefix, Value initial, Value limit, int step,
-                                Address carriedSlot, LoopBody body) {
-        String head = label(prefix);
-        String exit = label(prefix + ".exit");
-        String predecessor = function.currentBlock;
-        if (carriedSlot != null) store(carriedSlot, initial);
-        String initialCondition = result("icmp slt i32 " + initial.operand() + ", "
-                + limit.operand());
-        conditionalBranch(initialCondition, head, exit);
-        begin(head);
-        String next = temp();
-        String index = temp();
-        int phiIndex = function.body.instructionCount(head);
-        function.body.instruction(index + " = phi i32 [ " + initial.operand()
-                + ", %" + predecessor + " ], [ " + next + ", %" + head + " ]");
-        if (carriedSlot != null) store(carriedSlot, new Value(INT, index));
-        function.body.instruction(next + " = add i32 " + index + ", " + step);
-        body.emit(index);
-        if (!function.terminated) {
-            String latch = function.currentBlock;
-            function.body.replaceInstruction(head, phiIndex, index + " = phi i32 [ "
-                    + initial.operand() + ", %" + predecessor + " ], [ " + next
-                    + ", %" + latch + " ]");
-            String condition = result("icmp slt i32 " + next + ", " + limit.operand());
-            conditionalBranch(condition, head, exit);
-            begin(exit);
-            if (carriedSlot != null) {
-                String exitIndex = result("phi i32 [ " + initial.operand() + ", %"
-                        + predecessor + " ], [ " + next + ", %" + latch + " ]");
-                store(carriedSlot, new Value(INT, exitIndex));
-            }
-            return;
-        }
-        begin(exit);
-    }
-
-    private static CountedLoop countedLoop(Splc.WhileStatementContext loop) {
-        Splc.ExpressionContext condition = unwrap(loop.expression());
-        if (!(condition instanceof Splc.RelationExprContext relation)
-                || relation.op.getType() != Splc.LT
-                || !(variableName(relation.expression(0)) != null)) return null;
-        return new CountedLoop(variableName(relation.expression(0)),
-                unwrap(relation.expression(1)));
-    }
-
-    private static Splc.LocalVarDefContext localDefinition(Splc.StatementContext statement) {
-        return statement.localVarDef();
-    }
-
-    private static Splc.WhileStatementContext whileLoop(Splc.StatementContext statement) {
-        return statement.whileStatement();
-    }
-
-    private static Splc.ExpressionStatementContext expressionStatement(
-            Splc.StatementContext statement) {
-        return statement.expressionStatement();
-    }
-
-    private static boolean simpleBound(Splc.ExpressionContext expression) {
-        expression = unwrap(expression);
-        return expression instanceof Splc.IntLiteralContext
-                || expression instanceof Splc.NameExprContext;
-    }
-
-    private static boolean zeroInitializer(Splc.LocalVarDefContext definition) {
-        if (definition.expression() == null) return false;
-        Splc.ExpressionContext value = unwrap(definition.expression());
-        return value instanceof Splc.IntLiteralContext literal
-                && new BigInteger(literal.Number().getText()).signum() == 0;
-    }
-
-    private static boolean incrementByOne(Splc.ExpressionContext expression,
-                                          String variable) {
-        if (!(unwrap(expression) instanceof Splc.AssignExprContext assignment)
-                || !variable.equals(variableName(assignment.expression(0)))
-                || !(assignment.expression(1) instanceof Splc.AddExprContext addition)
-                || addition.op.getType() != Splc.PLUS) return false;
-        String left = variableName(addition.expression(0));
-        String right = variableName(addition.expression(1));
-        return (variable.equals(left) && integerConstant(addition.expression(1)) == 1)
-                || (variable.equals(right) && integerConstant(addition.expression(0)) == 1);
-    }
-
-    private static Integer integerConstant(Splc.ExpressionContext expression) {
-        expression = unwrap(expression);
-        if (!(expression instanceof Splc.IntLiteralContext literal)) return null;
-        return new BigInteger(literal.Number().getText()).intValue();
-    }
-
-    private static Value integerValue(String operand) {
-        return new Value(INT, operand);
-    }
-
-    private static String variableName(Splc.ExpressionContext expression) {
-        expression = unwrap(expression);
-        return expression instanceof Splc.NameExprContext name
-                ? name.Identifier().getText() : null;
-    }
-
-    private static Splc.ExpressionContext unwrap(Splc.ExpressionContext expression) {
-        while (expression instanceof Splc.ParenExprContext paren) {
-            expression = paren.expression();
-        }
-        return expression;
-    }
-
-    private MatrixAccess matrixAccess(Splc.ExpressionContext expression,
-                                      String row, String column) {
-        if (!(unwrap(expression) instanceof Splc.SubscriptExprContext outer)
-                || !column.equals(variableName(outer.expression(1)))
-                || !(unwrap(outer.expression(0)) instanceof Splc.SubscriptExprContext inner)
-                || !row.equals(variableName(inner.expression(1)))
-                || !(unwrap(inner.expression(0)) instanceof Splc.NameExprContext base)) {
-            return null;
-        }
-        Address address = lookup(base.Identifier().getText());
-        if (!(address.type() instanceof ArrayType rows) || !(rows.element() instanceof ArrayType columns)
-                || columns.element() != INT) return null;
-        try {
-            return new MatrixAccess(base.Identifier().getText(), expression, address,
-                    Integer.parseInt(rows.length()), Integer.parseInt(columns.length()));
-        } catch (NumberFormatException ignored) {
-            return null;
-        }
-    }
-
-    private boolean purePointwiseExpression(Splc.ExpressionContext expression,
-                                            String row, String column) {
-        expression = unwrap(expression);
-        if (expression instanceof Splc.IntLiteralContext
-                || expression instanceof Splc.NameExprContext) return true;
-        if (expression instanceof Splc.SubscriptExprContext) {
-            return matrixAccess(expression, row, column) != null;
-        }
-        if (expression instanceof Splc.UnaryExprContext unary) {
-            return unary.op.getType() != Splc.NOT
-                    && purePointwiseExpression(unary.expression(), row, column);
-        }
-        if (expression instanceof Splc.MulExprContext binary) {
-            return purePointwiseExpression(binary.expression(0), row, column)
-                    && purePointwiseExpression(binary.expression(1), row, column);
-        }
-        if (expression instanceof Splc.AddExprContext binary) {
-            return purePointwiseExpression(binary.expression(0), row, column)
-                    && purePointwiseExpression(binary.expression(1), row, column);
-        }
-        if (expression instanceof Splc.PowerExprContext power) {
-            return purePointwiseExpression(power.expression(0), row, column)
-                    && simpleBound(power.expression(1));
-        }
-        return false;
-    }
-
-    private static boolean largeEnoughForTiling(MatrixAccess access) {
-        return access.rows >= MATRIX_TILE && access.columns >= MATRIX_TILE;
-    }
-
-    private static boolean hasShape(MatrixAccess access, int rows, int columns) {
-        return access.rows == rows && access.columns == columns;
-    }
-
-    private String matrixAliasSafeCondition(
-            MatrixAccess a, MatrixAccess b, MatrixAccess c) {
-        String cFromA = disjointRegionCondition(c, a);
-        String cFromB = disjointRegionCondition(c, b);
-        if ("true".equals(cFromA)) return "true".equals(cFromB) ? null : cFromB;
-        if ("true".equals(cFromB)) return cFromA;
-        if ("false".equals(cFromA) || "false".equals(cFromB)) {
-            return "false";
-        }
-        return result("and i1 " + cFromA + ", " + cFromB);
-    }
-
-    private String disjointRegionCondition(MatrixAccess first,
-                                           MatrixAccess second) {
-        String firstPointer = first.address.pointer();
-        String secondPointer = second.address.pointer();
-        if (firstPointer.equals(secondPointer)) return "false";
-        boolean firstRuntime = firstPointer.matches("%arg[0-9]+");
-        boolean secondRuntime = secondPointer.matches("%arg[0-9]+");
-        if (!firstRuntime && !secondRuntime) return "true";
-        String firstInt = result("ptrtoint ptr " + firstPointer + " to i64");
-        String secondInt = result("ptrtoint ptr " + secondPointer + " to i64");
-        String below = result("icmp slt i64 " + firstInt + ", " + secondInt);
-        String forward = result("sub i64 " + secondInt + ", " + firstInt);
-        String backward = result("sub i64 " + firstInt + ", " + secondInt);
-        String distance = result("select i1 " + below + ", i64 " + forward
-                + ", i64 " + backward);
-        long required = Math.max(matrixBytes(first), matrixBytes(second));
-        return result("icmp sge i64 " + distance + ", " + required);
-    }
-
-    private static long matrixBytes(MatrixAccess access) {
-        return Math.multiplyExact(Math.multiplyExact(
-                (long) access.rows, access.columns), Integer.BYTES);
-    }
-
-    private record CountedLoop(String variable, Splc.ExpressionContext limit) {}
-    private record MatrixAccess(String name, Splc.ExpressionContext expression,
-                                Address address, int rows, int columns) {}
-
+    // 求出返回值，并以 ret 结束当前基本块。
     @Override
     public Void visitReturnStatement(Splc.ReturnStatementContext ctx) {
         Value returned = value(ctx.expression());
@@ -1128,12 +365,14 @@ public class IRGenerator extends SplcBaseVisitor<Void> {
         return null;
     }
 
+    // 求值以产生赋值、调用等副作用，随后丢弃表达式结果。
     @Override
     public Void visitExpressionStatement(Splc.ExpressionStatementContext ctx) {
         evaluate(ctx.expression());
         return null;
     }
 
+    // 解析整数字面量，并保留其低 32 位作为 i32 值。
     @Override
     public Void visitIntLiteral(Splc.IntLiteralContext ctx) {
         int bits = new BigInteger(ctx.Number().getText()).intValue();
@@ -1141,18 +380,21 @@ public class IRGenerator extends SplcBaseVisitor<Void> {
         return null;
     }
 
+    // 括号用于分组，直接保留内部表达式求出的地址或值。
     @Override
     public Void visitParenExpr(Splc.ParenExprContext ctx) {
         visit(ctx.expression());
         return null;
     }
 
+    // 名字表达式先返回变量的地址，由使用方决定是否加载。
     @Override
     public Void visitNameExpr(Splc.NameExprContext ctx) {
         expressionResult = lookup(ctx.Identifier().getText());
         return null;
     }
 
+    // 用数组地址和下标生成 getelementptr，返回元素地址。
     @Override
     public Void visitSubscriptExpr(Splc.SubscriptExprContext ctx) {
         Address base = address(ctx.expression(0));
@@ -1164,6 +406,7 @@ public class IRGenerator extends SplcBaseVisitor<Void> {
         return null;
     }
 
+    // 结构体在内存中时计算字段地址，已有聚合值时直接使用 extractvalue。
     @Override
     public Void visitFieldExpr(Splc.FieldExprContext ctx) {
         ExpressionResult evaluated = evaluate(ctx.expression());
@@ -1183,6 +426,7 @@ public class IRGenerator extends SplcBaseVisitor<Void> {
         return null;
     }
 
+    // 求出左侧地址和右侧值，写入后以所写的值作为赋值表达式的结果。
     @Override
     public Void visitAssignExpr(Splc.AssignExprContext ctx) {
         Address target = address(ctx.expression(0));
@@ -1192,6 +436,7 @@ public class IRGenerator extends SplcBaseVisitor<Void> {
         return null;
     }
 
+    // 按形参类型生成调用参数，数组传地址，其他类型传值。
     @Override
     public Void visitCallExpr(Splc.CallExprContext ctx) {
         Signature signature = functions.get(ctx.Identifier().getText());
@@ -1213,12 +458,14 @@ public class IRGenerator extends SplcBaseVisitor<Void> {
         return null;
     }
 
+    // 根据底数和指数能否在编译期确定，选择展开乘法、常量结果或运行时调用。
     @Override
     public Void visitPowerExpr(Splc.PowerExprContext ctx) {
         Value base = value(ctx.expression(0));
         Value exponent = value(ctx.expression(1));
         Integer power = exponent.constant();
-        if (power == null || (base.constant() == null && !expandPower(power))) {
+        // 变量底数只展开较小的指数以控制代码体积。常量底数的乘积可直接折叠。
+        if (power == null || (power > 16 && base.constant() == null)) {
             expressionResult = new Value(INT, result("call i32 @__spl_pow("
                     + base.typed() + ", " + exponent.typed() + ")"));
         } else if (power < 0) {
@@ -1229,14 +476,7 @@ public class IRGenerator extends SplcBaseVisitor<Void> {
         return null;
     }
 
-    private static boolean expandPower(int power) {
-        if (power <= 1) return true;
-        if (!OptimizationOptions.COST_CONSTANT_POWER) return power <= 16;
-        // One square per remaining bit, plus a multiply for each remaining set bit.
-        int multiplies = 31 - Integer.numberOfLeadingZeros(power) + Integer.bitCount(power) - 1;
-        return multiplies <= 7;
-    }
-
+    // 用平方求幂展开非负常指数，复用一半指数的计算结果。
     private Value emitPower(Value base, int power) {
         if (power == 0) {
             return Value.integer(1);
@@ -1249,6 +489,7 @@ public class IRGenerator extends SplcBaseVisitor<Void> {
         return (power & 1) == 0 ? square : multiply(square, base);
     }
 
+    // 折叠两个常量的乘法，并化简乘以 0 或 1 的情形。
     private Value multiply(Value left, Value right) {
         Integer a = left.constant();
         Integer b = right.constant();
@@ -1264,6 +505,7 @@ public class IRGenerator extends SplcBaseVisitor<Void> {
         return new Value(INT, result("mul " + left.typed() + ", " + right.operand()));
     }
 
+    // 处理单目加、取负和逻辑非，优先在生成时折叠可确定的常量。
     @Override
     public Void visitUnaryExpr(Splc.UnaryExprContext ctx) {
         expressionResult = switch (ctx.op.getType()) {
@@ -1285,42 +527,49 @@ public class IRGenerator extends SplcBaseVisitor<Void> {
         return null;
     }
 
+    // 乘、除、取模统一交给二元运算生成逻辑。
     @Override
     public Void visitMulExpr(Splc.MulExprContext ctx) {
         expressionResult = emitBinary(ctx.op, ctx.expression(0), ctx.expression(1));
         return null;
     }
 
+    // 加减法共用二元运算生成逻辑及其恒等式化简。
     @Override
     public Void visitAddExpr(Splc.AddExprContext ctx) {
         expressionResult = emitBinary(ctx.op, ctx.expression(0), ctx.expression(1));
         return null;
     }
 
+    // 生成有符号大小比较，常量操作数可直接折叠。
     @Override
     public Void visitRelationExpr(Splc.RelationExprContext ctx) {
         expressionResult = emitBinary(ctx.op, ctx.expression(0), ctx.expression(1));
         return null;
     }
 
+    // 生成相等或不等比较。
     @Override
     public Void visitEqualityExpr(Splc.EqualityExprContext ctx) {
         expressionResult = emitBinary(ctx.op, ctx.expression(0), ctx.expression(1));
         return null;
     }
 
+    // 左侧为真时才计算逻辑与的右侧。
     @Override
     public Void visitAndExpr(Splc.AndExprContext ctx) {
         expressionResult = emitShortCircuit(ctx.expression(0), ctx.expression(1), true);
         return null;
     }
 
+    // 左侧为假时才计算逻辑或的右侧。
     @Override
     public Void visitOrExpr(Splc.OrExprContext ctx) {
         expressionResult = emitShortCircuit(ctx.expression(0), ctx.expression(1), false);
         return null;
     }
 
+    // 访问表达式，并提取访问方法交付的地址或值。
     private ExpressionResult evaluate(Splc.ExpressionContext ctx) {
         expressionResult = null;
         visit(ctx);
@@ -1332,6 +581,7 @@ public class IRGenerator extends SplcBaseVisitor<Void> {
         return evaluated;
     }
 
+    // 读取表达式的值，并在需要整数表示时把 i1 零扩展到 i32。
     private Value value(Splc.ExpressionContext ctx) {
         Value evaluated = readValue(ctx);
         if (evaluated.type() == BOOL) {
@@ -1340,29 +590,32 @@ public class IRGenerator extends SplcBaseVisitor<Void> {
         return evaluated;
     }
 
+    // 结果为地址时发出加载，已经是值时直接返回。
     private Value readValue(Splc.ExpressionContext ctx) {
         ExpressionResult evaluated = evaluate(ctx);
         return evaluated instanceof Address location ? load(location) : (Value) evaluated;
     }
 
+    // 提取表达式地址，必要时把已有的聚合值写入临时槽以便寻址。
     private Address address(Splc.ExpressionContext ctx) {
         ExpressionResult evaluated = evaluate(ctx);
         if (evaluated instanceof Address location) {
             return location;
         }
-        // A field access such as make().x needs an address for the returned struct.
+        // 若某个用法要求函数返回的聚合值可寻址，就先把该值物化到栈槽。
         Value aggregate = (Value) evaluated;
         Address slot = allocate(aggregate.type());
         store(slot, aggregate);
         return slot;
     }
 
+    // 按运算符生成 LLVM 指令，并在生成阶段施加常量折叠与恒等式化简。
     private Value emitBinary(Token operator, Splc.ExpressionContext lhs,
                              Splc.ExpressionContext rhs) {
         Value left = value(lhs);
         Value right = value(rhs);
         int op = operator.getType();
-        // Evaluate both operands before simplifying so calls and assignments still run.
+        // 先生成两侧的求值，再做化简，保留其中的调用和赋值等副作用。
         if (op == Splc.MUL) {
             return multiply(left, right);
         }
@@ -1399,6 +652,7 @@ public class IRGenerator extends SplcBaseVisitor<Void> {
         return new Value(instruction.startsWith("icmp ") ? BOOL : INT, operand);
     }
 
+    // 求出两个常量的运算结果。除零及最小整数除以 -1 的特殊组合保留供后续处理。
     private static Value foldBinary(int op, int left, int right) {
         if ((op == Splc.DIV || op == Splc.MOD)
                 && (right == 0 || (left == Integer.MIN_VALUE && right == -1))) {
@@ -1419,6 +673,7 @@ public class IRGenerator extends SplcBaseVisitor<Void> {
         });
     }
 
+    // 将已知非零除数的有符号除法或取模改写成比较、移位、掩码或乘减。
     private Value emitConstantDivision(Value left, int divisor, boolean remainder) {
         String x = left.operand();
         if (divisor == 1 || divisor == -1) {
@@ -1438,7 +693,7 @@ public class IRGenerator extends SplcBaseVisitor<Void> {
         String quotient;
         if ((magnitude & (magnitude - 1)) == 0) {
             int shift = Integer.numberOfTrailingZeros(magnitude);
-            // Bias negative dividends so arithmetic shift rounds toward zero.
+            // 给负被除数加上偏置，使算术右移的结果符合有符号整数除法向零截断的规则。
             String bias;
             if (shift == 1) {
                 bias = result("lshr i32 " + x + ", 31");
@@ -1462,9 +717,10 @@ public class IRGenerator extends SplcBaseVisitor<Void> {
         return new Value(INT, divisor < 0 ? result("sub i32 0, " + quotient) : quotient);
     }
 
+    // 对不是 2 的幂的正除数，用预计算乘数、移位和符号修正计算整数商。
     private String emitMagicQuotient(String dividend, int divisor) {
         int mask = divisor - 1;
-        // Round the reciprocal up and keep its error at |dividend| <= 2^31 below 1/divisor.
+        // 向上取近似倒数并调整精度，让 32 位被除数乘积的误差小于除数倒数。
         int shift = 31;
         long scale = 1L << shift;
         long multiplier = (scale + mask) / divisor;
@@ -1478,14 +734,16 @@ public class IRGenerator extends SplcBaseVisitor<Void> {
         String product = result("mul i64 " + wide + ", " + multiplier);
         String shifted = result("ashr i64 " + product + ", " + shift);
         String rounded = result("trunc i64 " + shifted + " to i32");
-        // For a negative dividend the upward reciprocal and floor give one less than truncation.
+        // 负被除数经算术右移得到的商比向零截断小 1，用符号值修正。
         String sign = result("ashr i32 " + dividend + ", 31");
         return result("sub i32 " + rounded + ", " + sign);
     }
 
+    // 在需要逻辑结果值时，用条件跳转跳过不必要的右侧求值，再用 phi 合并结果。
     private Value emitShortCircuit(Splc.ExpressionContext lhs, Splc.ExpressionContext rhs,
                                    boolean isAnd) {
         String left = condition(lhs);
+        // 左表达式可能已生成短路分支，记录实际退出块作为 phi 的前驱。
         String leftExit = function.currentBlock;
         String evaluateRight = label("logic.rhs");
         String merge = label("logic.end");
@@ -1506,6 +764,7 @@ public class IRGenerator extends SplcBaseVisitor<Void> {
                 + " ], [ " + right + ", %" + rightExit + " ]"));
     }
 
+    // 将表达式转换成条件分支所需的 i1，整数按是否非零判断。
     private String condition(Splc.ExpressionContext ctx) {
         Value evaluated = readValue(ctx);
         if (evaluated.type() == BOOL) {
@@ -1516,6 +775,7 @@ public class IRGenerator extends SplcBaseVisitor<Void> {
                 : Boolean.toString(constant != 0);
     }
 
+    // 条件位置直接生成短路分支。处理逻辑非时交换真假出口，省去构造中间布尔值。
     private void branchOn(Splc.ExpressionContext ctx, String yes, String no) {
         if (ctx instanceof Splc.ParenExprContext paren) {
             branchOn(paren.expression(), yes, no);
@@ -1538,10 +798,12 @@ public class IRGenerator extends SplcBaseVisitor<Void> {
         }
     }
 
+    // 把语法树中的基本类型或结构体名映射到内部类型。
     private static Type typeOf(Splc.TypeContext ctx) {
         return ctx.INT() != null ? INT : new StructType(ctx.Identifier().getText());
     }
 
+    // 从内层到外层包装数组维度，构造声明的完整类型。
     private static Declaration declaration(Splc.VariableDeclContext ctx) {
         Type type = typeOf(ctx.type());
         var dimensions = ctx.arrayDimension();
@@ -1551,12 +813,14 @@ public class IRGenerator extends SplcBaseVisitor<Void> {
         return new Declaration(ctx.Identifier().getText(), type);
     }
 
+    // 分配函数级局部槽，并把记录交给 FunctionIR，以便识别可提升的标量。
     private Address allocate(Type type) {
         String slot = temp();
         function.body.allocate(slot, type.ir());
         return new Address(type, slot);
     }
 
+    // 按从内到外的顺序查找局部作用域，最后查找全局变量。
     private Address lookup(String name) {
         for (var scope : function.scopes) {
             Address location = scope.variables.get(name);
@@ -1571,10 +835,12 @@ public class IRGenerator extends SplcBaseVisitor<Void> {
         return global;
     }
 
+    // 记录写入操作，同时向 FunctionIR 提供指针和值以便跟踪局部栈槽。
     private void store(Address location, Value value) {
         function.body.store(location.pointer(), value.operand(), "store " + value.typed() + ", ptr " + location.pointer());
     }
 
+    // 生成加载结果名称，并让 FunctionIR 判断能否复用已知值。
     private Value load(Address location) {
         String operand = temp();
         function.body.load(location.pointer(), operand,
@@ -1582,36 +848,43 @@ public class IRGenerator extends SplcBaseVisitor<Void> {
         return new Value(location.type(), operand);
     }
 
+    // 生成当前函数内唯一的 SSA 临时量名称。
     private String temp() {
         return "%v" + function.nextTemp++;
     }
 
+    // 按用途前缀和函数内编号生成唯一基本块标签。
     private String label(String prefix) {
         return prefix + "." + function.nextLabel++;
     }
 
+    // 开始新的基本块，并重置当前块的终结状态。
     private void begin(String label) {
         function.body.begin(label);
         function.currentBlock = label;
         function.terminated = false;
     }
 
+    // 输出会生成值的指令，并返回新分配的 SSA 名称。
     private String result(String instruction) {
         String name = temp();
         function.body.instruction(name + " = " + instruction);
         return name;
     }
 
+    // 输出终结指令，并标记当前块不再继续发出普通指令。
     private void end(String instruction) {
         function.body.instruction(instruction);
         function.terminated = true;
     }
 
+    // 同时登记控制流边并输出无条件跳转。
     private void jump(String destination) {
         function.body.edge(destination);
         end("br label %" + destination);
     }
 
+    // 登记真假两条控制流边，并输出条件跳转。
     private void conditionalBranch(String bit, String yes, String no) {
         function.body.edge(yes);
         function.body.edge(no);

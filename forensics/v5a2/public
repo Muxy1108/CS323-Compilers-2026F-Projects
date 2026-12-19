@@ -1,6 +1,0 @@
-set -e
-export HOME=/tmp TMPDIR=/tmp
-for v;do
-cp -r ../../{examples,scripts,testcases} $v/
-make -C $v test ANTLR_JAR=/tmp/antlr.jar >$v.public 2>&1
-done

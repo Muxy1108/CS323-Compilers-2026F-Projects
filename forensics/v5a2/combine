@@ -1,8 +1,0 @@
-set -e
-python3 ipo.py IPO
-bash checkipo IPO
-bash focused E S T IPO >focused.log 2>&1
-python3 bench.py combined R A A2 E S T IPO >combined.txt
-python3 proxy.py time ipo B01 E S T IPO >ipo.txt
-python3 proxy.py time combined05 B05 A2 E IPO >combined05.txt
-python3 measure.py >focusAll

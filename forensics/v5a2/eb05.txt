@@ -1,5 +1,0 @@
-eb05 001 sample 1
-eb05 131 power 2
-eb05 132 power 2
-eb05 164 signed_arithmetic 1
-eb05 165 signed_arithmetic 1

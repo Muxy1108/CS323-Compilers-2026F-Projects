@@ -1,5 +1,0 @@
-
-int a[2]; int global;
-int main0(){int n=read(); int seed=read(); int i=0; int sum=0;
-while(i<n){if(i%2==0){a[0]=seed+i;}else{a[0]=seed-i;}
-sum=sum+a[0];i=i+1;} write(sum); write(a[0]); return 0;}

@@ -1,6 +1,0 @@
-set -e
-v=$1
-bash build $v >$v.build 2>&1
-for i in A2/*.{ll,s};do cmp "$i" "$v/${i#*/}"; done
-python3 proxy.py verify $v >$v.verify 2>&1
-sed "s@A2/@$v/@g;s@tests@$v/tests@g;s@../../examples/\*.spl@../../examples/tail_recursion.spl@g" reg | taskset -c 4,5 bash >$v.checks 2>&1

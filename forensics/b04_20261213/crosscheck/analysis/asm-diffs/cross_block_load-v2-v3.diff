@@ -1,9 +1,0 @@
---- /tmp/b04-ir-asm-forensics-20261213/artifacts/asm/cross_block_load/v2.s	2026-12-13 13:54:54.236178191 +0800
-+++ /tmp/b04-ir-asm-forensics-20261213/artifacts/asm/cross_block_load/v3.s	2026-12-13 13:54:54.707587230 +0800
-@@ -1,5 +1,5 @@
- 	.text
--	.file	"v2.ll"
-+	.file	"v3.ll"
- 	.globl	spl.fn.choose                   # -- Begin function spl.fn.choose
- 	.p2align	4, 0x90
- 	.type	spl.fn.choose,@function

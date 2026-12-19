@@ -1,5 +1,0 @@
-set -e
-python3 -B vbench.py validate $1
-taskset -c 0 python3 extra/run.py verify $1
-python3 -B vbench.py gate $1
-python3 gatecheck.py "$1"

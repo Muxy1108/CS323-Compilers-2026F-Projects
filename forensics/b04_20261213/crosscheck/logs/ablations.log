@@ -1,7 +1,0 @@
-dot_short {'default': 4115, 'no_guard_hoist': 4204, 'no_short_dot': 4723, 'no_store_vector': 4125}
-dot_long {'default': 1431, 'no_guard_hoist': 1390, 'no_short_dot': 1403, 'no_store_vector': 1414}
-overlap_short {'default': 4150, 'no_guard_hoist': 4205, 'no_short_dot': 4170, 'no_store_vector': 2848}
-overlap_long {'default': 6006, 'no_guard_hoist': 6108, 'no_short_dot': 6027, 'no_store_vector': 13025}
-vector_short {'default': 2898, 'no_guard_hoist': 2887, 'no_short_dot': 2881, 'no_store_vector': 3783}
-vector_long {'default': 1036, 'no_guard_hoist': 1058, 'no_short_dot': 1033, 'no_store_vector': 5510}
-alias_same {'default': 2613, 'no_guard_hoist': 2559, 'no_short_dot': 2660, 'no_store_vector': 2530}

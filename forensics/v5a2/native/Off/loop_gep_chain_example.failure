@@ -1,3 +1,0 @@
-opt-19: /home/muxy/code/CS323-Compilers-2026F-Projects/forensics/v5a2/native/Off/loop_gep_chain_example.spl.ll:14:39: error: use of undefined value '%v11'
-  %v47 = getelementptr [8 x i32], ptr %v11, i32 0, i32 1
-                                      ^

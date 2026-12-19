@@ -1,9 +1,0 @@
---- asm/v2-nested_loop.s
-+++ asm/v3-nested_loop.s
-@@ -1,5 +1,5 @@
- 	.text
--	.file	"v2-nested_loop.spl.ll"
-+	.file	"v3-nested_loop.spl.ll"
- 	.globl	main0                           # -- Begin function main0
- 	.p2align	4, 0x90
- 	.type	main0,@function

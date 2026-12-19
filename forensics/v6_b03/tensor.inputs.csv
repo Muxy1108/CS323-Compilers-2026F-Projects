@@ -1,7 +1,0 @@
-category,id,program,name,weight,median_us,min_us,max_us,vsV5,vsV1
-B04,145,tensor_triangular,V5,1,6633.0,6210.0,9790.0,1.0,
-B04,145,tensor_triangular,M3L,1,6808.0,6041.0,10413.0,0.974294947121034,
-B04,145,tensor_triangular,M5,1,6808.0,6041.0,10413.0,0.974294947121034,
-B04,146,tensor_triangular,V5,1,5135.0,4759.0,9934.0,1.0,
-B04,146,tensor_triangular,M3L,1,4958.0,4400.0,7958.0,1.035699878983461,
-B04,146,tensor_triangular,M5,1,4958.0,4400.0,7958.0,1.035699878983461,

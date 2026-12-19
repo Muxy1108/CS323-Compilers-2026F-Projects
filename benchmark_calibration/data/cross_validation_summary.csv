@@ -1,4 +1,0 @@
-metric,n_predictions,mae_percentage_points,bias_percentage_points,max_abs_error_percentage_points,rmse_percentage_points
-original,12,12.7402,11.4847,33.3212,16.9717
-representative,12,13.7132,13.1179,34.5468,18.1362
-recalibrated,12,13.706,12.9739,34.6206,18.1199

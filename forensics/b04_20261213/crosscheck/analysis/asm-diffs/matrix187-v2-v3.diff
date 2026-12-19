@@ -1,9 +1,0 @@
---- /tmp/b04-ir-asm-forensics-20261213/artifacts/asm/matrix187/v2.s	2026-12-13 13:55:03.691007370 +0800
-+++ /tmp/b04-ir-asm-forensics-20261213/artifacts/asm/matrix187/v3.s	2026-12-13 13:55:04.259006930 +0800
-@@ -1,5 +1,5 @@
- 	.text
--	.file	"v2.ll"
-+	.file	"v3.ll"
- 	.globl	main0                           # -- Begin function main0
- 	.p2align	4, 0x90
- 	.type	main0,@function

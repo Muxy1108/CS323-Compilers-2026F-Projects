@@ -1,9 +1,0 @@
-ipo 006 specialization_loop 1
-ipo 007 multiblock_inline 1
-ipo 123 call_chain_loop_example 1
-ipo 134 recursive_effect 2
-ipo 135 recursive_effect 2
-B01 E vs E 5 1.0
-B01 S vs E 5 1.0
-B01 T vs E 5 1.0631745867491131
-B01 IPO vs E 5 1.0631745867491131

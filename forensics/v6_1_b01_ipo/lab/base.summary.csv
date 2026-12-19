@@ -1,7 +1,0 @@
-name,category,n,vsA,vsV1,worst_vsA,worst_id,worst_program
-A,B01,5,1.0,,1.0,006,specialization_loop
-A,B02,13,1.0,,1.0,002,loop_fusion_perf
-A,B03,19,1.0,,1.0,028,raw
-A,B04,34,1.0,,1.0,003,loop_blocking
-A,B05,5,1.0,,1.0,001,sample
-A,frozen,27,1.0,1.004818139645046,1.0,f-matrix_tiles-6-4,matrix_tiles-6

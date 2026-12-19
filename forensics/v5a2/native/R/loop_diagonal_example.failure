@@ -1,3 +1,0 @@
-opt-19: /home/muxy/code/CS323-Compilers-2026F-Projects/forensics/v5a2/native/R/loop_diagonal_example.spl.ll:16:39: error: use of undefined value '%v13'
-  %v54 = getelementptr [4 x i32], ptr %v13, i32 0, i32 1
-                                      ^

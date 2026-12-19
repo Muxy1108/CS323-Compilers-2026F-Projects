@@ -1,7 +1,0 @@
-category,id,program,name,weight,median_us,min_us,max_us,vsA,vsV1
-frozen,f-matrix_tiles-8-5,matrix_tiles-8,V1,3,12558.0,11667.0,18208.0,1.0221372830068483,1.0
-frozen,f-matrix_tiles-8-5,matrix_tiles-8,A,3,12836.0,11631.0,21119.0,1.0,0.9783421626674976
-frozen,f-matrix_tiles-8-5,matrix_tiles-8,D,3,12836.0,11631.0,21119.0,1.0,0.9783421626674976
-frozen,f-padded-15-7,padded-15,A,8,6723.0,5539.0,10559.0,1.0,0.9766473300609847
-frozen,f-padded-15-7,padded-15,D,8,6723.0,5539.0,10559.0,1.0,0.9766473300609847
-frozen,f-padded-15-7,padded-15,V1,8,6566.0,5723.0,14416.0,1.0239110569600975,1.0
