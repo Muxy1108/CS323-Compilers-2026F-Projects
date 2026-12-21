@@ -1,0 +1,8 @@
+# Local build and submission artifacts
+/target/
+/project.jar
+/submission.zip
+__pycache__/
+
+# Local service data and secrets
+/config/
